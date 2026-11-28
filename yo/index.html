@@ -4148,6 +4148,10 @@ html[data-tema="oscuro"] .wd36-sw{background:var(--card);box-shadow:none}html[da
 .fv36-p{font-size:12px;color:var(--tx3);font-weight:600;text-align:center;margin-top:-4px}
 .fv36.ok{flex-direction:row;align-items:center;gap:12px}.fv36.ok .fv36-i{background:var(--verde,#1F9D55)}.fv36.ok .link{flex:none;font-size:13.5px}
 html[data-tema="oscuro"] .fv36{background:var(--card);box-shadow:none}html[data-tema="oscuro"] .fv36-r{background:rgba(255,255,255,.06)}html[data-tema="oscuro"] .fv36-dd{background:#fff;color:#0D0D10}html[data-tema="oscuro"] .fv36-no{background:rgba(255,255,255,.08)}
+/* 29 nov · cada lado con «Última» al lado (ldu): las bajadas del drop set, debajo de las casillas de kilos y repeticiones */
+.st.st2.st-mini.st-ml.lu31{grid-template-columns:30px 34px 52px minmax(0,1fr) minmax(0,1fr) 46px 40px}
+@media (max-width:340px){.st.st2.st-mini.st-ml.lu31{grid-template-columns:30px 34px minmax(0,1fr) minmax(0,1fr) 46px 40px}.st-lu31x{display:none}}
+.st-grp .st.st-l2 .st-ld.lu31 input{font-size:15px;padding:0 2px}
 
 </style>
 </head>
@@ -4863,7 +4867,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.100';
+var YO_V = 'yo-1.101';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno */
@@ -4929,7 +4933,8 @@ function v29(k) { var d = window.V29_DEMO; return (d && d[k] != null ? d[k] : V2
 var V30 = { mes: '1', pasos: '1', run: '1', dsc: '1', acc: '', wk: '1', peso: 'a', fo: '1', lg: '', com: '1' };      // 17:42 (Javier): «los macros me siguen saliendo abajo y lo de seleccionar tampoco está»: aplicado (L1)      // 15:57 (Javier): «gráfica A de peso»      // 13:06 (Javier): aprobadas competiciones, pasos, semana suave y poses (y sin «Carrera» en Inicio, que lo pidió él)
 function v30(k) { var d = window.V30_DEMO; return (d && d[k] != null ? d[k] : V30[k]) || ''; }
 /* 28 nov, 13:06 (Javier): la siguiente tanda de propuestas, en borrador hasta su OK (en las capturas, window.V31_DEMO) */
-var V31 = { ptab: '', acc2: '', wk2: '', cop2: '1', cuad: '1', obj: '1', meses: '1', act: '1', pub: '', rec: '', cfondo: '', priv: '1', shp: '', pfo: '', carp: '', sh: '', vol: '', n18: '1', ldu: '', hv: '1', per2: '1', sol: '1', acc3: '', ej2: 'f', rc2: 'e', pfb: '1', ruI: 's', acc4: 'a', pub2: '', pf2: '1', port: '1', ps2: '1', pub3: '', pub4: '1', sut: '', neg: '1', lug: '1', emo: '1' };      // 16:43 (Javier): «lo de emoticonos ok, me gusta»      // 15:36 (Javier: «genial, aplica»): las publicaciones con sus diapositivas (rutina F, ingredientes E y «Cómo se hace», en negro) y la pantalla nueva de publicar; fecha y ubicación (lug), cuando el servidor las guarde      // 15:02 (Javier): el perfil de la Comunidad en blanco y las rutinas sin icono, los accesos A y el Perfil sin «Tus rutinas» ni «Comunidad»; la portada, cuando el servidor la guarde      // 14:26 (Javier): «tu objetivo de calorías ok, muy top; tus meses ok; lo de Actividad me gusta mucho»; elegir semana, «como estaba» (la lista, V30.wk)
+/* 29 nov, 00:08 (Javier: «volumen en kilos, unilateral con «Última», compartir con logos de color y compartir tu perfil con recetas: eso aplícalo»): vol, ldu, sh y shp, encendidos */
+var V31 = { ptab: '', acc2: '', wk2: '', cop2: '1', cuad: '1', obj: '1', meses: '1', act: '1', pub: '', rec: '', cfondo: '', priv: '1', shp: '1', pfo: '', carp: '', sh: '1', vol: '1', n18: '1', ldu: '1', hv: '1', per2: '1', sol: '1', acc3: '', ej2: 'f', rc2: 'e', pfb: '1', ruI: 's', acc4: 'a', pub2: '', pf2: '1', port: '1', ps2: '1', pub3: '', pub4: '1', sut: '', neg: '1', lug: '1', emo: '1' };      // 16:43 (Javier): «lo de emoticonos ok, me gusta»      // 15:36 (Javier: «genial, aplica»): las publicaciones con sus diapositivas (rutina F, ingredientes E y «Cómo se hace», en negro) y la pantalla nueva de publicar; fecha y ubicación (lug), cuando el servidor las guarde      // 15:02 (Javier): el perfil de la Comunidad en blanco y las rutinas sin icono, los accesos A y el Perfil sin «Tus rutinas» ni «Comunidad»; la portada, cuando el servidor la guarde      // 14:26 (Javier): «tu objetivo de calorías ok, muy top; tus meses ok; lo de Actividad me gusta mucho»; elegir semana, «como estaba» (la lista, V30.wk)
 /* yo-1.95 (15:57, Javier: «lo de Supabase, adelante»; servidor: 020): encendidos la cuenta privada y las solicitudes (priv, sol), la portada (port),
    el lugar y la fecha al publicar (lug) y «Le gusta a…» */
 /* 28 nov, 15:57 (Javier: «ponte con el punto 4, que es importante»): las propuestas del punto 4, en borrador hasta su OK (en las capturas, window.V32_DEMO). Ver cuenta.js */
@@ -6034,11 +6039,15 @@ function widLista(sinNada) { var w = S.perfil && S.perfil.wid; if (Array.isArray
 function iniWid(sinNada) {
   /* 23:23 (Javier: «mi panel, como está, lo veo completo; no añadiría nada más porque se ve cargado: por defecto, como me viene a mí; que lo de añadir sea opcional»):
      si no has elegido nada y ya tienes tu regla, tu programa o tus calorías, Inicio sigue igual (tu peso y tus récords) con un enlace discreto para añadir */
-  if (!Array.isArray(S.perfil && S.perfil.wid) && !sinNada) return iniPesoRec() + '<button class="wd36-lk" data-a="widEditar" data-v="add">' + ic('mas', 14, null, 2.4) + 'Añadir resúmenes a tu Inicio</button>';
+  /* 29 nov, 00:05 (Javier: «el añadir de ahí abajo me da un poco de toque… más pequeño y centrado, o como lo tenías antes»): con tu peso y tus récords
+     (lo de serie), Inicio como antes; y si te caben más, «+ Añadir resumen» pequeño y centrado (sin la casilla grande de rayas) */
+  var W0 = S.perfil && S.perfil.wid;
+  if (!sinNada && (!Array.isArray(W0) || W0.join() === 'pes,rec')) return iniPesoRec() + '<button class="wd36-lk" data-a="widEditar" data-v="add">' + ic('mas', 14, null, 2.4) + 'Añadir resúmenes a tu Inicio</button>';
   var L = widLista(sinNada), h = '<div class="wd36-cab"><b>Tus resúmenes</b><button data-a="widEditar">' + (L.length ? 'Editar' : 'Añadir') + '</button></div><div class="wd36">';
   L.forEach(function (k) { var x = widHtml(k); h += x ? '<div class="wd36-i ' + (WID[k].t === 'l' ? 'l' : 's') + '">' + x + '</div>' : ''; });
-  if (L.length < 4) h += '<button class="wd36-add" data-a="widEditar" data-v="add"><span>' + ic('mas', 18, null, 2.4) + '</span>Añadir</button>';
-  return h + '</div>';
+  h += '</div>';
+  if (L.length < 4) h += '<button class="wd36-lk" data-a="widEditar" data-v="add">' + ic('mas', 14, null, 2.4) + 'Añadir resumen</button>';
+  return h;
 }
 function widHtml(k) {
   if (k === 'pes') return wPes(); if (k === 'rec') return wRec(); if (k === 'con') return wCon();
@@ -9748,7 +9757,7 @@ function serFilasHtml(e, i, O, W) {
     if (dropB && (!s.mini || s.mini.length !== dnb) && !(s.mini || []).some(function (z) { return z.ok; })) s.mini = Array.apply(null, { length: dnb }).map(function () { return { kg: '', reps: '', ok: false }; });
     if (s.mini) s.mini.forEach(function (x, m) {
       var kp = dropB ? SQ[m + 1] : k, lb = dropB ? 'Bajada ' + (m + 1) : 'Mini-serie ' + (m + 1);
-      h += '<div class="st-mr"><span>' + (dropB ? ic('rayo', 12, null, 2.4) + '−' + fN(dpc) + ' % · sin descanso' : ic('reloj', 12) + mpDe(e, 'rs') + ' s') + '</span></div><div class="st st2 st-mini' + (dropB ? ' st-bj' : '') + (hayPvF ? ' pv' : '') + (LD ? ' st-ml' : '') + (x.ok ? ' ok' : '') + '"><span class="st-n"><i>' + (dropB ? '↓' : '+') + (m + 1) + '</i></span>' + (hayPvF || LD ? '<span></span>' : '') +
+      h += '<div class="st-mr"><span>' + (dropB ? ic('rayo', 12, null, 2.4) + '−' + fN(dpc) + ' % · sin descanso' : ic('reloj', 12) + mpDe(e, 'rs') + ' s') + '</span></div><div class="st st2 st-mini' + (dropB ? ' st-bj' : '') + (hayPvF ? ' pv' : '') + (LD ? ' st-ml' + (v31('ldu') ? ' lu31' : '') : '') + (x.ok ? ' ok' : '') + '"><span class="st-n"><i>' + (dropB ? '↓' : '+') + (m + 1) + '</i></span>' + (hayPvF || LD ? '<span></span>' : '') + (LD && v31('ldu') ? '<span class="st-lu31x"></span>' : '') +      // 29 nov: con «Última» al lado, las bajadas debajo de sus casillas
         (+e.pc === 1 ? '<span class="st-pc">Tu peso</span>' : '<input data-in="miniV" data-k="kg" data-i="' + i + '" data-j="' + j + '" data-m="' + m + '" inputmode="decimal" value="' + esc(String(x.kg || '').replace('.', ',')) + '" placeholder="' + (kp ? esc(fN(kp)) : '') + '"' + (kp && !x.kg ? ' class="kg-calc"' : '') + ' aria-label="Kilos de la ' + lb.toLowerCase() + '">') +
         '<input data-in="miniV" data-k="reps" data-i="' + i + '" data-j="' + j + '" data-m="' + m + '" inputmode="numeric" value="' + esc(x.reps) + '" placeholder="' + (dropB ? 'máx' : MINI_R[s.t]) + '" aria-label="Repeticiones de la ' + lb.toLowerCase() + '">' + '<span></span>' +
         '<button class="st-ok' + (x.ok ? ' on' : '') + '" data-a="miniOk" data-i="' + i + '" data-j="' + j + '" data-m="' + m + '" aria-pressed="' + !!x.ok + '" aria-label="' + lb + ' hecha">' + ic('check', 17, null, 3) + '</button></div>'; });
