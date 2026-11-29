@@ -2412,6 +2412,15 @@ body.ancho #app{margin-left:240px}
 .fab-mas .card-t{margin-bottom:2px}
 .fab-f{border-top:1px solid var(--line2,#F0F0F2)}.fab-f:first-of-type{border-top:0}
 .fab-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:12px 0;text-align:left;cursor:pointer;color:var(--tx);font:inherit}
+/* v53.4.273 · exportar tus datos */
+.ex-l{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px #ECEDF1;padding:4px 14px;margin:14px 0}.ex-r{display:flex;align-items:center;gap:12px;padding:10px 0}.ex-r+.ex-r{border-top:1px solid #EEEFF2}
+.ex-r>i{width:34px;height:34px;border-radius:10px;background:#0D0D10;color:#fff;display:grid;place-items:center;flex:none}.ex-r>i .ic{width:17px;height:17px;margin:0;stroke:#fff}
+.ex-r>span{display:flex;flex-direction:column;gap:1px;min-width:0}.ex-r b{font-size:14.5px}.ex-r small{font-size:12.5px;color:var(--tx3,#7A7D86)}.ex-r.sm{padding:7px 0}.ex-r.sm b{font-size:13.5px}
+.ex-b{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px}.ex-b .ic{stroke:#fff}
+.ex-av{display:flex;gap:8px;align-items:flex-start;margin:14px 0 8px;font-size:13px;color:#9A5B00;background:#FFF6E5;border-radius:12px;padding:10px 12px;line-height:1.4}.ex-av .ic{flex:none;width:16px;height:16px;margin:1px 0 0;stroke:#9A5B00}
+.ex-pr{display:flex;flex-direction:column;gap:6px;margin:16px 0 10px}.ex-pr b{font-size:15px}.ex-pr small{color:var(--tx3,#7A7D86)}.ex-pr i{display:block;height:8px;border-radius:4px;background:#ECEDF1;overflow:hidden}.ex-pr u{display:block;height:100%;background:#0D0D10;border-radius:4px;transition:width .2s}
+.fab-ex .ic{flex:none;width:18px;height:18px}
+.ex-l.ex-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.ex-l.ex-g .ex-r+.ex-r{border-top:0}.ex-l.ex-g .ex-r{border-bottom:1px solid #EEEFF2}
 .fab-h b{display:block;font:600 14.5px Plus Jakarta Sans,sans-serif}.fab-h small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px;line-height:1.35}
 .fab-ch{width:16px;height:16px;flex:none;color:var(--mu);transition:transform .15s}.fab.on .fab-ch{transform:rotate(90deg)}
 .fab-f>.fab-c{padding:0 0 14px}.fab-f>.fab-c>.card{box-shadow:none;border:0;background:none;padding:0;margin:0 0 10px;border-radius:0}.fab-f>.fab-c>.card:last-child{margin-bottom:0}
@@ -6155,7 +6164,7 @@ var DIAS = ['lun','mar','mie','jue','vie','sab','dom'];
 var DL = {lun:'L',mar:'M',mie:'X',jue:'J',vie:'V',sab:'S',dom:'D'};
 var DLARGO = {lun:'lunes',mar:'martes',mie:'miércoles',jue:'jueves',vie:'viernes',sab:'sábado',dom:'domingo'};
 var MAG = '#111111';
-var APP_V = 'v53.4.272';
+var APP_V = 'v53.4.273';
 /* v53.4.185 (21 nov 2026, Miguel por Javier: los mensajes del cliente salían vacíos en el chat del entrenador): el chat del botón «Chat»
    (#mchat) compartía la clase .mc con la tarjeta negra de macros y heredaba su letra blanca y su relleno: ahora color y padding propios. */
 /* v53.4.184 (21 nov 2026) · app de iPhone: nada debajo de la hora, el wifi y la batería (Javier: «para toda la app en general»).
@@ -15073,7 +15082,7 @@ function pintarLista(){
 A.menuCo=function(){
   function it(a,i,t){ return '<button class="mn-i" data-a="'+a+'">'+ic(i)+'<span>'+t+'</span>'+ic('flecha','hm-ch')+'</button>'; }
   var novN=novNuevas().length, novIt=it('novLista','nuevo','Novedades'+(novN?'<b class="dot-n">'+novN+'</b>':'')+'<small class="mn-s">Lo nuevo de tu panel</small>');      // v53.4.241: arriba solo si hay sin ver; si no, en «Tu cuenta»
-  modal('<h2>Más</h2><div class="mn">'+(NOVEDADES.length&&novN?novIt:'')+it('mnClientes','clientes','Clientes'+'<small class="mn-s">Todos, con el buscador y filtros</small>')+it('mnPagos','euro','Pagos'+'<small class="mn-s">Cobros, tus planes y cómo va tu negocio</small>')+it('mnSug','idea','Feedback'+(CO.sugNuevas?'<small class="mn-s">'+CO.sugNuevas+(CO.sugNuevas===1?' nueva':' nuevas')+'</small>':''))+'<div class="sd-bk mn-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('mnBanco','lista','Banco de ejercicios')+it('mnRutBib','modelo','Banco de rutinas')+it('mnBancoDie','dieta','Banco de dietas')+it('mnNutri','dieta','Alimentos y recetas')+'</div><div class="sd-bk-h mn-h">Tu cuenta</div>'+it('mnPagina','enlace','Tu página'+'<small class="mn-s">Para mandar a posibles clientes</small>')+it('coFoto','foto','Tu foto'+'<small class="mn-s">'+(CO.cfotoV?'Cámbiala o quítala':'Sale en el chat de tus clientes')+'</small>')+it('comCfg','clientes','Comunidad'+'<small class="mn-s">'+(CO.comOff?'Apagada':'Encendida · mensajes para todos tus clientes')+'</small>')+(NOVEDADES.length&&!novN?novIt:'')+(CO.casa===false?it('mnLogo','foto','Tu logo'+'<small class="mn-s">'+(CO.logoV?'Cámbialo o quítalo':'Sale junto a MOOD ON en la app de tus clientes')+'</small>'):'')+(CO.casa?it('mnPrueba','ojo','Modo prueba'+'<small class="mn-s">Los correos y la app como la ve un cliente</small>'):'')+it('pushCo','campana','Avisos'+'<small class="mn-s">'+(PUSH.est==='on'?'Activados en este '+(pushMovil()?'móvil':'ordenador'):'Mensajes, cuestionarios y fotos de tus clientes, al momento')+'</small>')+it('mnSeg','candado','Seguridad y acceso'+(CO.seg&&CO.seg.conPass?'':'<small class="mn-s">Crea tu contraseña y dales su acceso</small>'))+(CO.casa!==false?it('mnApp','enlace','Página de inicio'+(CO.appUrl?'':'<small class="mn-s">Quita el aviso de Google y activa las notas de voz</small>')):'')+it('mnAyuda','ayuda','Ayuda'+'<small class="mn-s">'+(CO.ayudaNuevas?(CO.ayudaNuevas===1?'1 respuesta nueva':CO.ayudaNuevas+' respuestas nuevas'):'Cómo se hace… y escribir a MOOD ON')+'</small>')+(hayVistaOrd()?it('mnOrd','pantalla','Vista ordenador'):'')+it('mnSalir','atras','Salir')+'</div><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
+  modal('<h2>Más</h2><div class="mn">'+(NOVEDADES.length&&novN?novIt:'')+it('mnClientes','clientes','Clientes'+'<small class="mn-s">Todos, con el buscador y filtros</small>')+it('mnPagos','euro','Pagos'+'<small class="mn-s">Cobros, tus planes y cómo va tu negocio</small>')+it('mnSug','idea','Feedback'+(CO.sugNuevas?'<small class="mn-s">'+CO.sugNuevas+(CO.sugNuevas===1?' nueva':' nuevas')+'</small>':''))+'<div class="sd-bk mn-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('mnBanco','lista','Banco de ejercicios')+it('mnRutBib','modelo','Banco de rutinas')+it('mnBancoDie','dieta','Banco de dietas')+it('mnNutri','dieta','Alimentos y recetas')+'</div><div class="sd-bk-h mn-h">Tu cuenta</div>'+it('mnPagina','enlace','Tu página'+'<small class="mn-s">Para mandar a posibles clientes</small>')+it('coFoto','foto','Tu foto'+'<small class="mn-s">'+(CO.cfotoV?'Cámbiala o quítala':'Sale en el chat de tus clientes')+'</small>')+it('comCfg','clientes','Comunidad'+'<small class="mn-s">'+(CO.comOff?'Apagada':'Encendida · mensajes para todos tus clientes')+'</small>')+(NOVEDADES.length&&!novN?novIt:'')+(CO.casa===false?it('mnLogo','foto','Tu logo'+'<small class="mn-s">'+(CO.logoV?'Cámbialo o quítalo':'Sale junto a MOOD ON en la app de tus clientes')+'</small>'):'')+(CO.casa?it('mnPrueba','ojo','Modo prueba'+'<small class="mn-s">Los correos y la app como la ve un cliente</small>'):'')+it('pushCo','campana','Avisos'+'<small class="mn-s">'+(PUSH.est==='on'?'Activados en este '+(pushMovil()?'móvil':'ordenador'):'Mensajes, cuestionarios y fotos de tus clientes, al momento')+'</small>')+it('mnSeg','candado','Seguridad y acceso'+(CO.seg&&CO.seg.conPass?'':'<small class="mn-s">Crea tu contraseña y dales su acceso</small>'))+it('mnExportar','descargar','Exportar tus datos'+'<small class="mn-s">Todo lo tuyo y de tus clientes, en un Excel</small>')+(CO.casa!==false?it('mnApp','enlace','Página de inicio'+(CO.appUrl?'':'<small class="mn-s">Quita el aviso de Google y activa las notas de voz</small>')):'')+it('mnAyuda','ayuda','Ayuda'+'<small class="mn-s">'+(CO.ayudaNuevas?(CO.ayudaNuevas===1?'1 respuesta nueva':CO.ayudaNuevas+' respuestas nuevas'):'Cómo se hace… y escribir a MOOD ON')+'</small>')+(hayVistaOrd()?it('mnOrd','pantalla','Vista ordenador'):'')+it('mnSalir','atras','Salir')+'</div><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
 };
 A.mnBanco=function(){ cerrarModal(); A.abrirBanco(); };
 A.mnNutri=function(){ cerrarModal(); A.abrirNutri(); };
@@ -20342,6 +20351,7 @@ function vEnlace(){
         '<label class="f" style="margin-top:0">Notas privadas ('+cG('ella','él')+' no las ve)<textarea id="c-notas" rows="4" placeholder="Lesiones, historial, contexto…">'+esc(c.notas)+'</textarea></label>'+
         '<div class="fila mt"><span>WhatsApp directo<small class="fila-s">Junto a cada chat con '+esc(nomCorto(c.nombre))+', un botón para escribirle por WhatsApp. Para tus clientes más cercanos (necesita su móvil, en Sus datos).</small></span><button class="sw'+(CO.waEd?' on':'')+'" data-a="togWa" aria-label="WhatsApp directo" aria-pressed="'+!!CO.waEd+'"><i></i></button></div>'+
         '<button class="btn sm mt" data-a="guardarDatos">Guardar</button>')+
+      '<button class="fab-h fab-ex" data-a="exCliente"><span><b>Exportar sus datos</b><small>Todo lo de '+esc(nomCorto(c.nombre))+' en un Excel: entrenos, medidas, check-ins, dieta, rutinas y su cuestionario. También si te pide sus datos.</small></span>'+ic('descargar')+'</button>'+      // v53.4.273
       '<button class="fab-h fab-borrar" data-a="borrarClienta"><span><b>'+cG('Borrar clienta','Borrar cliente')+'</b><small>Borra para siempre su ficha y todos sus datos. Si solo quieres que deje de entrar, desactiva su acceso (en Sus datos).</small></span></button>'+
     '</div></div>'+
     '<div class="fg-c" id="cuest"><h2 class="sec-t">'+ic('cuest')+'Cuestionario inicial</h2>'+vCuest()+'</div></div>';
@@ -21119,6 +21129,7 @@ function ladoHtml2(act,v,urg,it){
     (CO.casa===false?it('coLogo','foto','Tu logo',false,CO.logoV?'':nw('Nuevo')):'')+
     it('pushCo','campana','Avisos',false,pushNuevo(PUSH.est)?nw('Nuevo'):'')+
     it('segCfg','candado','Seguridad y acceso',false,CO.seg&&CO.seg.conPass?'':nw('Revisar'))+
+    it('coExportar','descargar','Exportar tus datos')+      // v53.4.273
     (CO.casa!==false?it('appCfg','enlace','Página de inicio',false,CO.appUrl?'':nw('Nuevo')):'')+
     '<div class="sd-cmh">Herramientas</div>'+
     it('vistaMovil','movil','Vista móvil')+
@@ -22930,6 +22941,7 @@ var AYUDA=[
   {g:4,q:'¿Cómo cambio mi nombre en la app de mis clientes?',r:'Sale en su chat («Chat con tu coach, …»). Es el mismo para todos tus clientes.',a:'coNombre',b:'Cambiar mi nombre',k:'nombre coach entrenador'},
   {g:4,q:'¿Dónde está «Tu página»?',r:'En «Cuenta y ajustes» (abajo a la izquierda, en el ordenador; en el móvil, en «Más» → Tu cuenta). Es tu página para mandar a posibles clientes: tu marca, tus planes y tu cuestionario.',a:'sdPagina',b:'Abrir Tu página',k:'pagina web enlace landing cuenta'},
   {g:4,q:'¿Dónde veo las novedades?',r:'Cuando hay algo nuevo, «Novedades» sale en el menú de la izquierda con su número hasta que lo ves. Después, siempre las tienes en «Cuenta y ajustes» → Novedades.',a:'sdNov',b:'Ver novedades',k:'novedades nuevo actualizacion cambios'},
+  {g:4,q:'¿Cómo descargo todos mis datos?',r:'En «Cuenta y ajustes» → Exportar tus datos (en el móvil, «Más» → Exportar tus datos). Te prepara un Excel con todo lo tuyo y de tus clientes: clientes, entrenos y cada serie, peso y medidas, check-ins, pasos, dietas, rutinas, cuestionarios, tus notas y tu biblioteca (ejercicios, alimentos y recetas), cada cosa en su pestaña. Para un solo cliente, en su ficha: «Exportar sus datos» (también si te pide sus datos). Lleva datos de salud: guárdalo en un sitio seguro. Las fotos no van.',a:'coExportar',b:'Exportar mis datos',k:'exportar descargar excel copia seguridad datos backup llevarme'},      // v53.4.273
   {g:4,q:'¿Cómo pongo mi foto?',r:'En «Cuenta y ajustes» → Tu foto (en el móvil, «Más» → Tu cuenta). La ajustas en su círculo y sale junto a tu nombre: abajo a la izquierda en tu panel y, en la app de tus clientes, en su chat y en la comunidad.',a:'coFoto',b:'Poner mi foto',k:'foto perfil imagen avatar cara'},
   {g:4,q:'¿Puedo no usar la comunidad?',r:'Sí. En «Cuenta y ajustes» → Comunidad, apaga «Usar la comunidad»: desaparece de tu panel y de la app de tus clientes. Lo que ya escribiste se guarda y vuelve tal cual si la enciendes.',a:'comCfg',b:'Abrir Comunidad',k:'comunidad grupo apagar quitar desactivar ocultar'},
   {g:4,q:'¿Cómo pongo mi logo?',r:'En «Tu logo» (en Cuenta y ajustes) lo subes: sale junto a MOOD ON arriba en la app de tus clientes (una vez dentro) y en sus emails. Al abrir la app y en lo que comparten, solo MOOD ON. Mejor un PNG con fondo transparente.',a:'coLogo',b:'Subir mi logo',k:'logo marca imagen'},
@@ -25575,6 +25587,189 @@ A.negExportar=function(el){ if(el.disabled) return;
     modal('<h2>Tu Excel está listo</h2><p class="muted">Del '+esc(fMedia(r0.d))+' al '+esc(fMedia(r0.h))+': resumen, cobros, por mes, por plan, por forma de pago y clientes, cada uno en su pestaña. Solo lo económico.</p>'+
       '<a class="btn mt" href="'+u+'" download="'+esc(r.nombre)+'">'+ic('descargar')+'Descargar '+esc(r.nombre)+'</a><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
   },function(e){ el.disabled=false; toast(limpiaErr(e),'err'); });
+};
+/* =====================================================================
+   v53.4.273 · 29 nov 2026 · EXPORTAR TUS DATOS (Javier, 08:15: «el entrenador tiene que poder exportar todos sus datos»; 08:25: «ok… asegúrate de que
+   funcione muy bien, es muy relevante»). En «Cuenta y ajustes» (en el móvil, «Más») y, para un solo cliente, en su ficha («Exportar sus datos»).
+   Un Excel (.xlsx hecho aquí, sin librerías: un zip con sus XML), igual que el de las usuarias de /yo: Resumen y una pestaña por apartado.
+   Lee lo mismo que al abrir cada cliente (coachClienta) y tu biblioteca (coachBanco, coachNutricion): no cambia nada de nadie.
+   Fuera: el enlace y el código de acceso de cada cliente. El ciclo, solo si ese cliente te deja verlo (ya viene así del servidor). Las fotos no van.
+   ===================================================================== */
+var XL_CRC=null;
+function xlCrc(b){ if(!XL_CRC){ XL_CRC=[]; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; XL_CRC[n]=c>>>0; } } var x=0xFFFFFFFF; for(var i=0;i<b.length;i++) x=XL_CRC[(x^b[i])&0xFF]^(x>>>8); return (x^0xFFFFFFFF)>>>0; }
+function xlZip(F){
+  var en=new TextEncoder(), P=[], C=[], off=0, u16=function(v){ return [v&255,(v>>>8)&255]; }, u32=function(v){ return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]; };
+  F.forEach(function(f){ var nb=en.encode(f.n), d=en.encode(f.t), cr=xlCrc(d);
+    var h=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(cr),u32(d.length),u32(d.length),u16(nb.length),u16(0));
+    P.push(new Uint8Array(h),nb,d);
+    C.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(cr),u32(d.length),u32(d.length),u16(nb.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),nb);
+    off+=h.length+nb.length+d.length; });
+  var cl=C.reduce(function(a,b){ return a+b.length; },0), E=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(F.length),u16(F.length),u32(cl),u32(off),u16(0)));
+  var T=P.concat(C,[E]), out=new Uint8Array(T.reduce(function(a,b){ return a+b.length; },0)), p=0; T.forEach(function(b){ out.set(b,p); p+=b.length; }); return out;
+}
+function xlEsc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,''); }
+function xlCol(i){ var s=''; i++; while(i){ var m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=(i-m-1)/26; } return s; }
+function xlDia(f){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(f||'')); return m?(Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5:null; }
+function xlCelda(r,c,v,t,st){ var ref=xlCol(c)+r;
+  if(v==null||v==='') return '';
+  if(t==='d'){ var d=xlDia(v); if(d!=null) return '<c r="'+ref+'" s="'+(st||2)+'"><v>'+d+'</v></c>'; }
+  if(t==='n'){ var n=typeof v==='number'?v:parseFloat(String(v).replace(',','.')); if(isFinite(n)&&/^-?[\d.,]+$/.test(String(v).trim())) return '<c r="'+ref+'" s="'+(st||(n%1?4:3))+'"><v>'+n+'</v></c>'; }
+  return '<c r="'+ref+'" t="inlineStr" s="'+(st||5)+'"><is><t xml:space="preserve">'+xlEsc(String(v).slice(0,32000))+'</t></is></c>'; }
+function xlHoja(h){
+  var L=h.L, x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>'+
+    h.W.map(function(w,i){ return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'; }).join('')+'</cols><sheetData>'+
+    '<row r="1" ht="24" customHeight="1">'+h.F.map(function(f,i){ return xlCelda(1,i,f,'s',1); }).join('')+'</row>'+
+    L.map(function(r,j){ return '<row r="'+(j+2)+'">'+r.map(function(v,i){ return xlCelda(j+2,i,v,h.T[i]); }).join('')+'</row>'; }).join('')+
+    '</sheetData>'+(L.length?'<autoFilter ref="A1:'+xlCol(h.F.length-1)+(L.length+1)+'"/>':'')+'<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+  return x;
+}
+function xlResumen(tit,sub,H,notas){
+  var R=[], r=1, fila=function(h,cs){ R.push('<row r="'+r+'"'+(h?' ht="'+h+'" customHeight="1"':'')+'>'+cs.join('')+'</row>'); r++; };
+  fila(34,[xlCelda(r,0,tit,'s',6)]); fila(0,[xlCelda(r,0,sub,'s',7)]); fila(0,[]);
+  fila(24,['Pestaña','Cuántos'].map(function(f,i){ return xlCelda(r,i,f,'s',1); }));
+  H.forEach(function(h){ fila(22,[xlCelda(r,0,h.t,'s',8),xlCelda(r,1,h.q,'s',8)]); }); fila(0,[]);
+  (notas||[]).forEach(function(t){ fila(0,[xlCelda(r,0,t,'s',7)]); });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0" tabSelected="1"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="22" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/></cols><sheetData>'+R.join('')+'</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+}
+var XL_ESTILOS='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0.0"/></numFmts>'+
+  '<fonts count="5"><font><sz val="11"/><color rgb="FF0D0D10"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="20"/><color rgb="FF0D0D10"/><name val="Calibri"/><family val="2"/></font><font><sz val="11"/><color rgb="FF6B6E78"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF0D0D10"/><name val="Calibri"/><family val="2"/></font></fonts>'+
+  '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D0D10"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F3F5"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+  '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFE4E6EB"/></bottom><diagonal/></border></borders>'+
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">'+
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+  '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" indent="1"/></xf>'+
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" indent="1"/></xf>'+
+  '<xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'+
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment indent="1"/></xf>'+
+  '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+  '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+  '<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment indent="1"/></xf>'+
+  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function xlLibro(res,H){      // res: el XML de la hoja «Resumen»; H: [{t, F, T, W, L}]
+  var T=[{t:'Resumen'}].concat(H), nom=function(t,i){ return xlEsc(String(t).replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31)); };
+  var F=[{n:'[Content_Types].xml',t:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+      T.map(function(h,i){ return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('')+'</Types>'},
+    {n:'_rels/.rels',t:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {n:'xl/workbook.xml',t:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+
+      T.map(function(h,i){ return '<sheet name="'+nom(h.t)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'; }).join('')+'</sheets>'+
+      (H.some(function(h){ return h.L.length; })?'<definedNames>'+H.map(function(h,i){ return h.L.length?'<definedName name="_xlnm._FilterDatabase" localSheetId="'+(i+1)+'" hidden="1">\''+nom(h.t)+'\'!$A$1:$'+xlCol(h.F.length-1)+'$'+(h.L.length+1)+'</definedName>':''; }).join('')+'</definedNames>':'')+'</workbook>'},
+    {n:'xl/_rels/workbook.xml.rels',t:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      T.map(function(h,i){ return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; }).join('')+
+      '<Relationship Id="rId'+(T.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {n:'xl/styles.xml',t:XL_ESTILOS},{n:'xl/worksheets/sheet1.xml',t:res}];
+  H.forEach(function(h,i){ F.push({n:'xl/worksheets/sheet'+(i+2)+'.xml',t:xlHoja(h)}); });
+  return xlZip(F);
+}
+/* lo de cada cliente, en filas (un cliente o todos) */
+var EX_DIAS={lun:'L',mar:'M',mie:'X',jue:'J',vie:'V',sab:'S',dom:'D'};
+function exNum(v){ return v==null?'':v; }
+function exRespuesta(s,v){
+  if(v==null||v==='') return '';
+  if(Array.isArray(v)) return v.map(function(x){ return typeof x==='object'?JSON.stringify(x):String(x); }).join(', ');
+  if(typeof v==='object'){ var C={}; (s&&s.campos||[]).forEach(function(c){ C[c[0]]=c; });
+    return Object.keys(v).filter(function(k){ return v[k]!==''&&v[k]!=null; }).map(function(k){ var c=C[k]; return (c?c[1]:k)+': '+(Array.isArray(v[k])?v[k].join(', '):String(v[k]))+(c&&c[2]?' '+c[2]:''); }).join(' · '); }
+  return String(v);
+}
+function exHojas(X,lib){      // X: [{n: nombre, d: lo de coachClienta}]; lib: {banco, nutri} o null (un solo cliente)
+  var H=[], put=function(t,F,T,W,L,q){ H.push({t:t,F:F,T:T,W:W,L:L,q:q}); };
+  var MK=[['peso','Peso (kg)']].concat((typeof MED_COLS!=='undefined'?MED_COLS:[]).map(function(m){ return [m[0],m[1]+' (cm)']; })), hayM={};
+  X.forEach(function(x){ (x.d.medidas||[]).forEach(function(m){ MK.forEach(function(k){ if(m[k[0]]!==''&&m[k[0]]!=null) hayM[k[0]]=1; }); }); });
+  MK=MK.filter(function(k){ return hayM[k[0]]; });
+  var cic=X.some(function(x){ return (x.d.diario||[]).some(function(d){ return d.regla!=null&&d.regla!==''||d.dia_ciclo; }); });
+  put('Clientes',['Cliente','Estado','Alta','Plan','Plan desde','Plan hasta','Objetivo','Sexo','Móvil','Notas privadas'],'ssdsddssss',[24,11,12,18,12,12,40,9,14,40],
+    X.map(function(x){ var c=x.d.clienta||{}; return [c.nombre,c.activa?'Activo':'Archivado',c.alta,c.plan_det||c.plan||'',c.plan_desde,c.plan_hasta,c.objetivo||'',c.sexo||'',c.movil||'',c.notas||'']; }),function(n){ return n+(n===1?' cliente':' clientes'); });
+  var nS=0; put('Entrenos',['Cliente','Fecha','Rutina','Minutos','Series','Volumen (kg)','Esfuerzo (RPE)','Notas'],'sdsnnnns',[22,12,24,9,8,13,14,40],
+    [].concat.apply([],X.map(function(x){ return (x.d.sesiones||[]).slice().sort(function(a,b){ return a.fecha<b.fecha?-1:1; }).map(function(s){ nS++; return [x.n,s.fecha,s.rutina||'',exNum(s.minutos),exNum(s.series),exNum(s.volumen),exNum(s.rpe),s.notas||'']; }); })),function(n){ return n+(n===1?' entreno':' entrenos'); });
+  put('Series',['Cliente','Fecha','Rutina','Ejercicio','Serie','Kg','Repeticiones','RIR','Tipo'],'sdssnnnns',[22,12,22,32,7,8,13,6,12],
+    [].concat.apply([],X.map(function(x){ var R={}; (x.d.sesiones||[]).forEach(function(s){ R[s.id]=s.rutina||''; });
+      return (x.d.series||[]).slice().sort(function(a,b){ return a.f<b.f?-1:a.f>b.f?1:0; }).map(function(s){ return [x.n,s.f,R[s.sid]||'',s.e,exNum(s.n),exNum(s.p),exNum(s.r),exNum(s.rir),s.t&&s.t!=='normal'?s.t:'']; }); })),function(n){ return n+(n===1?' serie':' series'); });
+  put('Peso y medidas',['Cliente','Fecha'].concat(MK.map(function(k){ return k[1]; }),['Notas']),'sd'+MK.map(function(){ return 'n'; }).join('')+'s',[22,12].concat(MK.map(function(k){ return k[0]==='peso'?11:17; }),[30]),
+    [].concat.apply([],X.map(function(x){ return (x.d.medidas||[]).slice().sort(function(a,b){ return a.fecha<b.fecha?-1:1; }).map(function(m){ return [x.n,m.fecha].concat(MK.map(function(k){ return exNum(m[k[0]]); }),[m.notas||'']); }); })),function(n){ return n+(n===1?' registro':' registros'); });
+  put('Check-ins',['Cliente','Fecha','Energía (1-10)','Sueño (h)','Comidas hechas'].concat(cic?['Periodo','Día del ciclo','Premenstrual','Síntomas']:[],['Notas']),'sdnns'+(cic?'snss':'')+'s',[22,12,14,10,16].concat(cic?[9,13,13,26]:[],[36]),
+    [].concat.apply([],X.map(function(x){ return (x.d.diario||[]).slice().sort(function(a,b){ return a.fecha<b.fecha?-1:1; }).map(function(d){ var h=(d.hechas||[]).length; return [x.n,d.fecha,exNum(d.energia),exNum(d.sueno),d.total?h+' de '+d.total:(h?String(h):'')].concat(cic?[d.regla===true?'Sí':'',exNum(d.dia_ciclo),d.premenstrual===true?'Sí':'',(d.sintomas||[]).join(', ')]:[],[d.notas||'']); }); })),function(n){ return n+(n===1?' día':' días'); });
+  put('Pasos',['Cliente','Fecha','Pasos'],'sdn',[22,12,10],[].concat.apply([],X.map(function(x){ return (x.d.pasos||[]).slice().sort(function(a,b){ return a.f<b.f?-1:1; }).map(function(p){ return [x.n,p.f,exNum(p.p)]; }); })),function(n){ return n+(n===1?' día':' días'); });
+  var r1=function(v){ return Math.round(v*10)/10; };
+  put('Dietas',['Cliente','Día','Comida','Plato','Alimento','Gramos','Kcal','Proteína (g)','Hidratos (g)','Grasas (g)'],'sssssnnnnn',[22,16,14,30,30,9,8,12,12,11],
+    [].concat.apply([],X.map(function(x){ var P=(x.d.dieta&&x.d.dieta.planes)||[], L=[];
+      P.forEach(function(p){ (p.comidas||[]).forEach(function(m){ (m.opciones||[]).forEach(function(o){ (o.items||[]).forEach(function(a){ var q=+a.q||0, b=a.b||[0,0,0,0];
+        L.push([x.n,p.nombre||'',m.nombre||'',o.nombre||'',a.n||'',q||'',Math.round((+b[0]||0)*q/100),r1((+b[1]||0)*q/100),r1((+b[2]||0)*q/100),r1((+b[3]||0)*q/100)]); }); }); }); });
+      return L; })),function(n){ return n+(n===1?' alimento':' alimentos'); });
+  put('Rutinas',['Cliente','Rutina','Días','Desde','Hasta','Ejercicio','Series','Repeticiones','RIR','Kg','Descanso (s)','Nota'],'sssddsnsssns',[22,22,12,12,12,32,8,14,8,8,12,36],
+    [].concat.apply([],X.map(function(x){ var L=[]; (x.d.rutinas||[]).forEach(function(r){ var dd=(r.dias||[]).map(function(d){ return EX_DIAS[d]||d; }).join(' ');
+      var uno=function(e,pre){ var S=e.sets||[], v=function(k){ var u=S.map(function(s){ return s[k]==null?'':String(s[k]); }).filter(String); var w=u.filter(function(a,i){ return u.indexOf(a)===i; }); return w.join(' · '); };
+        L.push([x.n,r.nombre||'',dd,r.desde||'',r.hasta||'',(pre||'')+(e.n||''),S.length||exNum(e.s),v('r')||exNum(e.r),v('rir')||exNum(e.rir),v('kg'),exNum(e.d),e.nota||'']); };
+      (r.ejercicios||[]).forEach(function(e){ if(e&&e.tipo==='bloque') (e.ej||[]).forEach(function(y){ uno(y,(e.n||'Bloque')+' · '); }); else if(e&&e.tipo==='run') L.push([x.n,r.nombre||'',dd,r.desde||'',r.hasta||'',(e.n||'Carrera'),'','','','','',e.nota||'']); else if(e) uno(e); }); });
+      return L; })),function(n){ return n+(n===1?' ejercicio':' ejercicios'); });
+  put('Cuestionarios',['Cliente','Respondido','Apartado','Respuesta'],'sdss',[22,12,26,90],
+    [].concat.apply([],X.map(function(x){ var q=x.d.cuestionario; if(!q||!q.respuestas) return []; var S=(q.preguntas&&q.preguntas.secciones)||[], R=q.respuestas, L=[], ya={};
+      S.forEach(function(s){ ya[s.id]=1; var t=exRespuesta(s,R[s.id]); if(t) L.push([x.n,String(q.respondido||'').slice(0,10),s.t||s.id,t]); });
+      Object.keys(R).forEach(function(k){ if(ya[k]) return; var t=exRespuesta(null,R[k]); if(t) L.push([x.n,String(q.respondido||'').slice(0,10),k,t]); });
+      return L; })),function(n){ return n+(n===1?' respuesta':' respuestas'); });
+  put('Notas y tareas',['Cliente','Tipo','Título','Para el','Hecha el','Estado','Nota','Resultado'],'sssddsss',[22,12,32,12,12,12,40,30],
+    [].concat.apply([],X.map(function(x){ return (x.d.actuaciones||[]).map(function(a){ return [x.n,a.tipo||'',a.titulo||'',a.prevista||'',String(a.fecha||'').slice(0,10),a.estado||'',a.nota||'',a.resultado||'']; }); })),function(n){ return n+(n===1?' nota':' notas'); });
+  if(lib){
+    put('Tus ejercicios',['Ejercicio','Grupo','Vídeo','Indicaciones'],'ssss',[34,16,36,60],((lib.banco&&lib.banco.lista)||[]).map(function(b){ return [b.nombre,b.grupo||'',b.video||'',b.indicaciones||'']; }),function(n){ return n+(n===1?' ejercicio':' ejercicios'); });
+    var AL=((lib.nutri&&lib.nutri.alimentos)||[]).filter(function(a){ return !a.base&&(CO.casa||!a.mo||a.moV); });
+    put('Tus alimentos',['Alimento','Marca','Kcal (100 g)','Proteína (g)','Hidratos (g)','Grasas (g)','Unidad','Añadido por'],'ssnnnnss',[34,16,12,12,12,11,18,22],
+      AL.map(function(a){ var b=a.b||[]; return [a.n||'',a.m||'',exNum(b[0]),exNum(b[1]),exNum(b[2]),exNum(b[3]),a.u&&a.u[0]?a.u[0]+(a.u[1]?' ('+a.u[1]+' g)':''):'',a.de?(a.deN||'un cliente'):'Tú']; }),function(n){ return n+(n===1?' alimento':' alimentos'); });
+    var RC=((lib.nutri&&lib.nutri.recetas)||[]).filter(function(r){ return CO.casa||!r.mo||r.moV; });
+    put('Tus recetas',['Receta','Raciones','Minutos','Ingredientes','Elaboración'],'snnss',[32,9,9,60,80],
+      RC.map(function(r){ return [r.nombre||'',exNum(r.raciones),r.min||'',(r.items||[]).map(function(a){ return (a.n||'')+(a.q?' '+a.q+' g':''); }).join(', '),r.texto||'']; }),function(n){ return n+(n===1?' receta':' recetas'); });
+  }
+  return H;
+}
+function exLibro(X,lib,uno){
+  var H=exHojas(X,lib), nom=CO.coachNombre&&CO.coachNombre!=='tu coach'?CO.coachNombre:'', hoyT=String(CO.hoy||hoyStr()).slice(0,10).split('-').reverse().join('/');
+  H.forEach(function(h){ h.q=h.q(h.L.length); });
+  var nE=X.reduce(function(a,x){ return a+(x.d.sesiones||[]).length; },0);
+  var res=xlResumen(uno?'MOOD ON · Datos de '+uno:'MOOD ON · Tus datos de entrenador',(nom&&!uno?nom+' · ':'')+'Exportado el '+hoyT+(uno?'':' · '+X.length+(X.length===1?' cliente':' clientes')),H,
+    ['Lleva datos personales y de salud: guárdalo en un sitio seguro y no lo compartas.','Las fotos no van en el Excel.'+(uno?'':' Tus cobros, en Pagos → Tu negocio → Exportar a Excel.')]);
+  return { u8:xlLibro(res,H), H:H, nE:nE };
+}
+/* la ventana y la descarga */
+CO.exArch=true;
+function exVentana(){
+  var L=CO.lista||[], nA=L.filter(function(c){ return c.activa!==false; }).length, nT=L.length;
+  var F=[['clientes','Clientes',(CO.exArch?nT:nA)+((CO.exArch?nT:nA)===1?' cliente':' clientes')+': ficha, plan, objetivo y notas'],['pesa','Entrenos','Cada entreno y cada serie: kilos, repeticiones y RIR'],['peso','Peso y medidas','Con su fecha'],
+    ['cal','Check-ins y pasos','Energía, sueño y pasos de cada día'],['dieta','Dietas','La de ahora de cada cliente, comida a comida'],['modelo','Rutinas','Las de cada cliente, con series y descansos'],['cuest','Cuestionarios, notas y tareas','Sus respuestas y tus notas'],['lista','Tu biblioteca','Tus ejercicios, alimentos y recetas']];
+  return '<h2>Exportar tus datos</h2><p class="muted sm">Todo lo tuyo y de tus clientes en un solo Excel: tu copia de seguridad, o para llevártelo a donde quieras.</p>'+
+    '<div class="ex-l">'+F.map(function(x){ return '<div class="ex-r"><i>'+ic(x[0])+'</i><span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></div>'; }).join('')+'</div>'+
+    (nT>nA?'<div class="fila"><span>Incluir clientes archivados<small class="fila-s">Los que ya no están contigo también salen, marcados como «Archivado» ('+(nT-nA)+').</small></span><button class="sw'+(CO.exArch?' on':'')+'" data-a="exArch" aria-pressed="'+!!CO.exArch+'" aria-label="Incluir clientes archivados"><i></i></button></div>':'')+
+    '<button class="btn mt ex-b" data-a="exTodo">'+ic('descargar')+'Descargar todo en Excel</button>'+
+    '<p class="ex-av">'+ic('info')+'<span>Lleva datos personales y de salud de tus clientes: guárdalo en un sitio seguro y no lo compartas.</span></p>'+
+    '<p class="muted sm">Las fotos no van en el Excel. Tus cobros siguen en Pagos → Tu negocio → Exportar a Excel. Para un solo cliente, en su ficha: «Exportar sus datos».</p><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>';
+}
+A.coExportar=function(){ try{ sdCuPoner(false); }catch(e){} modal(exVentana()); };
+A.mnExportar=function(){ cerrarModal(); A.coExportar(); };
+A.exArch=function(){ CO.exArch=!CO.exArch; modal(exVentana()); };
+function exListo(r,nombre,txt){
+  var u=URL.createObjectURL(new Blob([r.u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  modal('<h2>Tu Excel está listo</h2><p class="muted">'+txt+'</p>'+
+    '<a class="btn mt ex-b" href="'+u+'" download="'+esc(nombre)+'">'+ic('descargar')+'Descargar '+esc(nombre)+'</a>'+
+    '<p class="ex-av">'+ic('info')+'<span>Lleva datos personales y de salud: guárdalo en un sitio seguro y no lo compartas.</span></p>'+
+    '<div class="ex-l ex-g">'+r.H.map(function(h){ return '<div class="ex-r sm"><span><b>'+esc(h.t)+'</b><small>'+esc(h.q)+'</small></span></div>'; }).join('')+'</div><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
+}
+function exLeer(id,n){      // lo de un cliente, con dos intentos más si falla
+  return api('coachClienta',CO.pin,id).catch(function(){ return new Promise(function(ok){ setTimeout(ok,900); }).then(function(){ return api('coachClienta',CO.pin,id); }); })
+    .catch(function(){ return new Promise(function(ok){ setTimeout(ok,2000); }).then(function(){ return api('coachClienta',CO.pin,id); }); })
+    .then(function(d){ if(!d||!d.clienta) throw new Error('No he podido leer a '+n+'.'); return { n:d.clienta.nombre||n, d:d }; });
+}
+function exNombre(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').toLowerCase()||'cliente'; }
+A.exTodo=function(el){ if(el&&el.disabled) return; if(el) el.disabled=true;
+  var L=(CO.lista||[]).filter(function(c){ return CO.exArch||c.activa!==false; }), X=[], i=0, ok=true;
+  var paso=function(){ var m=document.querySelector('#modal .ex-pr'); if(m) m.innerHTML='<b>Preparando tu Excel…</b><small>'+i+' de '+L.length+(L.length===1?' cliente':' clientes')+'</small><i><u style="width:'+Math.round(i*100/Math.max(1,L.length))+'%"></u></i>'; };
+  modal('<h2>Exportar tus datos</h2><div class="ex-pr"></div><p class="muted sm">No cierres esta ventana: lo leo cliente a cliente, sin cambiar nada.</p>'); paso();
+  var sig=function(){ if(i>=L.length) return Promise.resolve(); var c=L[i]; return exLeer(c.id,c.nombre).then(function(x){ X.push(x); i++; paso(); return sig(); }); };
+  sig().then(function(){ var m=document.querySelector('#modal .ex-pr'); if(m) m.innerHTML='<b>Tu biblioteca…</b><small>Ejercicios, alimentos y recetas</small><i><u style="width:100%"></u></i>';
+      return Promise.all([api('coachBanco',CO.pin),api('coachNutricion',CO.pin)]); })
+    .then(function(B){ var r=exLibro(X,{banco:B[0],nutri:B[1]}); exListo(r,'moodon_tus_datos_'+String(CO.hoy||hoyStr()).slice(0,10)+'.xlsx',X.length+(X.length===1?' cliente':' clientes')+', cada apartado en su pestaña.'); })
+    .catch(function(e){ modal('<h2>No se ha podido preparar</h2><p class="muted">'+esc(limpiaErr(e))+' No se ha descargado nada a medias. Vuelve a intentarlo en un momento.</p><button class="btn mt" data-a="coExportar">Volver a intentarlo</button><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>'); });
+};
+A.exCliente=function(el){ var id=CO.cid; if(!id) return; var c=(CO.lista||[]).filter(function(x){ return x.id===id; })[0]||{}, n=c.nombre||(CO.d&&CO.d.clienta&&CO.d.clienta.nombre)||'';
+  modal('<h2>Exportar sus datos</h2><div class="ex-pr"><b>Preparando el Excel de '+esc(nomCorto(n))+'…</b><i><u style="width:60%"></u></i></div>');
+  exLeer(id,n).then(function(x){ var r=exLibro([x],null,x.n); exListo(r,'moodon_'+exNombre(x.n)+'_'+String(CO.hoy||hoyStr()).slice(0,10)+'.xlsx','Todo lo de '+esc(x.n)+', cada apartado en su pestaña. También sirve si te pide sus datos.'); })
+    .catch(function(e){ modal('<h2>No se ha podido preparar</h2><p class="muted">'+esc(limpiaErr(e))+' Vuelve a intentarlo en un momento.</p><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>'); });
 };
 /* =====================================================================
    v53.4.130 · TU PÁGINA: la página de cada entrenador para posibles clientes (moodonapp.com/<nombre>). Es SU marca: su foto, su logo,
