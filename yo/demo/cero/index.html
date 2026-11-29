@@ -5374,6 +5374,10 @@ html.pic45.e43 .pf28 .pf28-i.c-x{color:#C0392B!important}
 /* fz46: el pronóstico, sin partir «8 %» en dos líneas cuando una va muy por detrás */
 html.fz46 .pr43-b i{min-width:52px;white-space:nowrap}html.fz46 .pr43-b i b{white-space:nowrap}
 html.fz46 .hx43-l .b i{border:0;border-top:2.5px dashed #0D0D10;height:0;border-radius:0;width:16px}
+/* niv46 (19:20): tu nivel dentro de «Progresión por ejercicio» (tarjeta negra) */
+.n46-pe{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"t t i" "b b i" "e e i";align-items:center;column-gap:10px;row-gap:6px;width:100%;margin:12px 0 6px;padding:12px 14px;border:0;border-radius:16px;background:rgba(255,255,255,.07);color:#fff;font:inherit;text-align:left}
+.n46-pe .n46-pt{grid-area:t;display:flex;align-items:baseline;justify-content:space-between;gap:10px}.n46-pe .n46-pt small{font-size:11.5px;font-weight:700;color:#9AE6FF}.n46-pe .n46-pt b{font-size:15px;font-weight:800}.n46-pe .n46-pt b.sm{font-size:13px}
+.n46-pe .n46-bar{grid-area:b}.n46-pe .n46-bar i{background:rgba(255,255,255,.14)}.n46-pe em{grid-area:e;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.62)}.n46-pe>svg{grid-area:i;stroke:rgba(255,255,255,.6)}
 
 </style>
 <style>#demo-b{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:6px;background:#111;color:#fff;border-radius:14px;padding:4px 5px 4px 12px;font:700 11.5px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}#demo-b button,#demo-b a{border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 11px "Plus Jakarta Sans",system-ui,sans-serif;padding:4px 9px;cursor:pointer;text-decoration:none}#demo-b span{margin-right:2px}#demo-b .demo-rev{background:#E0A100;color:#111}.pad,.pad-tab{padding-top:calc(50px + env(safe-area-inset-top))!important}.ses-cab{padding-top:calc(42px + env(safe-area-inset-top))!important}.toast{top:calc(44px + env(safe-area-inset-top))!important}.acc{padding-top:44px}.acc-top::after{content:"Demo: inventa un email y una contraseña. No se envía nada ni se crea ninguna cuenta de verdad.";display:block;margin:12px auto 0;max-width:340px;background:var(--ambar-bg);color:var(--ambar-tx);border:1px solid var(--ambar-b);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:600;line-height:1.4;text-align:left}</style></head>
@@ -5832,7 +5836,7 @@ function demoRuns() {
 }
 function demoIr(tab) { S.pant = null; S.pila = []; S.tab = tab; pintar(); try { window.scrollTo(0, 0); } catch (e) { } }
 /* 29 nov, 18:43 (Javier: «el resto, aplica, y en la demo intenta simularlo para ver cómo quedaría»): en la demo, encendido; en la app de verdad, apagado hasta su OK */
-window.V35_DEMO = { fz46: '1', prg46: '1', riv46: '1', niv46: '1' };
+/* 19:20: publicado para todas en yo-1.114 (ya no hace falta V35_DEMO) */
 /* tus rivales en los entrenos: en la demo, Laura, Dani y Sara desde el principio (en la app de verdad, al abrir su duelo) */
 (function () { var t = setInterval(function () { if (!window.S || !S.user) return; clearInterval(t); var k = 'yo_riv46_' + S.user.id; try { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([{ p: 'plaura0demo', n: 'Laura M.' }, { p: 'pdani00demo', n: 'Dani R.' }, { p: 'psara00demo', n: 'Sara L.' }])); } catch (e) { } }, 400); })();
 function demoDuelo(p, modo) { var C = CMU(); S.x.du46 = modo; S.pant = null; S.pila = []; S.tab = 'comu'; pintar();
@@ -5840,15 +5844,7 @@ function demoDuelo(p, modo) { var C = CMU(); S.x.du46 = modo; S.pant = null; S.p
 function demoEntrenoRival() { if (S.ses) return A.abrirSes(); var T = {}; fzResumen().ej.slice(0, 12).forEach(function (x) { T[clave(x.n)] = 1; });
   var r = S.rutinas.slice().sort(function (a, b) { var f = function (q) { return (q.ej || []).filter(function (e) { return T[clave(e.n)]; }).length; }; return f(b) - f(a); })[0]; S.pant = null; S.pila = []; S.tab = 'entreno'; empezarSes(r); }
 window.YO_REVISAR = [
-  { t: 'Por aprobar · Tus rivales del duelo, dentro del entreno (29 nov)', d: 'Empieza un entreno: debajo de cada ejercicio que compartes con Laura, Dani o Sara sale su mejor serie y con cuánto le ganas. Si la superas al marcar una serie: «¡Asalto ganado!». Toca la franja para ver a las tres.',
-    ir: function () { demoEntrenoRival(); } },
-  { t: 'Por aprobar · El duelo de progreso (29 nov)', d: 'En el duelo, «Fuerza / Progreso»: gana quien más ha mejorado en el último mes, en %. Sara pierde en fuerza, pero en progreso te gana.',
-    ir: function () { demoDuelo('psara00demo', 'p'); } },
-  { t: 'Por aprobar · Tu nivel en cada ejercicio, y compartirlo (29 nov)', d: 'Entreno → Progreso → Rendimiento → «Tu nivel»: principiante, novata, intermedia, avanzada o élite según tu peso. «Compartir mi nivel» hace la imagen (sin tu peso).',
-    ir: function () { S.pant = null; S.pila = []; S.tab = 'entreno'; S.sub = 'progreso'; S.x.p3 = 'ren'; pintar(); setTimeout(function () { A.niv46(); }, 200); } },
-  { t: 'Por aprobar · El duelo: el cartel con los asaltos y kilos que existen (29 nov)', d: 'Arriba, los asaltos ganados (antes, una nota «Élite» que salía casi siempre a las dos). En las misiones, kilos de discos (60, no 59). Y abajo, «Laura, en tus entrenos», para quitarla si quieres.',
-    ir: function () { demoDuelo('pdani00demo', 'f'); } },
-  /* 22 nov, 19:45: publicado en yo-1.28 borrar una serie deslizándola a la izquierda (solo usuaria) */
+  /* 29 nov, 19:20: publicados en yo-1.114 tus rivales en el entreno, el duelo de progreso, tu nivel en cada ejercicio y los arreglos del duelo */
   { t: 'Por aprobar · «Añadir a comida» con el color de cada comida (21 nov)', d: 'Nutrición → + en una comida: desayuno ámbar, comida verde, merienda coral, cena azul. A · Acentos (en la demo) o B · Fondo suave.',
     ir: function () { demoIr('nutri'); setTimeout(function () { A.nBuscar({ dataset: { c: '1' } }); }, 300); } },
   { t: 'Por aprobar · «Tus pasos»: la semana en barras (21 nov)', d: 'Inicio → toca «Pasos»: la semana con la línea de tu objetivo, la media, semanas anteriores y apuntar a mano el día que toques.',
@@ -6588,7 +6584,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.113';
+var YO_V = 'yo-1.114';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno */
@@ -6666,7 +6662,7 @@ function v32(k) { var d = window.V32_DEMO; return (d && d[k] != null ? d[k] : V3
 var V33 = { com: '1', lk3: '1', pfn: '', icn: '1', pfh: '1' };      // 17:01: comentarios, «117 me gusta» e iconos en negro; pfh: tu Perfil sin los números (van al perfil de la Comunidad)
 function v33(k) { var d = window.V33_DEMO; return (d && d[k] != null ? d[k] : V33[k]) || ''; }
 /* 28 nov, 18:09 y 18:24 (Javier): onb: el alta más visual (negro y un toque de color); ini: el Inicio de quien no lleva programa ni calorías, con su semáforo muscular */
-var V35 = { onb: '1', ini: '', carp: '1', shl: '1', rut: '', wid: '1', sav: '1', xls: '1', nof: '', pfa: '1', cmp: 'pro', gui: 'b', cal: '1', inf2: '1', mac2: '', cyc2: '', faq2: '', fic2: '1', wed: '1', met2: '1', v38: '1', fd41: '1', mdv: '', fd42: '1', pf42: '', e43: 'a', e43p: '1', e43t: '', ini44: '', rut44: '2', pro44: '2', tic44: '1', pav44: '1', grf44: '1', tab44: '2', fd45: '1', tit45: '1', dbl45: '1', rcn45: '1', enc45: '1', ico45: '2', chp45: '', pic45: '1' };      // yo-1.112 (17:43, Javier: «así, y lo de Ajustes OK, aplica a todos»): fondo blanco A, títulos, doble toque, notas de recetas, la cabecera de Entreno en pastilla negra (1), los iconos de Comunidad en círculos negros (2) y Perfil con iconos; los filtros, como estaban      // propuestas (17:27): fd45 el fondo blanco en todas las pestañas (A, aprobada; se publica con lo demás), tit45 títulos más marcados, dbl45 doble toque = me gusta, rcn45 notas de recetas resaltadas, enc45 '1'/'2' la cabecera de Entreno en negro, ico45 '1'/'2' los iconos de Comunidad en negro, chp45 'a'/'b'/'c' los filtros Todo/Entrenos/Recetas; pic45 (17:40) iconos en las filas de Perfil, como en Ajustes de Comunidad      // yo-1.111 (17:12, Javier: «negro flotante mejor… aplica las gráficas»): grf44, las gráficas de Progreso con los colores de la del perfil; tab44 '2', la barra de abajo negra y flotante      // yo-1.105 (11:57, Javier: «la A y aplica ya todo»): cmp 'pro', el duelo de fuerza en su versión pro (Supabase 023); mdv: medallas con nombres claros (A) · yo-1.104 (11:17, Javier: «lo de la comunidad más pequeño, perfecto»): fd41, las publicaciones más recogidas      // yo-1.103 (29 nov, 10:36, Javier: «me gusta todo salvo comparar fuerza, aplica lo demás»): gui b, cal, inf2, pfa, fic2, wed, met2 y v38; cmp sigue apagado (se rehace)      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
+var V35 = { onb: '1', ini: '', carp: '1', shl: '1', rut: '', wid: '1', sav: '1', xls: '1', nof: '', pfa: '1', cmp: 'pro', gui: 'b', cal: '1', inf2: '1', mac2: '', cyc2: '', faq2: '', fic2: '1', wed: '1', met2: '1', v38: '1', fd41: '1', mdv: '', fd42: '1', pf42: '', e43: 'a', e43p: '1', e43t: '', ini44: '', rut44: '2', pro44: '2', tic44: '1', pav44: '1', grf44: '1', tab44: '2', fd45: '1', tit45: '1', dbl45: '1', rcn45: '1', enc45: '1', ico45: '2', chp45: '', pic45: '1', fz46: '1', prg46: '1', riv46: '1', niv46: '1' };      // yo-1.114 (19:20, Javier: «lo de qué nivel tienes en cada ejercicio, que salga en progresión por ejercicio; aplica ya todo»): el duelo nuevo para todas (Supabase 025 aplicada)      // yo-1.112 (17:43, Javier: «así, y lo de Ajustes OK, aplica a todos»): fondo blanco A, títulos, doble toque, notas de recetas, la cabecera de Entreno en pastilla negra (1), los iconos de Comunidad en círculos negros (2) y Perfil con iconos; los filtros, como estaban      // propuestas (17:27): fd45 el fondo blanco en todas las pestañas (A, aprobada; se publica con lo demás), tit45 títulos más marcados, dbl45 doble toque = me gusta, rcn45 notas de recetas resaltadas, enc45 '1'/'2' la cabecera de Entreno en negro, ico45 '1'/'2' los iconos de Comunidad en negro, chp45 'a'/'b'/'c' los filtros Todo/Entrenos/Recetas; pic45 (17:40) iconos en las filas de Perfil, como en Ajustes de Comunidad      // yo-1.111 (17:12, Javier: «negro flotante mejor… aplica las gráficas»): grf44, las gráficas de Progreso con los colores de la del perfil; tab44 '2', la barra de abajo negra y flotante      // yo-1.105 (11:57, Javier: «la A y aplica ya todo»): cmp 'pro', el duelo de fuerza en su versión pro (Supabase 023); mdv: medallas con nombres claros (A) · yo-1.104 (11:17, Javier: «lo de la comunidad más pequeño, perfecto»): fd41, las publicaciones más recogidas      // yo-1.103 (29 nov, 10:36, Javier: «me gusta todo salvo comparar fuerza, aplica lo demás»): gui b, cal, inf2, pfa, fic2, wed, met2 y v38; cmp sigue apagado (se rehace)      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
 function v35(k) { var d = window.V35_DEMO; return (d && d[k] != null ? d[k] : V35[k]) || ''; }
 function v31(k) { var d = window.V31_DEMO; return (d && d[k] != null ? d[k] : V31[k]) || ''; }
 function fibraObj(N) { return N && N.kcal ? Math.round(N.kcal * 14 / 1000) : 25; }      // 14 g por cada 1.000 kcal (unos 25 g al día)
@@ -13771,6 +13767,7 @@ function p3CardEj(E) {
     h += '<div class="p3-dato p4-dato"><small>' + esc(p3Largo(x.f)) + (si === L.length - 1 ? ' · la última vez' : '') + '</small><b>' + esc(txt(val(x))) + (kg ? ' <em>× ' + x.top.r + '</em>' : '') + '</b>' +
       /* yo-1.74 (Javier, 21:48): fuera las series del día debajo de los kilos («si te sobra, lo quito»: «sí, quítalo»); están en «Ver la sesión» */
       '<span class="p4-df"><span>' + (pr ? esc(dfT) + ' que el ' + esc(p3Dia(pr.f)) : '') + '</span><button class="link" data-a="verSes" data-id="' + esc(x.id) + '"' + verSesAt(n, x.top) + '>Ver la sesión' + ic('sig', 13) + '</button></span></div>';
+    if (v35('niv46') && kg) h += niv46Pe(n);      // 19:20 (Javier: «lo de qué nivel tienes en cada ejercicio, que salga en progresión por ejercicio»)
     h += p3Linea(L.map(function (y) { return { v: val(y), l: p3Dia(y.f), ar: p3Dia(y.f) + ': ' + txt(val(y)) + (kg ? ' × ' + y.top.r : '') }; }), { sel: si, hero: 1, act: 'p3Pt', uni: uni, min: kg ? 5 : 3, ar: (kg ? 'Peso levantado' : 'Tu mejor serie') + ' cada día' });
     if (ti === 'asist') h += '<small class="p3-nt">Con ayuda, los kilos no se comparan: se ven tus repeticiones.</small>';
   }
@@ -14296,6 +14293,12 @@ function niv46Lienzo(D, modo) {
     return cv;      // sin fondo: lo recorta cajaImg
   });
 }
+
+/* 19:20 (Javier): tu nivel en el ejercicio que estás viendo, dentro de «Progresión por ejercicio» (al tocarlo, todos) */
+function niv46Pe(n) { if (!niv46Tabla(n)) return ''; var D = niv46Datos(), o = D.L.filter(function (x) { return clave(x.n) === clave(n); })[0];
+  if (!D.bw) return '<button class="n46-pe" data-a="pesoAnotar"><span class="n46-pt"><small>Tu nivel en este ejercicio</small><b class="sm">Anota tu peso para verlo</b></span>' + ic('sig', 15, null, 2.2) + '</button>';
+  if (!o) return '';
+  return '<button class="n46-pe" data-a="niv46"><span class="n46-pt"><small>Tu nivel en este ejercicio</small><b>' + esc(o.nv) + '</b></span>' + niv46Barra(o.v) + '<em>' + (o.sig ? 'Para ' + esc(o.sig.nv.toLowerCase()) + ': 1RM ≈ ' + fN(Math.round(o.sig.e1)) + ' kg' : 'Lo más alto') + '</em>' + ic('sig', 15, null, 2.2) + '</button>'; }
 
 ;
 /* 22 nov, 10:47 (OK a las maquetas del lanzamiento): «Etiqueta» (leer la etiqueta con una foto) escondida hasta que lea bien. Con ETQ_ON = true vuelve. */
