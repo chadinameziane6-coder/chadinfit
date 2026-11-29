@@ -5036,6 +5036,21 @@ html.e43t-c .n-com .n-ch2 .mi{display:none}html.e43t-c .n-com .n-ch2 b{color:var
 html.e43t-c .n-com .n-ch2 .n-add{background:#0D0D10!important;color:#fff!important;width:32px;height:32px}html.e43t-c .n-com .n-ch2 .n-add svg{stroke:#fff}
 html.e43t-c .n-com .n-pl{background:#E6E8EE!important}
 html.e43t-c .cop31,html.e43t-b .cop31{box-shadow:none!important;border:0!important}html.e43t-c .cop31{background:#E9EBF0!important;color:var(--tx)!important}
+/* e43p · las recetas del perfil: la foto primero y el nombre debajo; «Ver» abre la publicación (16:06) */
+.q43-rc{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin:10px 0 0}
+.q43-r{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:none;padding:0;font:inherit;color:var(--tx);text-align:left;min-width:0}
+.q43-rf{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#EEF8F1;display:grid;place-items:center;color:#1E8A55;margin-bottom:6px;position:relative}
+.q43-rf.cm-foto{background:#E9EBF0}.q43-rf img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.q43-r b{font-size:14px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.q43-r small{font-size:12px;color:var(--tx2)}
+.q43-rv{margin-top:6px;height:28px;padding:0 14px;border-radius:8px;background:#0D0D10;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center}
+.q43-r .lk43{top:8px;right:8px}
+/* e43p · la portada: de fondo arriba y la foto encima, en el centro */
+.q43-cov{height:120px;margin:4px -16px 0;background-size:cover;background-position:center;position:relative;border-radius:0}
+.q43.cov{margin-top:-48px;position:relative}.q43.cov .q43-av{box-shadow:0 0 0 4px #fff}
+.q43-cb{position:absolute;right:12px;bottom:10px;height:28px;padding:0 10px;border:0;border-radius:8px;background:rgba(13,13,16,.55);color:#fff;font:inherit;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}.q43-cb svg{stroke:#fff}
+.q43-mas{display:block;margin:8px auto 0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#5B63D6}
+.q43-por{margin:6px 0 4px}
 
 </style>
 <style>#demo-b{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:6px;background:#111;color:#fff;border-radius:14px;padding:4px 5px 4px 12px;font:700 11.5px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}#demo-b button,#demo-b a{border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 11px "Plus Jakarta Sans",system-ui,sans-serif;padding:4px 9px;cursor:pointer;text-decoration:none}#demo-b span{margin-right:2px}#demo-b .demo-rev{background:#E0A100;color:#111}.pad,.pad-tab{padding-top:calc(50px + env(safe-area-inset-top))!important}.ses-cab{padding-top:calc(42px + env(safe-area-inset-top))!important}.toast{top:calc(44px + env(safe-area-inset-top))!important}.acc{padding-top:44px}</style></head>
@@ -5157,7 +5172,7 @@ html.e43t-c .cop31,html.e43t-b .cop31{box-shadow:none!important;border:0!importa
     if(fn==='yo_comu_bloquear'){ var o=null; for(var k in C.per) if(C.per[k].pid===a.p) o=k; if(!o||o===u) return E('Esa persona no está en Comunidad');
       C.bloq=C.bloq.filter(function(b){ return !(b.a===u&&b.b===o); }); if(a.si){ C.bloq.push({a:u,b:o}); C.sigue=C.sigue.filter(function(f){ return !((f.a===u&&f.b===o)||(f.a===o&&f.b===u)); }); } return R(null); }
     if(fn==='yo_comu_silenciar'){ var o=uid(a.p); if(!o||o===u) return E('Esa persona no está en Comunidad'); C.sil=C.sil.filter(function(s){ return !(s.a===u&&s.b===o); }); if(a.si) C.sil.push({a:u,b:o}); return R(null); }
-    if(fn==='yo_comu_denunciar'){ if(['pub','com','ava','por'].indexOf(a.tipo)<0) return E('Denuncia no válida'); C.den.push({tipo:a.tipo, obj:+a.obj, q:u, motivo:a.motivo}); return R(null); }
+    if(fn==='yo_comu_denunciar'){ if(['pub','com','ava','por','bio'].indexOf(a.tipo)<0) return E('Denuncia no válida'); C.den.push({tipo:a.tipo, obj:+a.obj, q:u, motivo:a.motivo}); return R(null); }
     if(fn==='yo_comu_copiar'){ var x=pub(a.pub); if(!x||!vis(u,x.u)) return E('Esa publicación ya no está'); if(x.u!==u&&!C.cop.some(function(c){ return c.p===x.id&&c.u===u; })) C.cop.push({p:x.id,u:u}); return R({rut:x.d.rut||null, rc:x.d.rc||null, tipo:x.d.tipo||'', t:x.d.t, nombre:(C.per[x.u]||{}).nombre}); }
     if(fn==='yo_comu_top'){ return R(C.pubs.filter(function(p){ return !p.oc&&!p.d.vis&&okPer(p.u)&&!C.per[p.u].privado&&vis(u,p.u)&&C.cop.some(function(c){ return c.p===p.id; }); }).map(pj).sort(function(x,y){ return y.copias-x.copias||y.id-x.id; }).slice(0,8)); }
     if(fn==='yo_comu_gente'){ var q=String(a.q||'').trim().toLowerCase(); return R(Object.keys(C.per).filter(function(k){ return k!==u&&okPer(k)&&vis(u,k)&&(q?C.per[k].nombre.toLowerCase().indexOf(q)>=0:!sigo(u,k)); }).map(function(k){ var L=C.pubs.filter(function(p){ return p.u===k&&!p.oc; });
@@ -5170,7 +5185,7 @@ html.e43t-c .cop31,html.e43t-b .cop31{box-shadow:none!important;border:0!importa
     if(fn==='yo_comu_persona'){ var o=null; for(var k in C.per) if(C.per[k].pid===a.p && (k===u || okPer(k))) o=k; if(!o||(o!==u&&!vis(u,o))) return E('Esa persona no está en Comunidad');
       return R({pid:a.p, nombre:C.per[o].nombre, yo:o===u, seguidores:cuenta(C.sigue,function(f){ return f.b===o&&C.per[f.a]&&C.per[f.a].activo; }), sigo:sigo(u,o), silencio:C.sil.some(function(s){ return s.a===u&&s.b===o; }),
         siguiendo:cuenta(C.sigue,function(f){ return f.a===o&&C.per[f.b]&&C.per[f.b].activo; }), nent:cuenta(C.pubs,function(x){ return x.u===o&&!x.oc&&x.d.tipo!=='rec'&&(o===u||x.d.vis!=='priv'); }), nrec:cuenta(C.pubs,function(x){ return x.u===o&&!x.oc&&x.d.tipo==='rec'&&(o===u||x.d.vis!=='priv'); }),      // 021
-        privado:!!C.per[o].privado, npubs:cuenta(C.pubs,function(x){ return x.u===o&&!x.oc&&x.d.vis!=='priv'; }), solicitado:C.sol.some(function(f){ return f.a===u&&f.b===o; }), fz:!!((C.fz||{})[o]||C.per[o].fzb), portada:C.per[o].por?C.per[o].por.f:null, portada_id:C.per[o].por?C.per[o].por.id:null, bio:C.per[o].bio||'', link:C.per[o].link||'',      // 020 · 024 (bio y enlace)
+        privado:!!C.per[o].privado, npubs:cuenta(C.pubs,function(x){ return x.u===o&&!x.oc&&x.d.vis!=='priv'; }), solicitado:C.sol.some(function(f){ return f.a===u&&f.b===o; }), fz:!!((C.fz||{})[o]||C.per[o].fzb), portada:C.per[o].por?C.per[o].por.f:null, portada_id:C.per[o].por?C.per[o].por.id:null, bio:C.per[o].bio||'', link:C.per[o].link||'', bio_id:(C.per[o].bio||C.per[o].link)?(C.per[o].bioId||(C.per[o].bioId=Object.keys(C.per).indexOf(o)+1)):null,      // 020 · 024 (bio y enlace)
         pubs:C.pubs.filter(function(p){ return p.u===o&&!p.oc&&veP(p); }).sort(function(x,y){ return y.id-x.id; }).slice(0,20).map(pj)}); }
     return E('Función desconocida: '+fn);
   }
@@ -6228,7 +6243,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.107';
+var YO_V = 'yo-1.108';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno */
@@ -6306,7 +6321,7 @@ function v32(k) { var d = window.V32_DEMO; return (d && d[k] != null ? d[k] : V3
 var V33 = { com: '1', lk3: '1', pfn: '', icn: '1', pfh: '1' };      // 17:01: comentarios, «117 me gusta» e iconos en negro; pfh: tu Perfil sin los números (van al perfil de la Comunidad)
 function v33(k) { var d = window.V33_DEMO; return (d && d[k] != null ? d[k] : V33[k]) || ''; }
 /* 28 nov, 18:09 y 18:24 (Javier): onb: el alta más visual (negro y un toque de color); ini: el Inicio de quien no lleva programa ni calorías, con su semáforo muscular */
-var V35 = { onb: '1', ini: '', carp: '1', shl: '1', rut: '', wid: '1', sav: '1', xls: '1', nof: '', pfa: '1', cmp: 'pro', gui: 'b', cal: '1', inf2: '1', mac2: '', cyc2: '', faq2: '', fic2: '1', wed: '1', met2: '1', v38: '1', fd41: '1', mdv: '', fd42: '1', pf42: '', e43: 'a', e43p: '', e43t: '' };      // yo-1.105 (11:57, Javier: «la A y aplica ya todo»): cmp 'pro', el duelo de fuerza en su versión pro (Supabase 023); mdv: medallas con nombres claros (A) · yo-1.104 (11:17, Javier: «lo de la comunidad más pequeño, perfecto»): fd41, las publicaciones más recogidas      // yo-1.103 (29 nov, 10:36, Javier: «me gusta todo salvo comparar fuerza, aplica lo demás»): gui b, cal, inf2, pfa, fic2, wed, met2 y v38; cmp sigue apagado (se rehace)      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
+var V35 = { onb: '1', ini: '', carp: '1', shl: '1', rut: '', wid: '1', sav: '1', xls: '1', nof: '', pfa: '1', cmp: 'pro', gui: 'b', cal: '1', inf2: '1', mac2: '', cyc2: '', faq2: '', fic2: '1', wed: '1', met2: '1', v38: '1', fd41: '1', mdv: '', fd42: '1', pf42: '', e43: 'a', e43p: '1', e43t: '' };      // yo-1.105 (11:57, Javier: «la A y aplica ya todo»): cmp 'pro', el duelo de fuerza en su versión pro (Supabase 023); mdv: medallas con nombres claros (A) · yo-1.104 (11:17, Javier: «lo de la comunidad más pequeño, perfecto»): fd41, las publicaciones más recogidas      // yo-1.103 (29 nov, 10:36, Javier: «me gusta todo salvo comparar fuerza, aplica lo demás»): gui b, cal, inf2, pfa, fic2, wed, met2 y v38; cmp sigue apagado (se rehace)      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
 function v35(k) { var d = window.V35_DEMO; return (d && d[k] != null ? d[k] : V35[k]) || ''; }
 function v31(k) { var d = window.V31_DEMO; return (d && d[k] != null ? d[k] : V31[k]) || ''; }
 function fibraObj(N) { return N && N.kcal ? Math.round(N.kcal * 14 / 1000) : 25; }      // 14 g por cada 1.000 kcal (unos 25 g al día)
@@ -16250,7 +16265,7 @@ A.cDesbloquear = function (el) {
 
 function denunciaHoja(tipo, id, n) {
   S.x.den = { tipo: tipo, id: +id };
-  hoja('<h2>' + (tipo === 'pub' ? 'Denunciar publicación' : tipo === 'ava' ? 'Denunciar su foto' : tipo === 'por' ? 'Denunciar su portada' : 'Denunciar comentario') + '</h2><p class="mut sm">¿Qué pasa? Lo revisa el equipo de MOOD ON. ' + esc(nom1(n) || 'La otra persona') + ' no sabrá quién lo ha denunciado.</p><div class="cm-mot">' +
+  hoja('<h2>' + (tipo === 'pub' ? 'Denunciar publicación' : tipo === 'ava' ? 'Denunciar su foto' : tipo === 'por' ? 'Denunciar su portada' : tipo === 'bio' ? 'Denunciar su biografía o su enlace' : 'Denunciar comentario') + '</h2><p class="mut sm">¿Qué pasa? Lo revisa el equipo de MOOD ON. ' + esc(nom1(n) || 'La otra persona') + ' no sabrá quién lo ha denunciado.</p><div class="cm-mot">' +
     MOTIVOS.map(function (m, i) { return '<label class="chk"><input type="radio" name="den-mot" value="' + i + '" data-ch="denMot"><span>' + m + '</span></label>'; }).join('') +
     '</div><label class="f">Cuéntanos más (si quieres)<textarea id="den-t" maxlength="200" rows="2"></textarea></label><button class="btn rojo" id="den-go" data-a="cDenunciarSi" disabled>Enviar denuncia</button><button class="btn sec" data-a="cerrarHoja">Cancelar</button>');
 }
@@ -16505,7 +16520,7 @@ A.cVerTodo = function (el) { var C = CMU(), id = +el.dataset.id, x = unaPub(id);
 function verRepinta(id) { var C = CMU(), x = C.verId && $('#hoja .vh35[data-id="' + C.verId + '"]') ? unaPub(C.verId) : null; if (x) verHoja(x); }
 /* 18:24 (Javier: «en el perfil de otra persona, en Fotos: que al tocar una foto no te lleve a la publicación, sino que la veas en grande; y ver todas»):
    la foto en grande sobre negro, con las de al lado deslizando o con las flechas, y «Ver la publicación» */
-A.cFotoVer = function (el) { var P = CMU().pers[el.dataset.p]; if (!P) return; var F = (P.pubs || []).filter(function (x) { return x.foto; }), i = F.map(function (x) { return x.id; }).indexOf(+el.dataset.id); if (i < 0) return; FV35 = { F: F, i: i }; fotoVerPinta(); };
+A.cFotoVer = function (el) { var P = CMU().pers[el.dataset.p]; if (!P) return; var F = (P.pubs || []).filter(function (x) { return x.foto && !(v35('e43p') && x.tipo === 'rec'); }), i = F.map(function (x) { return x.id; }).indexOf(+el.dataset.id); if (i < 0) return; FV35 = { F: F, i: i }; fotoVerPinta(); };
 var FV35 = null;
 function fotoVerPinta() {
   var V = FV35; if (!V) return; var x = V.F[V.i], C = CMU(), fs = (C.fotos || {})[x.id], cont = document.querySelector('.fv35');
@@ -16567,7 +16582,9 @@ function perfil43(P, nom, L, num3) {
     : P.sigo ? '<button class="q43-bt" data-a="cDejar" data-p="' + esc(P.pid) + '" data-n="' + esc(nom) + '">Siguiendo ' + ic('abajo', 12, null, 2.6) + '</button>' + (v35('cmp') && P.fz ? '<button class="q43-bt neg" data-a="cCmp" data-p="' + esc(P.pid) + '">♛ Duelo</button>' : '')
     : v31('priv') && P.privado && P.solicitado ? '<button class="q43-bt" data-a="cSolNo" data-p="' + esc(P.pid) + '">Solicitado</button>'
     : '<button class="q43-bt neg" data-a="' + (v31('priv') && P.privado ? 'cSolicitar' : 'cSeguir') + '" data-p="' + esc(P.pid) + '" data-n="' + esc(nom) + '">Seguir</button>';
-  var h = '<section class="q43">' + av + '<b class="q43-n">' + esc(nom) + (P.yo ? ' <span class="mio">TÚ</span>' : '') + '</b>' +
+  var por = P.portada || '';      // la portada (yo-1.95): de fondo arriba, con la foto encima
+  var h = (por ? '<div class="q43-cov pf40-cov" style="background-image:url(' + esc(por) + ')">' + (P.yo ? '<button class="q43-cb" data-a="cPortada">' + ic('foto', 13, null, 2.2) + 'Cambiar portada</button>' : '') + '</div>' : '') +
+    '<section class="q43' + (por ? ' cov' : '') + '">' + av + '<b class="q43-n">' + esc(nom) + (P.yo ? ' <span class="mio">TÚ</span>' : '') + '</b>' +
     (bio ? '<p class="q43-bio">' + esc(bio) + '</p>' : P.yo ? '<button class="q43-add" data-a="cBio">+ Añadir biografía</button>' : '') +
     (lk ? '<a class="q43-lk" href="' + esc(lk) + '" target="_blank" rel="noopener nofollow ugc">' + ic('enlace', 13, null, 2.4) + esc(link43Txt(lk)) + '</a>' : '') +
     '<div class="q43-num">' + num3.map(function (k) { return k[2] ? '<button data-a="cRed" data-v="' + k[2] + '"><b>' + k[0] + '</b><small>' + k[1] + '</small></button>' : '<span><b>' + k[0] + '</b><small>' + k[1] + '</small></span>'; }).join('') + '</div>' +
@@ -16578,13 +16595,17 @@ function perfil43(P, nom, L, num3) {
   if (nPriv) h += '<p class="p43-pv">' + ic('candado', 12, null, 2.4) + (nPriv === 1 ? '1 publicación solo la ves tú: lleva un candado' : nPriv + ' publicaciones solo las ves tú: llevan un candado') + '</p>';
   var fT = !!(C.fotTodas || {})[P.pid];
   if (F.length) { setTimeout(cargaFotosComu, 0);
-    h += '<div class="s43-t">' + (P.yo ? 'Fotos de tus entrenos' : 'Fotos de sus entrenos') + ' <small>' + F.length + '</small>' + (F.length > 6 ? '<button class="s43-m" data-a="cFotTodas" data-p="' + esc(P.pid) + '">' + (fT ? 'Ver menos' : 'Ver todas') + '</button>' : '') + '</div>';
+    h += '<div class="s43-t">' + (P.yo ? 'Fotos de tus entrenos' : 'Fotos de sus entrenos') + ' <small>' + F.length + '</small>' + '</div>';
     h += '<div class="q43-f">' + F.slice(0, fT ? 60 : 6).map(function (x) { var fs = (C.fotos || {})[x.id];
-      return '<button class="q43-ft" data-a="cFotoVer" data-p="' + esc(P.pid) + '" data-id="' + x.id + '" aria-label="Ver en grande: ' + esc(x.t) + '"><span class="cm-foto' + (fs ? ' ok' : '') + '" data-pf="' + x.id + '">' + (fs ? '<img src="' + fs + '" alt="">' : '') + '</span>' + lock43(x) + '</button>'; }).join('') + '</div>'; }
+      return '<button class="q43-ft" data-a="cFotoVer" data-p="' + esc(P.pid) + '" data-id="' + x.id + '" aria-label="Ver en grande: ' + esc(x.t) + '"><span class="cm-foto' + (fs ? ' ok' : '') + '" data-pf="' + x.id + '">' + (fs ? '<img src="' + fs + '" alt="">' : '') + '</span>' + lock43(x) + '</button>'; }).join('') + '</div>' + (F.length > 6 ? '<button class="pf35-mas q43-mas" data-a="cFotTodas" data-p="' + esc(P.pid) + '">' + (fT ? 'Ver menos' : 'Ver todas las fotos (' + F.length + ')') + '</button>' : ''); }
   if (RU.length) h += '<div class="s43-t">Rutinas <small>' + RU.length + '</small></div><div class="q43-ru">' + RU.map(function (x) {
     return '<div class="q43-c"><i class="q43-tab"></i><small>' + x.nej + (x.nej === 1 ? ' ejercicio' : ' ejercicios') + ' · ' + (x.nser || 0) + ' series</small><b>' + esc(x.t) + '</b>' + lock43(x) +
       '<span class="q43-cb">' + (P.yo ? '<button class="q43-g" data-a="cIrPub" data-id="' + x.id + '">Ver</button>' : '<button class="q43-g" data-a="cVer" data-id="' + x.id + '">Ver</button>' + gBtn(x, 'q43-g s', 0, 13)) + '</span></div>'; }).join('') + '</div>';
-  if (R.length) h += '<div class="s43-t">Recetas <small>' + R.length + '</small></div>' + R.map(function (x) { return cardPub(x); }).join('');
+  // 16:06 (Javier): «las recetas, con la foto primero, que queda súper bonito el perfil, y el nombre debajo; y al dar a Ver, que te lleve a la publicación»
+  if (R.length) { if (R.some(function (x) { return x.foto; })) setTimeout(cargaFotosComu, 0);
+    h += '<div class="s43-t">Recetas <small>' + R.length + '</small></div><div class="q43-rc">' + R.map(function (x) { var fs = (C.fotos || {})[x.id], r = x.rc || {};
+      return '<button class="q43-r" data-a="cUna" data-id="' + x.id + '" aria-label="Ver la receta: ' + esc(x.t) + '"><span class="q43-rf' + (x.foto ? ' cm-foto' + (fs ? ' ok' : '') : '') + '"' + (x.foto ? ' data-pf="' + x.id + '"' : '') + '>' + (fs ? '<img src="' + fs + '" alt="">' : ic('olla', 26, null, 1.8)) + '</span>' + lock43(x) +
+        '<b>' + esc(x.t) + '</b><small>' + (r.k != null ? fmil(r.k) + ' kcal · ' + Math.round(r.p || 0) + ' g prot.' : (r.ing || []).length + ' ingredientes') + '</small><span class="q43-rv">Ver</span></button>'; }).join('') + '</div>'; }
   h += '<div class="s43-t">Publicaciones <small>' + E.length + '</small></div>';
   h += E.length ? E.map(function (x) { return cardPub(x); }).join('') : '<p class="mut sm p43-v">' + (P.yo ? 'Todavía no has compartido ningún entreno.' : 'Todavía no ha compartido ningún entreno.') + '</p>';
   return h;
@@ -16601,6 +16622,7 @@ A.cBio = function () { var e = CMU().est || {};
     '<label class="f">Biografía<textarea id="cb43-b" maxlength="150" rows="3" placeholder="Ej.: entreno fuerza 4 días a la semana">' + esc(e.bio || '') + '</textarea></label>' +
     '<label class="f">Enlace (opcional)<input id="cb43-l" maxlength="120" value="' + esc(e.link || '') + '" placeholder="@tu_instagram o tuweb.com" autocomplete="off" autocapitalize="off"></label>' +
     '<small class="mut">Con @usuario se pone tu Instagram. No pongas datos de otras personas.</small>' +
+    '<button class="fila-b q43-por" data-a="cPortada"><b>Portada</b><small>' + (e.portada ? 'Cambiarla o quitarla' : 'Poner una foto de fondo en tu perfil') + '</small></button>' +
     '<button class="btn" data-a="cBioSi">Guardar</button><button class="btn sec" data-a="cerrarHoja">Cancelar</button>'); };
 A.cBioSi = function (el) { var C = CMU(); if (el.disabled) return;
   var b = String(($('#cb43-b') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 150), l = link43Norm(($('#cb43-l') || {}).value);
@@ -16683,6 +16705,7 @@ A.cPerMenu = function () {
   hoja('<h2>' + esc(P.nombre) + '</h2>' + (P.silencio ? '<button class="btn sec" data-a="cQuitarSilH"' + a + '>Quitar el silencio</button>' : '<button class="btn sec" data-a="cSilenciar"' + a + '>Silenciar a ' + n + '</button>') +
     (av ? '<button class="btn sec" data-a="cDenAva" data-id="' + av.id + '"' + a + '>Denunciar su foto</button>' : '') +
     (P.portada_id && !P.yo ? '<button class="btn sec" data-a="cDenPor" data-id="' + P.portada_id + '"' + a + '>Denunciar su portada</button>' : '') +
+    (v35('e43p') && P.bio_id && !P.yo ? '<button class="btn sec" data-a="cDenBio" data-id="' + P.bio_id + '"' + a + '>Denunciar su biografía o su enlace</button>' : '') +      // 024
     '<button class="btn rojo" data-a="cBloquear"' + a + '>Bloquear a ' + n + '</button><button class="btn sec" data-a="cerrarHoja">Cancelar</button>');
 };
 A.cQuitarSilH = function (el) { cerrarHoja(); A.cQuitarSil(el); };
@@ -17044,7 +17067,8 @@ A.cAvQuitar = function (el) { if (el.disabled) return; el.disabled = true; avQui
 /* elegir una foto desde la Comunidad: se coloca como la de perfil y, al guardarla, se guarda en tu perfil y se pone en la Comunidad */
 CH.cAvFoto = function (t) { S.x.avCm = 1; cerrarHoja(); CH.pfFoto(t); };
 A.cDenAva = function (el) { cerrarHoja(); denunciaHoja('ava', el.dataset.id, el.dataset.n); };
-A.cDenPor = function (el) { cerrarHoja(); denunciaHoja('por', el.dataset.id, el.dataset.n); };      // yo-1.95 (servidor: 020)
+A.cDenPor = function (el) { cerrarHoja(); denunciaHoja('por', el.dataset.id, el.dataset.n); };
+A.cDenBio = function (el) { cerrarHoja(); denunciaHoja('bio', el.dataset.id, el.dataset.n); };      // 024 (yo-1.108)      // yo-1.95 (servidor: 020)
 
 /* ---------- 21 nov (Chadín: «que al publicar entreno o receta puedas editarlo también»): editar lo publicado ----------
    El título, el comentario, la foto (cambiarla, colocarla o quitarla) y, en los entrenos, quién lo ve. Servidor: yo_comu_editar_pub2 (015) */
