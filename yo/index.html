@@ -4152,6 +4152,10 @@ html[data-tema="oscuro"] .fv36{background:var(--card);box-shadow:none}html[data-
 .st.st2.st-mini.st-ml.lu31{grid-template-columns:30px 34px 52px minmax(0,1fr) minmax(0,1fr) 46px 40px}
 @media (max-width:340px){.st.st2.st-mini.st-ml.lu31{grid-template-columns:30px 34px minmax(0,1fr) minmax(0,1fr) 46px 40px}.st-lu31x{display:none}}
 .st-grp .st.st-l2 .st-ld.lu31 input{font-size:15px;padding:0 2px}
+/* 29 nov · «Exportar todo en un Excel» */
+.c32-big.xl{flex-direction:row;gap:12px;padding:10px 18px;min-height:60px}.c32-big.xl span{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}.c32-big.xl b{font-size:15px;font-weight:800}.c32-big.xl small{font-size:12px;font-weight:600;opacity:.65}
+/* 29 nov · arreglo: en la receta de la Comunidad (lámina negra), las kcal salían en blanco sobre la casilla blanca */
+.hv31-mc .m0 b{color:#0D0D10}
 
 </style>
 </head>
@@ -4867,7 +4871,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.101';
+var YO_V = 'yo-1.102';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno */
@@ -4945,7 +4949,7 @@ function v32(k) { var d = window.V32_DEMO; return (d && d[k] != null ? d[k] : V3
 var V33 = { com: '1', lk3: '1', pfn: '', icn: '1', pfh: '1' };      // 17:01: comentarios, «117 me gusta» e iconos en negro; pfh: tu Perfil sin los números (van al perfil de la Comunidad)
 function v33(k) { var d = window.V33_DEMO; return (d && d[k] != null ? d[k] : V33[k]) || ''; }
 /* 28 nov, 18:09 y 18:24 (Javier): onb: el alta más visual (negro y un toque de color); ini: el Inicio de quien no lleva programa ni calorías, con su semáforo muscular */
-var V35 = { onb: '1', ini: '', carp: '1', shl: '1', rut: '', wid: '1', sav: '1' };      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
+var V35 = { onb: '1', ini: '', carp: '1', shl: '1', rut: '', wid: '1', sav: '1', xls: '1' };      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
 function v35(k) { var d = window.V35_DEMO; return (d && d[k] != null ? d[k] : V35[k]) || ''; }
 function v31(k) { var d = window.V31_DEMO; return (d && d[k] != null ? d[k] : V31[k]) || ''; }
 function fibraObj(N) { return N && N.kcal ? Math.round(N.kcal * 14 / 1000) : 25; }      // 14 g por cada 1.000 kcal (unos 25 g al día)
@@ -15468,22 +15472,111 @@ function csv32(F, L) { var q = function (v) { v = v == null ? '' : String(v); re
 function datos32() {
   var ses = S.sesiones || [], med = S.medidas || [], dias = Object.keys(S.diario || {}).filter(function (f) { return (diaDe(f).it || []).length; }).sort(), rec = [];
   ses.forEach(function (s) { (s.recs || []).forEach(function (r) { if (r && r.e) rec.push([s.fecha, r.e, r.p, r.r]); }); });
-  return [
-    { k: 'ent', t: 'Entrenos', s: ses.length + (ses.length === 1 ? ' entreno' : ' entrenos'), n: ses.length, f: function () { var L = []; ses.forEach(function (s) { (s.ej || []).forEach(function (e) { (e.sets || []).forEach(function (x, i) { L.push([s.fecha, s.nombre || '', e.n, i + 1, x.kg || '', x.reps || '', x.rir || '', x.ok ? 'sí' : '']); }); }); }); return csv32(['Fecha', 'Entreno', 'Ejercicio', 'Serie', 'Kg', 'Repeticiones', 'RIR', 'Hecha'], L); } },
-    { k: 'cue', t: 'Peso y medidas', s: med.length + (med.length === 1 ? ' registro' : ' registros'), n: med.length, f: function () { var K = {}; med.forEach(function (m) { Object.keys(m).forEach(function (k) { if (k !== 'fecha' && k !== 'id') K[k] = 1; }); }); K = Object.keys(K); return csv32(['Fecha'].concat(K), med.map(function (m) { return [m.fecha].concat(K.map(function (k) { return m[k] == null ? '' : m[k]; })); })); } },
-    { k: 'com', t: 'Lo que comes', s: dias.length + (dias.length === 1 ? ' día' : ' días'), n: dias.length, f: function () { var L = []; dias.forEach(function (f) { diaDe(f).it.forEach(function (x) { L.push([f, (comidas()[x.c | 0] || ''), x.n || '', x.g || '', Math.round(+x.k || 0), Math.round(+x.p || 0), Math.round(+x.h || 0), Math.round(+x.gr || 0)]); }); }); return csv32(['Fecha', 'Comida', 'Alimento', 'Gramos', 'Kcal', 'Proteína', 'Hidratos', 'Grasas'], L); } },
-    { k: 'rec', t: 'Récords', s: rec.length + (rec.length === 1 ? ' récord' : ' récords'), n: rec.length, f: function () { return csv32(['Fecha', 'Ejercicio', 'Kg', 'Repeticiones'], rec); } }];
+  var MK = {}; (typeof MED_K2 !== 'undefined' ? MED_K2 : []).forEach(function (x) { MK[x[0]] = x[1]; });
+  var D = [
+    { k: 'ent', t: 'Entrenos', s: ses.length + (ses.length === 1 ? ' entreno' : ' entrenos'), n: ses.length, F: ['Fecha', 'Entreno', 'Ejercicio', 'Serie', 'Kg', 'Repeticiones', 'RIR', 'Hecha'], T: 'dssnnnns', W: [12, 24, 34, 7, 8, 13, 6, 7],
+      L: function () { var L = []; ses.slice().sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; }).forEach(function (s) { (s.ej || []).forEach(function (e) { (e.sets || []).forEach(function (x, i) { L.push([s.fecha, s.nombre || '', e.n, i + 1, x.kg || '', x.reps || '', x.rir || '', x.ok ? 'sí' : '']); }); }); }); return L; } },
+    { k: 'cue', t: 'Peso y medidas', s: med.length + (med.length === 1 ? ' registro' : ' registros'), n: med.length, K: (function () { var K = {}; med.forEach(function (m) { Object.keys(m).forEach(function (k) { if (k !== 'fecha' && k !== 'id') K[k] = 1; }); }); K = Object.keys(K); var O = ['peso'].concat((typeof MED_K2 !== 'undefined' ? MED_K2 : []).map(function (x) { return x[0]; })); return O.filter(function (k) { return K.indexOf(k) >= 0; }).concat(K.filter(function (k) { return O.indexOf(k) < 0; })); })() },      // como en Progreso: peso, y cada medida con su derecha e izquierda juntas
+    { k: 'com', t: 'Lo que comes', s: dias.length + (dias.length === 1 ? ' día' : ' días'), n: dias.length, F: ['Fecha', 'Comida', 'Alimento', 'Gramos', 'Kcal', 'Proteína', 'Hidratos', 'Grasas'], T: 'dssnnnnn', W: [12, 14, 34, 9, 8, 10, 10, 9],
+      L: function () { var L = []; dias.forEach(function (f) { diaDe(f).it.forEach(function (x) { L.push([f, (comidas()[x.c | 0] || ''), x.n || '', x.g || '', Math.round(+x.k || 0), Math.round(+x.p || 0), Math.round(+x.h || 0), Math.round(+x.gr || 0)]); }); }); return L; } },
+    { k: 'rec', t: 'Récords', s: rec.length + (rec.length === 1 ? ' récord' : ' récords'), n: rec.length, F: ['Fecha', 'Ejercicio', 'Kg', 'Repeticiones'], T: 'dsnn', W: [12, 34, 8, 13], L: function () { return rec.slice().sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }); } }];
+  var c = D[1]; c.F = ['Fecha'].concat(c.K.map(function (k) { return k === 'peso' ? 'Peso (kg)' : (MK[k] || (k.charAt(0).toUpperCase() + k.slice(1))) + ' (cm)'; })); c.T = 'd' + c.K.map(function () { return 'n'; }).join(''); c.W = [12].concat(c.K.map(function (k) { return k === 'peso' ? 11 : 18; }));
+  c.L = function () { return med.slice().sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }).map(function (m) { return [m.fecha].concat(c.K.map(function (k) { return m[k] == null ? '' : m[k]; })); }); };
+  D.forEach(function (d) { d.f = function () { return csv32(d.k === 'cue' ? ['Fecha'].concat(d.K) : d.F, d.L()); }; });      // los CSV, como siempre
+  return D;
+}
+/* 29 nov, 08:04 (Javier: «enseña diseño Excel»; 00:09: ¿CSV o Excel?): «Descargar todo» en un solo Excel (.xlsx) con una pestaña por apartado y un resumen
+   delante. Hecho a mano (sin librerías): el .xlsx es un zip de archivos XML. Fechas como fechas y números como números (se pueden sumar y ordenar) */
+var CRC32T = null;
+function crc32(b) { if (!CRC32T) { CRC32T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC32T[n] = c >>> 0; } } var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) x = CRC32T[(x ^ b[i]) & 0xFF] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0; }
+function zip32(F) {      // [{n, t}] → Uint8Array (zip sin comprimir)
+  var en = new TextEncoder(), P = [], C = [], off = 0, u16 = function (v) { return [v & 255, (v >>> 8) & 255]; }, u32 = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+  F.forEach(function (f) { var nb = en.encode(f.n), d = en.encode(f.t), cr = crc32(d);
+    var h = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(cr), u32(d.length), u32(d.length), u16(nb.length), u16(0));
+    P.push(new Uint8Array(h), nb, d);
+    C.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(cr), u32(d.length), u32(d.length), u16(nb.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), nb);
+    off += h.length + nb.length + d.length; });
+  var cl = C.reduce(function (a, b) { return a + b.length; }, 0);
+  var E = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(F.length), u16(F.length), u32(cl), u32(off), u16(0)));
+  var T = P.concat(C, [E]), out = new Uint8Array(T.reduce(function (a, b) { return a + b.length; }, 0)), p = 0; T.forEach(function (b) { out.set(b, p); p += b.length; }); return out;
+}
+function xlsx32(H) {      // H = [{t, F, T, W, L, res}] → Uint8Array
+  var xe = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''); };
+  var col = function (i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; };
+  var dia = function (f) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f || ''); return m ? (Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 864e5 : null; };
+  var celda = function (r, c, v, t, st) { var ref = col(c) + r;
+    if (v == null || v === '') return '';
+    if (t === 'd') { var d = dia(v); if (d != null) return '<c r="' + ref + '" s="' + (st || 2) + '"><v>' + d + '</v></c>'; }
+    if (t === 'n') { var n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.')); if (isFinite(n)) return '<c r="' + ref + '" s="' + (st || (n % 1 ? 4 : 3)) + '"><v>' + n + '</v></c>'; }
+    return '<c r="' + ref + '" t="inlineStr" s="' + (st || 5) + '"><is><t xml:space="preserve">' + xe(v) + '</t></is></c>'; };
+  var hoja = function (h) {
+    if (h.res) return h.res(celda);
+    var L = h.L(), x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"' + (L.length ? '' : ' showGridLines="0"') + '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>' +
+      h.W.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' +
+      '<row r="1" ht="24" customHeight="1">' + h.F.map(function (f, i) { return celda(1, i, f, 's', 1); }).join('') + '</row>' +
+      L.map(function (r, j) { return '<row r="' + (j + 2) + '">' + r.map(function (v, i) { return celda(j + 2, i, v, h.T[i]); }).join('') + '</row>'; }).join('') +
+      '</sheetData>' + (L.length ? '<autoFilter ref="A1:' + col(h.F.length - 1) + (L.length + 1) + '"/>' : '') + '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+    return x; };
+  var st = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0.0"/></numFmts>' +
+    '<fonts count="5"><font><sz val="11"/><color rgb="FF0D0D10"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="20"/><color rgb="FF0D0D10"/><name val="Calibri"/><family val="2"/></font><font><sz val="11"/><color rgb="FF6B6E78"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF0D0D10"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D0D10"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F3F5"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFE4E6EB"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +                                                                                       // 0
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" indent="1"/></xf>' +      // 1 cabecera negra
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" indent="1"/></xf>' +      // 2 fecha
+    '<xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>' +                                                   // 3 número
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>' +                                                 // 4 decimal
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment indent="1"/></xf>' +                             // 5 texto
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                                           // 6 título
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                                           // 7 gris
+    '<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment indent="1"/></xf>' +   // 8 apartado (gris claro, negrita)
+    '<xf numFmtId="3" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>' +                          // 9 número del resumen
+    '<xf numFmtId="164" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" indent="1"/></xf>' +      // 10 fecha del resumen
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var F = [{ n: '[Content_Types].xml', t: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      H.map(function (h, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>' },
+    { n: '_rels/.rels', t: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { n: 'xl/workbook.xml', t: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      H.map(function (h, i) { return '<sheet name="' + xe(h.t) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets>' +
+      (H.some(function (h) { return !h.res && h.n; }) ? '<definedNames>' + H.map(function (h, i) { return !h.res && h.n ? '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">\'' + xe(h.t) + '\'!$A$1:$' + col(h.F.length - 1) + '$' + (h.n2 + 1) + '</definedName>' : ''; }).join('') + '</definedNames>' : '') + '</workbook>' },
+    { n: 'xl/_rels/workbook.xml.rels', t: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      H.map(function (h, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') +
+      '<Relationship Id="rId' + (H.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { n: 'xl/styles.xml', t: st }];
+  H.forEach(function (h, i) { F.push({ n: 'xl/worksheets/sheet' + (i + 1) + '.xml', t: hoja(h) }); });
+  return zip32(F);
+}
+function xlsxDatos32() {
+  var D = datos32().filter(function (d) { return d.n; }), nom = (S.perfil && S.perfil.nombre) || '';
+  D.forEach(function (d) { d.n2 = d.L().length; });
+  var rango = function (d) { var L = d.L().map(function (r) { return r[0]; }).filter(Boolean).sort(); return [L[0], L[L.length - 1]]; };
+  var res = { t: 'Resumen', res: function (celda) {
+    var R = [], r = 1, fila = function (h, cs) { R.push('<row r="' + r + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>' + cs.join('') + '</row>'); r++; };
+    fila(34, [celda(r, 0, 'MOOD ON · Tus datos', 's', 6)]);
+    fila(0, [celda(r, 0, (nom ? nom + ' · ' : '') + 'Exportado el ' + hoyStr().split('-').reverse().join('/'), 's', 7)]);
+    fila(0, []);
+    fila(24, ['Apartado', 'Cuántos', 'Desde', 'Hasta'].map(function (f, i) { return celda(r, i, f, 's', 1); }));
+    D.forEach(function (d) { var g = rango(d), q = d.s + (d.k === 'ent' ? ' · ' + d.n2 + ' series' : d.k === 'com' ? ' · ' + d.n2 + ' alimentos' : '');
+      fila(22, [celda(r, 0, d.t, 's', 8), celda(r, 1, q, 's', 8), celda(r, 2, g[0], 'd', 10), celda(r, 3, g[1], 'd', 10)]); });
+    fila(0, []);
+    fila(0, [celda(r, 0, 'Cada apartado tiene su pestaña abajo. Puedes ordenar y filtrar con las flechas de la primera fila.', 's', 7)]);
+    fila(0, [celda(r, 0, 'Son tus datos: llévatelos a donde quieras.', 's', 7)]);
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0" tabSelected="1"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="20" customWidth="1"/><col min="2" max="2" width="30" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/></cols><sheetData>' + R.join('') + '</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>'; } };
+  return xlsx32([res].concat(D));
 }
 VISTAS.misDatos = function () {
   var D = datos32();
   return '<div class="pant pad c32">' + cab('Tus datos') + hd32('descargar', 'Exportar tus datos', D.length + ' archivos') +
     '<section class="c32-l">' + D.map(function (d, i) { return '<div class="c32-r"><i>' + (i + 1) + '</i><span><b>' + d.t + '</b><small>' + d.s + ' · CSV</small></span><button class="c32-pill" data-a="datBaja" data-k="' + d.k + '"' + (d.n ? '' : ' disabled') + '>' + ic('descargar', 13, null, 2.4) + 'Exportar</button></div>'; }).join('') + '</section>' +
-    '<button class="btn c32-big" data-a="datTodo">' + ic('descargar', 17, null, 2.2) + 'Exportar todo</button>' +
-    '<p class="c32-nota">' + ic('info', 14, null, 2.2) + '<span>Se abren con Excel, Numbers o Google Sheets. Son tuyos: llévatelos a donde quieras.</span></p></div>';
+    (v35('xls') ? '<button class="btn c32-big xl" data-a="datXls">' + ic('descargar', 17, null, 2.2) + '<span><b>Exportar todo en un Excel</b><small>Un archivo, una pestaña por apartado</small></span></button>' :
+    '<button class="btn c32-big" data-a="datTodo">' + ic('descargar', 17, null, 2.2) + 'Exportar todo</button>') +
+    '<p class="c32-nota">' + ic('info', 14, null, 2.2) + '<span>' + (v35('xls') ? 'Cada apartado suelto, en CSV; todo junto, en Excel. Se abren con Excel, Numbers o Google Sheets. Son tuyos: llévatelos a donde quieras.' : 'Se abren con Excel, Numbers o Google Sheets. Son tuyos: llévatelos a donde quieras.') + '</span></p></div>';
 };
 A.misDatos = function () { ir({ t: 'misDatos' }); };
 function baja32(nom, txt) { var b = new Blob([txt], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
 A.datBaja = function (el) { var d = datos32().filter(function (x) { return x.k === el.dataset.k; })[0]; if (!d) return; baja32('moodon_' + d.k + '_' + hoyStr() + '.csv', d.f()); toast(d.t + ': descargado', 'ok'); };
+A.datXls = function () { var b = new Blob([xlsxDatos32()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'moodon_tus_datos_' + hoyStr() + '.xlsx'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('Tus datos, en un Excel', 'ok'); };
 A.datTodo = function () { datos32().filter(function (d) { return d.n; }).forEach(function (d, i) { setTimeout(function () { baja32('moodon_' + d.k + '_' + hoyStr() + '.csv', d.f()); }, i * 400); }); toast('Descargando tus datos', 'ok'); };
 
 /* ---------- primeros pasos ---------- */
