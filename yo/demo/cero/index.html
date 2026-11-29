@@ -6584,7 +6584,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.114';
+var YO_V = 'yo-1.115';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno */
@@ -14236,12 +14236,18 @@ var NIV46 = [      // [nombre, encaja, no encaja, mujer (5 umbrales: principiant
   ['Press de banca', /press (de )?banca/, /inclinad|declinad|mancuerna|maquina|cerrad|smith/, [0.25, 0.5, 0.75, 1.1, 1.5], [0.5, 0.75, 1.25, 1.5, 2]],
   ['Peso muerto', /^peso muerto( convencional| con barra)?$/, /xxx/, [0.6, 0.95, 1.35, 1.85, 2.4], [1, 1.5, 2, 2.5, 3]],
   ['Peso muerto rumano', /peso muerto rumano/, /mancuerna|una pierna|kettlebell/, [0.5, 0.8, 1.15, 1.6, 2.1], [0.75, 1.2, 1.6, 2.1, 2.6]],
-  ['Hip thrust', /hip thrust|puente de gluteo con barra/, /maquina|una pierna|mancuerna|banda/, [0.5, 1, 1.5, 2.25, 3], [0.75, 1.25, 2, 2.75, 3.5]],
+  ['Hip thrust', /hip thrust|puente de gluteo con barra/, /una pierna|mancuerna|banda|kettlebell/, [0.5, 1, 1.75, 2.5, 3.5], [0.5, 1.25, 1.75, 2.75, 3.75]],      // 19:34 (Javier: su «Hip thrust en máquina de placas» no salía): también en máquina (sin tabla propia: la del hip thrust, orientativa); umbrales de Strength Level
   ['Press militar', /press militar/, /mancuerna|maquina|sentad/, [0.2, 0.35, 0.5, 0.75, 1], [0.35, 0.55, 0.8, 1.05, 1.35]],
   ['Remo con barra', /remo con barra/, /xxx/, [0.25, 0.4, 0.65, 0.9, 1.2], [0.5, 0.75, 1, 1.5, 1.75]],
   ['Jalón al pecho', /jalon/, /una mano|unilateral|brazos rectos/, [0.3, 0.5, 0.75, 1, 1.3], [0.5, 0.75, 1, 1.25, 1.5]],
   ['Prensa de piernas', /^prensa( de piernas| inclinada| horizontal)?$/, /xxx/, [1, 1.75, 2.5, 3.5, 4.5], [1.5, 2.5, 3.5, 4.5, 5.5]],
-  ['Curl con barra', /curl (de biceps )?con barra/, /z|predicador|scott/, [0.1, 0.2, 0.35, 0.5, 0.7], [0.2, 0.4, 0.6, 0.85, 1.15]]];
+  ['Curl con barra', /curl (de biceps )?con barra/, /z|predicador|scott/, [0.1, 0.2, 0.35, 0.5, 0.7], [0.2, 0.4, 0.6, 0.85, 1.15]],
+  /* 19:34: las máquinas más usadas (Strength Level, en kg, pasados a veces tu peso con 57 kg de referencia en mujeres y 80 kg en hombres) */
+  ['Curl femoral', /curl femoral/, /una pierna|banda|fitball|deslizador|nordico/, [0.28, 0.51, 0.82, 1.23, 1.68], [0.36, 0.63, 0.99, 1.43, 1.93]],
+  ['Abducción en máquina', /abduccion/, /banda|tumbad|de pie|polea|cable|corporal/, [0.4, 0.77, 1.3, 1.93, 2.67], [0.38, 0.74, 1.26, 1.91, 2.66]],
+  ['Aducción en máquina', /aduccion/, /banda|tumbad|de pie|polea|cable|corporal|copenhague/, [0.39, 0.75, 1.25, 1.88, 2.58], [0.4, 0.8, 1.36, 2.08, 2.91]],
+  ['Extensión de cuádriceps', /extension(es)? de (cuadriceps|piernas)/, /una pierna|banda/, [0.31, 0.61, 1.02, 1.54, 2.13], [0.44, 0.77, 1.2, 1.74, 2.33]],
+  ['Remo en máquina', /remo (en|con) maquina/, /una mano|unilateral/, [0.3, 0.56, 0.93, 1.39, 1.91], [0.48, 0.81, 1.26, 1.8, 2.41]]];
 function niv46Nom() { return esHombreYo() ? ['Principiante', 'Novato', 'Intermedio', 'Avanzado', 'Élite'] : ['Principiante', 'Novata', 'Intermedia', 'Avanzada', 'Élite']; }
 function niv46Tabla(n) { var k = clave(n); return NIV46.filter(function (t) { return t[1].test(k) && !t[2].test(k); })[0] || null; }
 /* tus ejercicios con nivel: el mejor 1RM estimado de cada uno (3 meses) y dónde cae entre los umbrales */
@@ -14270,7 +14276,7 @@ VISTAS.nivel46 = function () {
   h += '<div class="aj38-t n46-t">Por ejercicio</div><section class="n46-l">' + D.L.map(function (o) {
     var sig = o.sig ? 'Para ' + o.sig.nv.toLowerCase() + ': 1RM ≈ ' + fN(Math.round(o.sig.e1)) + ' kg (≈ ' + fN(kg46(o.sig.e1 / (1 + 8 / 30))) + ' kg × 8)' : 'Lo más alto: enhorabuena';
     return '<div class="n46-r"><div class="n46-rt"><b>' + esc(o.n) + '</b><em class="n46-p n46-p' + o.i + '">' + esc(o.nv) + '</em></div>' + niv46Barra(o.v) + '<small>' + fN(o.p) + ' kg × ' + o.r + ' · 1RM ≈ ' + fN(Math.round(o.e1)) + ' kg</small><small class="n46-s">' + sig + '</small></div>'; }).join('') + '</section>';
-  return h + '<p class="mut sm n46-n">Orientativo: tu mejor serie de los últimos 3 meses (de 12 repeticiones o menos) frente a tu peso, con tablas de fuerza habituales para ' + (esHombreYo() ? 'hombres' : 'mujeres') + '. Se calcula en tu móvil: tu peso no se manda a ningún sitio ni sale en la imagen.</p></div>';
+  return h + '<p class="mut sm n46-n">Orientativo: tu mejor serie de los últimos 3 meses (de 12 repeticiones o menos) frente a tu peso, con tablas de fuerza habituales para ' + (esHombreYo() ? 'hombres' : 'mujeres') + ' (del estilo de Strength Level). En las máquinas es aún más orientativo: cada una carga distinto. Se calcula en tu móvil: tu peso no se manda a ningún sitio ni sale en la imagen.</p></div>';
 };
 A.niv46Comp = function () { var D = niv46Datos(); if (!D.L.length || !D.bw) return;
   hojaImg({ k: 'niv46|' + D.L.map(function (o) { return o.n + o.i + Math.round(o.fr * 10); }).join(','), tit: 'Compartir mi nivel', nom: 'MOOD_ON_mi_nivel', texto: 'Mi nivel en MOOD ON · moodonapp.com', gen: function (m) { return niv46Lienzo(D, m); } }); };
