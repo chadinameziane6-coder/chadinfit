@@ -6231,9 +6231,10 @@ html.cr55-a .rk53-cr svg{width:26px;height:26px;fill:#FFC83D;stroke:#FFC83D}
 /* ls59: «¡Listo!» con la flecha para volver a tu plan */
 .ls59-at{display:flex;padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:12px}
 /* pr59: programas, «Cambiar días» y «Hacer otro plan» como botones y la papelera en rojo */
-.pr59{display:flex;align-items:center;gap:8px;padding:14px 0 8px;margin-top:6px;border-top:1px solid var(--borde)}      /* 17:53: «un pelín más de margen» */.pr59-b .ic{width:14px;height:14px}
-.pr59-b{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;white-space:nowrap;min-width:0;border:0;border-radius:999px;background:var(--gris2,#EEEEF1);color:var(--tx);font:inherit;font-size:13px;font-weight:700}
-.pr59-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:#FFEDEE;color:#E5484D;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pr59{display:flex;align-items:center;gap:8px;padding:14px 0 8px;margin-top:6px;border-top:1px solid var(--borde)}      /* 17:53: «un pelín más de margen»; 18:21: «ajusta siempre al espacio… y centra el texto»: los dos botones reparten el ancho, con el texto centrado */.pr59-b .ic{width:14px;height:14px;flex-shrink:0}
+.pr59-b{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:5px;height:38px;padding:0 8px;white-space:nowrap;min-width:0;overflow:hidden;border:0;border-radius:999px;background:var(--gris2,#EEEEF1);color:var(--tx);font:inherit;font-size:13px;font-weight:700}
+.pr59-x{width:38px;height:38px;border-radius:50%;border:0;background:#FFEDEE;color:#E5484D;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+@media (max-width:340px){.pr59-b .ic{display:none}}      /* en móviles muy estrechos, sin los iconos para que quepa el texto */
 /* if59: Informes del mes */
 .if59-l{padding:2px 16px}
 .if59-l button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:14px 0;border-bottom:1px solid var(--borde);text-align:left;color:var(--tx)}
@@ -6972,7 +6973,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.136';
+var YO_V = 'yo-1.137';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno.
