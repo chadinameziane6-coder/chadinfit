@@ -3767,7 +3767,6 @@ body.pant-acc #demo-p{display:none!important}
 .mo-pl{margin:12px 0 4px}.mo-pl .mo-b{margin:8px 0 0;background:#F2F2F5;color:#111}.mo-pl .mo-b small{color:var(--tx2)}.mo-plf{display:flex;gap:12px;align-items:center}.mo-plf .mo-im{width:72px;height:72px;flex:none;border-radius:14px;overflow:hidden;background:#F2F2F5}.mo-plf .row{margin-top:6px;align-items:center}
 .mo-chk{margin-top:12px}
 .hs-mas{display:block;margin:10px auto 0}
-.vel-l{display:flex;flex-direction:column;gap:6px;margin-top:12px}.vel-l div{display:flex;justify-content:space-between;gap:12px;background:#F2F2F5;border-radius:12px;padding:10px 12px;font-size:14px}.vel-l span{color:var(--tx2)}
 /* v45 · dieta «Elige deslizando»: en cada comida sus platos en fila; al tocar uno, su hoja con gramos y «Elegir para hoy»; buscar alimentos con los gramos antes de añadir */
 .cbs{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
 .cb{background:#fff;border-radius:22px;padding:12px 0 12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}.cb.com{background:#F2FAF5}
@@ -5474,7 +5473,6 @@ html[data-tema=oscuro],html[data-tema=oscuro] body{background:#1C1C1E!important;
 :where(html[data-tema=oscuro]) .med-r{background:#2C2C2E}
 :where(html[data-tema=oscuro]) .mo-pl .mo-b{background:#2C2C2E;color:#FFFFFF}
 :where(html[data-tema=oscuro]) .mo-plf .mo-im{background:#2C2C2E}
-:where(html[data-tema=oscuro]) .vel-l div{background:#2C2C2E}
 :where(html[data-tema=oscuro]) .cb{background:#000000}
 :where(html[data-tema=oscuro]) .cb.com{background:#2C2C2E}
 :where(html[data-tema=oscuro]) .cc{border-color:#2C2C2E;background:#000000}
@@ -6169,7 +6167,7 @@ var DIAS = ['lun','mar','mie','jue','vie','sab','dom'];
 var DL = {lun:'L',mar:'M',mie:'X',jue:'J',vie:'V',sab:'S',dom:'D'};
 var DLARGO = {lun:'lunes',mar:'martes',mie:'miércoles',jue:'jueves',vie:'viernes',sab:'sábado',dom:'domingo'};
 var MAG = '#111111';
-var APP_V = 'v53.4.276';
+var APP_V = 'v53.4.277';
 /* v53.4.185 (21 nov 2026, Miguel por Javier: los mensajes del cliente salían vacíos en el chat del entrenador): el chat del botón «Chat»
    (#mchat) compartía la clase .mc con la tarjeta negra de macros y heredaba su letra blanca y su relleno: ahora color y padding propios. */
 /* v53.4.184 (21 nov 2026) · app de iPhone: nada debajo de la hora, el wifi y la batería (Javier: «para toda la app en general»).
@@ -27045,21 +27043,10 @@ function pintarSeg(){
       ?'<p class="seg-ok">'+ic('okc')+'<span>Contraseña + código a <b>'+esc(co.email)+'</b> en cada dispositivo nuevo.</span></p><p class="muted sm">'+co.confianza+' dispositivo(s) de confianza · '+co.sesiones+' sesión(es) abierta(s)</p><div class="row"><button class="btn sm sec" data-a="segPass">Cambiar contraseña</button><button class="btn sm sec" data-a="segSalirTodo">Cerrar sesión en todos</button></div>'
       :'<p class="seg-av">'+ic('info')+'<span>Ahora entras con el PIN. Crea tu contraseña: además, en cada dispositivo nuevo te llegará un código a tu email.</span></p><button class="btn sm" data-a="segPass">Crear mi contraseña</button>')+'</div>'+
     /* v53.4.43: fuera «Tus clientes» (Javier: sus clientes ya no entran por enlace; el acceso les llega solo al responder el cuestionario y cada cliente elige en su app cómo entrar y si mantiene la sesión abierta). Lo que había queda como estaba: el acceso automático, encendido; el enlace antiguo, solo hasta que crea su contraseña; el código para todos, apagado */
-    copiasSegHtml(r.copias)+velSegHtml()+privSegHtml(r.priv||{})+(r.cuota!=null?'<p class="muted sm">Emails que puedes enviar hoy desde tu cuenta de Google: '+r.cuota+'.</p>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>'+(bco62Ve()?'<button class="bco62-lk" data-a="bco62Abrir">Borrar mi cuenta</button>':''));
+    copiasSegHtml(r.copias)+privSegHtml(r.priv||{})+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>'+(bco62Ve()?'<button class="bco62-lk" data-a="bco62Abrir">Borrar mi cuenta</button>':''));
 }
 /* v41 · copias de seguridad automáticas del Sheet (en tu Drive), con «Hacer copia ahora» y la lista de las últimas */
-/* v46 · velocidad: cuánto tarda Google en contestar y cuánto en preparar los datos de una clienta (para saber dónde se va el tiempo) */
-function velSegHtml(){ return '<div class="seg-b" id="seg-vel"><h3>Velocidad de la app</h3><p class="muted sm">Mide cuánto tarda Google en contestar y en preparar la app de un cliente.</p><button class="btn sm sec" data-a="velMedir">Medir ahora</button><div id="vel-r"></div></div>'; }
-A.velMedir=function(el){
-  if(el.disabled) return; el.disabled=true; var r=document.getElementById('vel-r'); if(r) r.innerHTML='<p class="muted sm">Midiendo…</p>';
-  var t0=Date.now(), seg=function(ms){ return fN(ms/1000,1)+' s'; };
-  api('coachVelocidad',CO.pin,'').then(function(a){ var t1=Date.now(), ida=t1-t0;
-    return api('coachVelocidad',CO.pin,'clienta').then(function(b){ var t2=Date.now();
-      el.disabled=false; if(!r) return;
-      r.innerHTML='<div class="vel-l"><div><span>Ida y vuelta a Google</span><b>'+seg(ida)+'</b></div><div><span>Preparar la app de '+esc(b.nombre||'un cliente')+' (en Google)</span><b>'+seg(b.ms||0)+'</b></div><div><span>Abrir su app (total)</span><b>'+seg(t2-t1)+'</b></div></div>'+
-        '<p class="muted sm">'+(ida>4000?'Google está contestando lento ahora mismo: suele ser algo de su servidor o de la conexión. Prueba de nuevo en un rato.':(b.ms||0)>4000?'Preparar los datos tarda: avísame y lo miro.':'Va bien.')+'</p>'; });
-  }).catch(function(e){ el.disabled=false; if(r) r.innerHTML='<p class="muted sm">'+esc(limpiaErr(e))+'</p>'; });
-};
+/* v53.4.277 (Javier, 2 dic 2026): fuera «Velocidad de la app» (de la época de Google; el servidor aún tiene coachVelocidad) y la línea «Emails que puedes enviar hoy desde tu cuenta de Google» */
 function copiasSegHtml(c){
   if(!c) return '';
   var F=[['dia','Cada día'],['sem','Cada semana'],['no','Desactivadas']], cada=c.freq==='dia'?'cada día':'cada semana';
@@ -27072,7 +27059,7 @@ function copiasSegHtml(c){
     '<div class="tipos cp-f">'+F.map(function(x){ return '<button class="'+(c.freq===x[0]?'on':'')+'" data-a="cpFreq" data-v="'+x[0]+'" aria-pressed="'+(c.freq===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>'+
     '<div class="row"><button class="btn sm" data-a="cpAhora">Hacer copia ahora</button>'+(c.carpeta?'<a class="btn sm sec" href="'+esc(c.carpeta)+'" target="_blank" rel="noopener">Abrir la carpeta</a>':'')+'</div>'+
     (c.lista&&c.lista.length?'<div class="seg-l cp-l">'+c.lista.slice(0,5).map(function(x){ return '<div class="seg-r cp-r"><span>'+esc(fechaHoraTxt(x.fecha))+(x.mano?' <small class="muted">· a mano</small>':'')+'</span><span class="cp-a"><a class="link" href="'+esc(x.xlsx)+'" target="_blank" rel="noopener">Descargar Excel</a></span></div>'; }).join('')+(c.lista.length>5?'<p class="muted sm">y '+(c.lista.length-5)+' más (se guardan las '+c.max+' últimas)</p>':'')+'</div>':'')+
-    '<p class="muted sm">Se guardan en Supabase, en privado: un Excel con todo (clientes, entrenos, dietas, pagos…). Una vez al mes, descarga la última y guárdala fuera (disco externo o carpeta con contraseña; nunca por WhatsApp ni por email). El enlace de descarga vale 15 minutos. Las claves de la app no van en las copias: están en Bitwarden.</p></div>';
+    '<p class="muted sm">Guardamos una copia de todo lo tuyo (clientes, entrenos, dietas, pagos…) y puedes descargar cualquiera en Excel. Te recomendamos bajarte una al mes y guardarla en un sitio seguro (nunca por WhatsApp ni por email).</p></div>';
 }
 function cpPintar(){ var el=document.getElementById('seg-copias'); if(el&&CO.segD) el.outerHTML=copiasSegHtml(CO.segD.copias); }
 A.cpFreq=function(el){ var v=el.dataset.v; if(CO.segD&&CO.segD.copias&&CO.segD.copias.freq===v) return;
