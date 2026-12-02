@@ -5708,6 +5708,20 @@ html.cr55-a .rk53-cr svg{width:26px;height:26px;fill:#FFC83D;stroke:#FFC83D}
 .im64-e>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.im64-e small{font-size:12px;color:var(--tx3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.im64-e b{font-size:14.5px;font-weight:700}.im64-e b.no{color:#B26A00}
 .c32-pill.sec{background:#EEEFF2;color:#0D0D10}
 .im64-vis{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;background:#fff;border:0;border-radius:14px;padding:13px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.04)}.im64-vis span{color:var(--tx3);font-weight:700}
+.im64-err{display:flex;gap:9px;align-items:flex-start;background:#FDF1DC;color:#7A4A00;border-radius:14px;padding:12px 13px;margin:12px 0 0;font-size:13.5px;line-height:1.45}.im64-err svg{flex:0 0 auto;margin-top:2px}
+.im64-e b.nu{color:var(--tx2);font-weight:600}.im64-e b.nt{color:var(--tx3);font-weight:600;text-decoration:line-through}
+.im64-r.dup>span small{white-space:normal;line-height:1.4}
+.im64-h h2{margin:2px 0 4px;font-size:19px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}.im64-hs{display:block;font-size:12.5px;color:var(--tx3)}
+.im64-ht{display:block;font-size:13px;font-weight:700;color:var(--tx3);margin:16px 2px 8px}
+.im64-ops{display:flex;flex-direction:column;gap:6px}.im64-ops:empty{display:none}.im64-ops .mut{margin:2px 2px 0}
+.im64-op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#F4F5F7;border:1.5px solid transparent;border-radius:14px;padding:11px 13px;font:inherit;color:var(--tx);min-height:52px}
+.im64-op>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.im64-op b{font-size:14.5px;font-weight:700;line-height:1.3}.im64-op small{font-size:12px;color:var(--tx3)}
+.im64-rad{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:2px solid #C9CCD3;background:#fff}.im64-op.on{background:#fff;border-color:#0D0D10}.im64-op.on .im64-rad{border:6px solid #0D0D10}
+.im64-nu{display:flex;flex-direction:column;gap:8px}.im64-nu input{width:100%;box-sizing:border-box;border:1.5px solid #E3E5EA;border-radius:12px;padding:12px 13px;font:inherit;font-size:15px;background:#fff;color:var(--tx)}.im64-nu .btn{margin:0}
+.im64-no{display:block;margin:16px auto 4px;background:none;border:0;font:inherit;font-size:13.5px;color:var(--tx3);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.im64-med{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:13px 14px;margin-top:10px;box-shadow:0 1px 2px rgba(0,0,0,.04);cursor:pointer}.im64-med>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.im64-med b{font-size:14.5px;font-weight:700}.im64-med small{font-size:12.5px;color:var(--tx3)}.im64-med>i{font-style:normal;font-size:13.5px;font-weight:700;background:#F0F1F4;border-radius:999px;padding:8px 14px}
+.im64-finm{margin:8px auto 0!important;font-size:14px!important}
+.gr65-n{display:block;margin:-4px 2px 10px}
 .im64-fin{text-align:center;padding:28px 6px 0}.im64-fi{width:64px;height:64px;border-radius:50%;background:#E3F4EA;color:#1C8A52;display:inline-grid;place-items:center}.im64-fin h2{margin:14px 0 6px;font-size:22px;letter-spacing:-.01em}
 .im64-fin p{margin:0 auto;max-width:300px;font-size:14.5px;line-height:1.5;color:var(--tx2)}.im64-des{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:13px;color:var(--tx3);text-decoration:underline;text-underline-offset:3px}
 /* rd64 (propuesta): seguidores y seguidos de los demás */
@@ -6431,7 +6445,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.140';
+var YO_V = 'yo-1.141';
 /* 20 nov (Chadín: «me meto a la aplicación de usuario y no sale»): al abrirla y al volver a ella, mira si hay una versión nueva
    (version.json, sin caché) y, si la hay, se recarga con ella. Con un entreno a medias no se recarga (se pone al día al acabar o la próxima vez) */
 /* 24 nov: al abrir la app sí se pone al día aunque haya un entreno a medias (se recupera tal cual, con lo apuntado); con la app ya abierta, no se recarga en mitad del entreno.
@@ -6518,7 +6532,7 @@ function v32(k) { var d = window.V32_DEMO; return (d && d[k] != null ? d[k] : V3
 var V33 = { com: '1', lk3: '1', icn: '1', pfh: '1' };      // 17:01: comentarios, «117 me gusta» e iconos en negro; pfh: tu Perfil sin los números (van al perfil de la Comunidad)
 function v33(k) { var d = window.V33_DEMO; return (d && d[k] != null ? d[k] : V33[k]) || ''; }
 /* 28 nov, 18:09 y 18:24 (Javier): onb: el alta más visual (negro y un toque de color); ini: el Inicio de quien no lleva programa ni calorías, con su semáforo muscular */
-var V35 = { onb: '1', carp: '1', shl: '1', wid: '1', sav: '1', xls: '1', nof: '1', pfa: '1', cmp: 'pro', gui: 'b', cal: '1', inf2: '1', mac2: '1', cyc2: '1', faq2: '1', fic2: '1', wed: '1', met2: '1', v38: '1', fd41: '1', fd42: '1', e43: 'a', e43p: '1', rut44: '2', pro44: '2', tic44: '1', pav44: '1', grf44: '1', tab44: '2', fd45: '1', tit45: '1', dbl45: '1', rcn45: '1', enc45: '1', ico45: '2', pic45: '1', fz46: '1', prg46: '1', niv46: '1', sem47: '1', mr47: 'c', ses47: '1', cp47: '1', car47: '1', av47: '1', pub47: '1', du47: 'c', bus48: 'a', du48: '1', cl49: 'c', ru49: 'a', rc49: 'a', niv49: '1', cm50: '1', rc52: 'h', eh51: 'd', cf51: 'd', pend52: '1', md52: '1', hx52: '1', nc52: '1', avi53: 'b', rk53: 'h', sg53: '1', rm53: 'b', hx53: 'b', mc53: 'b', lr54: 'a', mg54: 'b', vh54: 'a', pr54: '1', rc54: 'a', cb54: 'd', pg54: 'a', mx54: 'd', ph55: 'c', cr55: 'a', in55: 'a', rk56: '1', ms56: 'd', rk57: '1', ac58: '1', pl58: '1', hz58: 'b', ca58: '1', nu58: '1', mr58: '1', em58: '1', ph58: 'a', pf59: 'b', ls59: '1', gu59: '1', pr59: '1', if59: '1', kc59: '1', tour59: '1', rn60: '1', im64: '', rd64: '' };      // yo-1.132 (1 dic, 10:15, Javier: «aplica B1»): Mi semana y Rehacer mi plan, lado a lado (ms56 'd')      // yo-1.131 (1 dic, 09:30–09:45, Javier: insignias «A: vitrina», el Ranking para mucha gente con tu puesto, empates compartidos y Fuerza según el peso, «aplica a todos usuarios»): in55 'a', rk56 (Supabase 029)      // yo-1.130 (1 dic, 09:27, Javier: «la C, pero difuminar donde aparece la biografía… y ahora sí, OK a la corona»): el perfil de cada persona con sus fotos arriba (ph55 'c') y la corona del podio dorada (cr55 'a')      // yo-1.129 (1 dic, 00:23–00:36, Javier: «el cara a cara ok», cabecera «D», «la d, aplica»): el duelo de progreso en tabla (pg54), Comunidad con el interruptor negro arriba (cb54 'd') y los títulos de «Más ejercicios» en pastilla negra (mx54 'd')      /* 30 nov, propuestas: seguidores (sg53), medidas (md53) y la ficha de cada método de carrera (rm53) */      /* aj53n (30 nov, propuesta): Nutrición con el estilo de Ajustes */      /* avi53 (30 nov, propuesta): avisos dentro de la app, 'a' tarjeta blanca, 'b' pastilla negra */      // yo-1.123 (30 nov, 17:46, Javier: «ok al guardado, ok a lo de medallas, a lo de compartir nivel ok, ok macros y comidas y tu ciclo, ok preguntas y ok a lo de apágalo»): «Guardando…» discreto (pend52), medallas en azul hielo (md52), compartir tu nivel en un ejercicio (nc52), y las propuestas de antes mac2, cyc2, faq2 y nof; el hexágono con datos reales (hx52), sin respuesta      // yo-1.122 (30 nov, 17:36, Javier: «la h, aplica a todos usuarios»; 17:35: «el H, pero en blanco y un poco más pequeño»): los récords del ejercicio en 4 cajitas blancas pequeñas con el icono de color (rc52 'h')      // yo-1.121 (30 nov, 15:48 y 17:19, Javier: «solo me cuadra en buscar el A»; «sesión d y cabecera d, el otro dame más diseños»): Buscar A (bus48), las sesiones de un ejercicio en tabla (eh51 'd') y la cabecera Todo / Entrenos / Recetas como interruptor negro (cf51 'd'); los récords, otra ronda      // yo-1.119 (30 nov, 15:17, Javier: «sí, aplica a todos los usuarios»; 14:57: «el usuario debe poder cambiar de ejercicio en cardio también y en movilidad»): «···» con Cambiar y Quitar en el cardio y en cada fila de movilidad (cm50)      // yo-1.118 (30 nov, 13:10, Javier: «la c para imagen de duelo»; 13:03: «que se vea mejor calidad»): el cartel del duelo con retratos redondos y nítidos sobre oscuro (cl49 'c'); la foto de la Comunidad pasa de 192 a 320 px. 13:20 («aplica sin tu nivel… y de las recetas ponme la A»): sin la tarjeta «Tu nivel» y la hoja de un solo ejercicio (niv49); en el perfil de cada persona, las carpetas dentro del margen (ru49 'a') y las recetas en cajita con borde (rc49 'a')      // yo-1.117 (30 nov, 12:32, Javier: «genial, aplica a todos los usuarios»): el duelo dicho claro (du47 'c': azul hielo y negro, «ejercicios», sin pronóstico) y un pelín futurista (du48: marcador y ejercicio a ejercicio en oscuro, la regla tras la (i), «Ver el duelo» con las barras); riv46 apagado (12:29: «simplemente entras en el perfil con quien quieras hacer duelo»: nada del duelo en el entreno)      // yo-1.116 (30 nov, 11:59, Javier: «lo que te adjunto me gusta y puedes aplicar; el copiar comida de ayer, más pequeño»): Mi semana en negro, el entreno con récords en dorado y aproximaciones juntas, Mis rutinas con las 3 primeras y «Ver las N», «Copiar la de ayer» corto, Actividad con filtros, el carrusel que se queda donde estabas y la publicación del entreno. Siguen apagadas (piden otros diseños): niv47, rc47, eh47, bus47, cf47; du47, pendiente de su respuesta      // yo-1.114 (19:20, Javier: «lo de qué nivel tienes en cada ejercicio, que salga en progresión por ejercicio; aplica ya todo»): el duelo nuevo para todas (Supabase 025 aplicada)      // yo-1.112 (17:43, Javier: «así, y lo de Ajustes OK, aplica a todos»): fondo blanco A, títulos, doble toque, notas de recetas, la cabecera de Entreno en pastilla negra (1), los iconos de Comunidad en círculos negros (2) y Perfil con iconos; los filtros, como estaban      // propuestas (17:27): fd45 el fondo blanco en todas las pestañas (A, aprobada; se publica con lo demás), tit45 títulos más marcados, dbl45 doble toque = me gusta, rcn45 notas de recetas resaltadas, enc45 '1'/'2' la cabecera de Entreno en negro, ico45 '1'/'2' los iconos de Comunidad en negro, chp45 'a'/'b'/'c' los filtros Todo/Entrenos/Recetas; pic45 (17:40) iconos en las filas de Perfil, como en Ajustes de Comunidad      // yo-1.111 (17:12, Javier: «negro flotante mejor… aplica las gráficas»): grf44, las gráficas de Progreso con los colores de la del perfil; tab44 '2', la barra de abajo negra y flotante      // yo-1.105 (11:57, Javier: «la A y aplica ya todo»): cmp 'pro', el duelo de fuerza en su versión pro (Supabase 023); mdv: medallas con nombres claros (A) · yo-1.104 (11:17, Javier: «lo de la comunidad más pequeño, perfecto»): fd41, las publicaciones más recogidas      // yo-1.103 (29 nov, 10:36, Javier: «me gusta todo salvo comparar fuerza, aplica lo demás»): gui b, cal, inf2, pfa, fic2, wed, met2 y v38; cmp sigue apagado (se rehace)      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
+var V35 = { onb: '1', carp: '1', shl: '1', wid: '1', sav: '1', xls: '1', nof: '1', pfa: '1', cmp: 'pro', gui: 'b', cal: '1', inf2: '1', mac2: '1', cyc2: '1', faq2: '1', fic2: '1', wed: '1', met2: '1', v38: '1', fd41: '1', fd42: '1', e43: 'a', e43p: '1', rut44: '2', pro44: '2', tic44: '1', pav44: '1', grf44: '1', tab44: '2', fd45: '1', tit45: '1', dbl45: '1', rcn45: '1', enc45: '1', ico45: '2', pic45: '1', fz46: '1', prg46: '1', niv46: '1', sem47: '1', mr47: 'c', ses47: '1', cp47: '1', car47: '1', av47: '1', pub47: '1', du47: 'c', bus48: 'a', du48: '1', cl49: 'c', ru49: 'a', rc49: 'a', niv49: '1', cm50: '1', rc52: 'h', eh51: 'd', cf51: 'd', pend52: '1', md52: '1', hx52: '1', nc52: '1', avi53: 'b', rk53: 'h', sg53: '1', rm53: 'b', hx53: 'b', mc53: 'b', lr54: 'a', mg54: 'b', vh54: 'a', pr54: '1', rc54: 'a', cb54: 'd', pg54: 'a', mx54: 'd', ph55: 'c', cr55: 'a', in55: 'a', rk56: '1', ms56: 'd', rk57: '1', ac58: '1', pl58: '1', hz58: 'b', ca58: '1', nu58: '1', mr58: '1', em58: '1', ph58: 'a', pf59: 'b', ls59: '1', gu59: '1', pr59: '1', if59: '1', kc59: '1', tour59: '1', rn60: '1', im64: '', rd64: '1', gr65: '' };      // yo-1.141 (2 dic, 22:42, Javier: «Ok a lo de seguidores y seguidos»): rd64 con Supabase 032      // yo-1.132 (1 dic, 10:15, Javier: «aplica B1»): Mi semana y Rehacer mi plan, lado a lado (ms56 'd')      // yo-1.131 (1 dic, 09:30–09:45, Javier: insignias «A: vitrina», el Ranking para mucha gente con tu puesto, empates compartidos y Fuerza según el peso, «aplica a todos usuarios»): in55 'a', rk56 (Supabase 029)      // yo-1.130 (1 dic, 09:27, Javier: «la C, pero difuminar donde aparece la biografía… y ahora sí, OK a la corona»): el perfil de cada persona con sus fotos arriba (ph55 'c') y la corona del podio dorada (cr55 'a')      // yo-1.129 (1 dic, 00:23–00:36, Javier: «el cara a cara ok», cabecera «D», «la d, aplica»): el duelo de progreso en tabla (pg54), Comunidad con el interruptor negro arriba (cb54 'd') y los títulos de «Más ejercicios» en pastilla negra (mx54 'd')      /* 30 nov, propuestas: seguidores (sg53), medidas (md53) y la ficha de cada método de carrera (rm53) */      /* aj53n (30 nov, propuesta): Nutrición con el estilo de Ajustes */      /* avi53 (30 nov, propuesta): avisos dentro de la app, 'a' tarjeta blanca, 'b' pastilla negra */      // yo-1.123 (30 nov, 17:46, Javier: «ok al guardado, ok a lo de medallas, a lo de compartir nivel ok, ok macros y comidas y tu ciclo, ok preguntas y ok a lo de apágalo»): «Guardando…» discreto (pend52), medallas en azul hielo (md52), compartir tu nivel en un ejercicio (nc52), y las propuestas de antes mac2, cyc2, faq2 y nof; el hexágono con datos reales (hx52), sin respuesta      // yo-1.122 (30 nov, 17:36, Javier: «la h, aplica a todos usuarios»; 17:35: «el H, pero en blanco y un poco más pequeño»): los récords del ejercicio en 4 cajitas blancas pequeñas con el icono de color (rc52 'h')      // yo-1.121 (30 nov, 15:48 y 17:19, Javier: «solo me cuadra en buscar el A»; «sesión d y cabecera d, el otro dame más diseños»): Buscar A (bus48), las sesiones de un ejercicio en tabla (eh51 'd') y la cabecera Todo / Entrenos / Recetas como interruptor negro (cf51 'd'); los récords, otra ronda      // yo-1.119 (30 nov, 15:17, Javier: «sí, aplica a todos los usuarios»; 14:57: «el usuario debe poder cambiar de ejercicio en cardio también y en movilidad»): «···» con Cambiar y Quitar en el cardio y en cada fila de movilidad (cm50)      // yo-1.118 (30 nov, 13:10, Javier: «la c para imagen de duelo»; 13:03: «que se vea mejor calidad»): el cartel del duelo con retratos redondos y nítidos sobre oscuro (cl49 'c'); la foto de la Comunidad pasa de 192 a 320 px. 13:20 («aplica sin tu nivel… y de las recetas ponme la A»): sin la tarjeta «Tu nivel» y la hoja de un solo ejercicio (niv49); en el perfil de cada persona, las carpetas dentro del margen (ru49 'a') y las recetas en cajita con borde (rc49 'a')      // yo-1.117 (30 nov, 12:32, Javier: «genial, aplica a todos los usuarios»): el duelo dicho claro (du47 'c': azul hielo y negro, «ejercicios», sin pronóstico) y un pelín futurista (du48: marcador y ejercicio a ejercicio en oscuro, la regla tras la (i), «Ver el duelo» con las barras); riv46 apagado (12:29: «simplemente entras en el perfil con quien quieras hacer duelo»: nada del duelo en el entreno)      // yo-1.116 (30 nov, 11:59, Javier: «lo que te adjunto me gusta y puedes aplicar; el copiar comida de ayer, más pequeño»): Mi semana en negro, el entreno con récords en dorado y aproximaciones juntas, Mis rutinas con las 3 primeras y «Ver las N», «Copiar la de ayer» corto, Actividad con filtros, el carrusel que se queda donde estabas y la publicación del entreno. Siguen apagadas (piden otros diseños): niv47, rc47, eh47, bus47, cf47; du47, pendiente de su respuesta      // yo-1.114 (19:20, Javier: «lo de qué nivel tienes en cada ejercicio, que salga en progresión por ejercicio; aplica ya todo»): el duelo nuevo para todas (Supabase 025 aplicada)      // yo-1.112 (17:43, Javier: «así, y lo de Ajustes OK, aplica a todos»): fondo blanco A, títulos, doble toque, notas de recetas, la cabecera de Entreno en pastilla negra (1), los iconos de Comunidad en círculos negros (2) y Perfil con iconos; los filtros, como estaban      // propuestas (17:27): fd45 el fondo blanco en todas las pestañas (A, aprobada; se publica con lo demás), tit45 títulos más marcados, dbl45 doble toque = me gusta, rcn45 notas de recetas resaltadas, enc45 '1'/'2' la cabecera de Entreno en negro, ico45 '1'/'2' los iconos de Comunidad en negro, chp45 'a'/'b'/'c' los filtros Todo/Entrenos/Recetas; pic45 (17:40) iconos en las filas de Perfil, como en Ajustes de Comunidad      // yo-1.111 (17:12, Javier: «negro flotante mejor… aplica las gráficas»): grf44, las gráficas de Progreso con los colores de la del perfil; tab44 '2', la barra de abajo negra y flotante      // yo-1.105 (11:57, Javier: «la A y aplica ya todo»): cmp 'pro', el duelo de fuerza en su versión pro (Supabase 023); mdv: medallas con nombres claros (A) · yo-1.104 (11:17, Javier: «lo de la comunidad más pequeño, perfecto»): fd41, las publicaciones más recogidas      // yo-1.103 (29 nov, 10:36, Javier: «me gusta todo salvo comparar fuerza, aplica lo demás»): gui b, cal, inf2, pfa, fic2, wed, met2 y v38; cmp sigue apagado (se rehace)      // xls: «Exportar todo en un Excel» (29 nov, 08:15: «perfecto»)      // sav: al terminar, «¿pasas lo de hoy a otro día?» (23:38)      // wid: «Tus resúmenes» y «Tus rutinas» en Inicio (23:18–23:42)      // ini: el relleno de Inicio, apagado (23:09: ni constancia ni ejercicio estrella; Javier elige otras ideas)      // shl: de otra persona, solo el enlace a su perfil (18:34); rut: la imagen «La rutina» (apagada: los entrenos, como antes)      // carp: «Nueva carpeta» también sin rutinas tuyas
 function v35(k) { var d = window.V35_DEMO; return (d && d[k] != null ? d[k] : V35[k]) || ''; }
 function v31(k) { var d = window.V31_DEMO; return (d && d[k] != null ? d[k] : V31[k]) || ''; }
 function fibraObj(N) { return N && N.kcal ? Math.round(N.kcal * 14 / 1000) : 25; }      // 14 g por cada 1.000 kcal (unos 25 g al día)
@@ -12940,16 +12954,19 @@ A.pesoAnotar = function (el) {
   hoja('<h2>' + (m && num(m.peso) ? 'Tu peso' : 'Anotar peso') + '</h2><form class="acc-f" data-f="peso" novalidate>' +
     '<label class="f">Día<input type="date" id="pe-f" value="' + f + '" max="' + hoyStr() + '" data-ch="pesoDia"></label>' +
     '<label class="f">Peso (kg)<input id="pe-v" class="grande" inputmode="decimal" autocomplete="off" placeholder="Ej.: 64,5" value="' + (m && num(m.peso) ? kg1(num(m.peso)) : '') + '"></label>' +
+    (v35('gr65') ? '<label class="f">% de grasa (opcional)<span class="rc-u"><input id="pe-g" inputmode="decimal" autocomplete="off" placeholder="Ej.: 24,5" value="' + (m && num(m.grasa) ? fN(num(m.grasa), 1) : '') + '"><i>%</i></span></label><small class="mut gr65-n">De tu báscula o de una medición de pliegues. Mídelo siempre igual.</small>' : '') +
     '<p class="msg err" id="pe-err" hidden></p><button class="btn" type="submit">Guardar</button>' +
     (m && num(m.peso) ? '<button class="btn sec" type="button" data-a="pesoBorrar" data-f="' + f + '">' + ic('papelera', 18) + 'Borrar este peso</button>' : '') + '</form>');
   setTimeout(function () { var i = $('#pe-v'); if (i) i.focus(); }, 60);
 };
-CH.pesoDia = function (t) { var m = medDe(t.value), i = $('#pe-v'); if (i) i.value = m && num(m.peso) ? kg1(num(m.peso)) : ''; };
+CH.pesoDia = function (t) { var m = medDe(t.value), i = $('#pe-v'), g = $('#pe-g'); if (i) i.value = m && num(m.peso) ? kg1(num(m.peso)) : ''; if (g) g.value = m && num(m.grasa) ? fN(num(m.grasa), 1) : ''; };
 F.peso = function () {
   var f = $('#pe-f').value, t = $('#pe-v').value.trim(), v = /^\d{2,3}([.,]\d{1,2})?$/.test(t) ? num(t) : null, e = $('#pe-err');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > hoyStr()) { e.hidden = false; e.textContent = 'Elige un día (hoy o antes).'; return; }
   if (v == null || v < 25 || v > 350) { e.hidden = false; e.textContent = 'Escribe tu peso en kilos, por ejemplo 64,5.'; return; }
-  ponMedida(f, { peso: Math.round(v * 10) / 10 }); cerrarHoja(); toast('Peso guardado', 'ok'); pintar();
+  var d = { peso: Math.round(v * 10) / 10 }, gi = $('#pe-g');      /* gr65 (2 dic, 22:44, Javier: «añadiría solo % graso»; propuesta, apagado): el % de grasa, si lo sabe */
+  if (gi) { var gt = gi.value.trim(), gv = /^\d{1,2}([.,]\d)?$/.test(gt) ? num(gt) : null; if (gt && (gv == null || gv < 2 || gv > 70)) { e.hidden = false; e.textContent = 'Escribe el % de grasa, por ejemplo 24,5.'; return; } d.grasa = gt ? Math.round(gv * 10) / 10 : null; }
+  ponMedida(f, d); cerrarHoja(); toast('Peso guardado', 'ok'); pintar();
 };
 A.pesoBorrar = function (el) { ponMedida(el.dataset.f, { peso: null }); cerrarHoja(); toast('Peso borrado'); pintar(); };
 /* guarda en el móvil al momento y en el servidor por la cola */
@@ -14103,10 +14120,14 @@ function grafYo(L, uni, L2, o) {      // L: [{f, y}] (L2: la media, encima; o.si
 function media7(L) { return L.map(function (p) { var a = sumar(p.f, -6), V = L.filter(function (q) { return q.f >= a && q.f <= p.f; }); return { f: p.f, y: V.reduce(function (s, q) { return s + q.y; }, 0) / V.length }; }); }
 function cuePeso() {
   var m = S.medidas.slice().sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }), P = m.filter(function (x) { return num(x.peso); }).map(function (x) { return { f: x.fecha, y: num(x.peso) }; });
-  var hay = medK().filter(function (k) { return m.some(function (x) { return num(x[k[0]]); }); }), sel = hay.some(function (k) { return k[0] === S.x.mc; }) ? S.x.mc : '';
+  var hay = medK().filter(function (k) { return m.some(function (x) { return num(x[k[0]]); }); });
+  if (v35('gr65') && m.some(function (x) { return num(x.grasa); })) hay = [['grasa', '% grasa']].concat(hay);      // gr65 (propuesta): el % de grasa, al lado del peso
+  var sel = hay.some(function (k) { return k[0] === S.x.mc; }) ? S.x.mc : '';
   var h = '<section class="card cue"><b class="cue-t">Peso corporal</b>';
   if (hay.length) h += '<div class="chips cue-ch" role="group" aria-label="Qué ver">' + [['', 'Peso']].concat(hay).map(function (k) { var on = sel === k[0]; return '<button class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-a="cueSel" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>';
-  if (sel) { var k1 = medK().filter(function (k) { return k[0] === sel; })[0], Lm = m.filter(function (x) { return num(x[sel]); }).map(function (x) { return { f: x.fecha, y: num(x[sel]) }; }), um = Lm[Lm.length - 1], dm = um.y - Lm[0].y;
+  if (sel === 'grasa') { var Lg = m.filter(function (x) { return num(x.grasa); }).map(function (x) { return { f: x.fecha, y: num(x.grasa) }; }), ug = Lg[Lg.length - 1], dg = ug.y - Lg[0].y;
+    h += '<div class="cue-n"><b>' + fN(ug.y, 1) + '</b> <small>% de grasa</small></div><p class="cue-s">' + (Lg.length > 1 ? '<span class="' + (dg < 0 ? 'neg' : dg > 0 ? 'pos' : '') + '">' + (dg > 0 ? '+' : '') + fN(dg, 1) + ' puntos</span> desde el ' + esc(fCorta(Lg[0].f)) + ' · último: ' + esc(fCorta(ug.f)) : 'Primer registro · ' + esc(fCorta(ug.f))) + '</p>' + (Lg.length > 1 ? grafYo(Lg, '%') : ''); }
+  else if (sel) { var k1 = medK().filter(function (k) { return k[0] === sel; })[0], Lm = m.filter(function (x) { return num(x[sel]); }).map(function (x) { return { f: x.fecha, y: num(x[sel]) }; }), um = Lm[Lm.length - 1], dm = um.y - Lm[0].y;
     h += '<div class="cue-n"><b>' + fN(um.y, 1) + '</b> <small>cm · ' + esc(k1[1].toLowerCase()) + '</small></div><p class="cue-s">' + (Lm.length > 1 ? '<span class="' + (dm < 0 ? 'neg' : dm > 0 ? 'pos' : '') + '">' + (dm > 0 ? '+' : '') + fN(dm, 1) + ' cm</span> desde el ' + esc(fCorta(Lm[0].f)) + ' · último: ' + esc(fCorta(um.f)) : 'Primer registro · ' + esc(fCorta(um.f))) + '</p>' + (Lm.length > 1 ? grafYo(Lm, 'cm') : ''); }
   else if (P.length) { var u = P[P.length - 1], d = u.y - P[0].y, denso = P.length >= 7 && (aDate(u.f) - aDate(P[0].f)) / 86400000 / P.length <= 2.5, MM = denso ? media7(P) : null;
     if (MM) { var um7 = MM[MM.length - 1], h7 = MM.filter(function (q) { return q.f <= sumar(um7.f, -7); }).pop(), d7 = h7 ? um7.y - h7.y : null;
@@ -16293,6 +16314,7 @@ function vComu() {
   var e43 = v35('e43'); h += cabComu(true) + '<div class="cm-tabs' + (vt ? ' tb29 tb29-' + vt : '') + (e43 ? ' t43' : '') + (v35('rk53') ? ' rk53t' : '') + '" role="tablist">' + [['s', 'Siguiendo', 'comu', nS === 1 ? '1 persona' : fmil(nS) + ' personas'], ['d', 'Descubrir', 'brujula', 'Todo el mundo']].concat(v35('rk53') ? [['r', 'Ranking', 'trofeo', 'Esta semana']] : []).map(function (x) { var on = t === x[0];
     return '<button role="tab" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '" data-a="cTab" data-v="' + x[0] + '">' + (vt === 'c' && !e43 ? '<i>' + ic(x[2], 18, null, 2.1) + '</i><span><b>' + x[1] + '</b><small>' + x[3] + '</small></span>' : e43 && v35('tic44') ? '<span class="t44">' + ic(x[2], 15, null, 2.2) + x[1] + '</span>' : x[1]) + '</button>'; }).join('') + '</div>';
   if (v35('rk53') && C.est && C.est.activo) rk53Aviso();
+  if (v35('rd64') && C.est && C.est.activo) rd64AvisoUna();
   if (t === 'r') return h + rk53(C) + '</div>';
   if (v31('sol') && C.est && C.est.solicitudes) h += '<button class="sol31" data-a="cAvisos"><span class="sol31-a">' + ic('usuario', 16, null, 2.2) + '</span><span><b>' + C.est.solicitudes + (C.est.solicitudes === 1 ? ' persona quiere' : ' personas quieren') + ' seguirte</b><small>' + (C.est.solicitudes === 1 ? 'Acéptala o recházala' : 'Acéptalas o recházalas') + '</small></span>' + ic('sig', 16) + '</button>';      // yo-1.93 (propuesta; 14:26: «eso, en la vista de Comunidad»)
   var priv = '<div class="cm-priv">' + ic('escudo', 16) + '<span>Solo se ve lo que tú eliges compartir. Tu peso, tus fotos de progreso y lo que comes nunca salen aquí.</span></div>', ig = e21 === 'insta';
@@ -17379,7 +17401,7 @@ F.cActivar = function (f) {
   var vuelve = !!C.est; b.disabled = true; b.textContent = 'Un momento…';
   rpc('yo_comu_activar', { nombre: n, normas: COMU_NV }).then(function (e) {
     C.est = e; olvidaFeeds(); C.actNom = null; C.actOk = false; C.tab = vuelve ? 's' : 'd';
-    if (S.perfil && !S.perfil.rk53v) { S.perfil.rk53v = 1; guardaPerfil(); }      // rk53: quien activa Comunidad ahora ya lo lee al activarla (el aviso es para quien ya estaba)
+    if (S.perfil && (!S.perfil.rk53v || !S.perfil.rd64v)) { S.perfil.rk53v = 1; S.perfil.rd64v = 1; guardaPerfil(); }      // rk53 y rd64: quien activa Comunidad ahora ya lo lee al activarla (el aviso es para quien ya estaba)
     toast(vuelve ? 'Has vuelto a la Comunidad' : 'Ya estás en la Comunidad', 'ok');
     if (S.pant && S.pant.t === 'comuActivar') { volver(); if (S.fin) A.finComu(); } else { arriba(); pintar(); }
   }, function (e) { b.disabled = false; b.textContent = vuelve ? 'Volver a la Comunidad' : 'Activar Comunidad'; toast(cErr(e)); });
@@ -18618,7 +18640,7 @@ A.cmpVer48 = function () { var D = CMU().du42; if (!D || !D.L.length) return; va
 /* ---------- rd64 (propuesta, 2 dic 2026; Javier, 1 dic 21:56 y 2 dic 21:53: «que puedas ver seguidos y seguidores de los demás, y ellos los tuyos»).
    En su perfil, sus números de seguidores y seguidos se tocan y abren sus dos listas, como en Instagram. Nunca de una cuenta privada que no sigues
    (22:08, Javier: «no lo pongas como un ajuste aparte: si la cuenta es privada, van de la mano que salgan ocultos»), y nunca salen las personas bloqueadas.
-   Servidor (por hacer, 032): yo_comu_red_de(p, que) → {L} o {bloq: 'privada'}; en la demo lo simula test/yo_fake.js.
+   Servidor (032, aplicada el 2 dic tras «Ok a lo de seguidores y seguidos»): yo_comu_red_de(p, que) → {L} o {bloq: 'privada'}; en la demo lo simula test/yo_fake.js.
    A quien ya está en Comunidad, un aviso una vez (rd64Aviso) y el texto de privacidad al día ---------- */
 function numA64(v) { var m = /^p:(seguidores|siguiendo):(.+)$/.exec(v || ''); return m ? '<button data-a="cRedP" data-v="' + m[1] + '" data-p="' + esc(m[2]) + '">' : '<button data-a="cRed" data-v="' + v + '">'; }
 A.cRedP = function (el) { var C = CMU(), P = (C.pers || {})[el.dataset.p] || {}; C.redP = { pid: el.dataset.p, v: el.dataset.v === 'siguiendo' ? 'siguiendo' : 'seguidores', nom: P.nombre || '', R: {}, q: '' }; ir({ t: 'comuRedP' }); cargaRedP(); };
@@ -18646,7 +18668,173 @@ VISTAS.comuRedP = function () {
   return h + '<p class="nota-p">' + ic('escudo', 14, 'var(--tx2)') + '<span>Solo sale la gente que está en Comunidad. Quien has bloqueado, o te ha bloqueado, no sale.</span></p></div>';
 };
 A.rd64Aviso = function () { hoja('<div class="rd64-av"><span class="rd64-avi">' + ic('comu', 26, null, 2) + '</span><h2>Novedad en Comunidad</h2><p>Ahora puedes ver quién sigue a cada persona y a quién sigue, y los demás pueden ver los tuyos.</p>' +
-  '<p class="mut">Si prefieres que no se vean, pon tu cuenta privada en Ajustes de Comunidad.</p><button class="btn" data-a="cerrarHoja">Entendido</button><button class="btn-o" data-a="cAjustes">Ir a Ajustes</button></div>'); };
+  '<p class="mut">Si prefieres que no se vean, pon tu cuenta privada en Ajustes de Comunidad.</p><button class="btn" data-a="rd64AvOk">Entendido</button><button class="btn-o" data-a="rd64AvAj">Ir a Ajustes</button></div>'); };
+/* una vez, al entrar en Comunidad (después del aviso del Ranking): a quien ya estaba. En las pruebas automáticas de la demo, no (como la guía) */
+function rd64AvisoUna() {
+  if (!v35('rd64') || !S.perfil || S.perfil.rd64v || S.x.rd64av || (v35('rk53') && !S.perfil.rk53v) || (navigator.webdriver && !window.RD64_PRUEBA)) return; S.x.rd64av = 1;
+  setTimeout(function () { if (!S.perfil || S.perfil.rd64v) return; if (S.tab !== 'comu' || S.pant || document.querySelector('#hoja .hoja-c')) { S.x.rd64av = 0; return; } A.rd64Aviso(); }, 1200);
+}
+A.rd64AvOk = function () { if (S.perfil) { S.perfil.rd64v = 1; guardaPerfil(); } cerrarHoja(); };
+A.rd64AvAj = function () { A.rd64AvOk(); A.cAjustes(); };
+
+;
+/* ---------- im64 · Leer el archivo de entrenos de otra app (2 dic 2026). Todo se hace en el móvil: el archivo no sale de él.
+   Lee los CSV de las apps de gimnasio más comunes (una fila por serie): busca las columnas por su nombre, entiende las fechas
+   en español e inglés («26 oct 2026, 12:17», «Oct 26, 2026», «2026-10-26 12:17:00»), pasa RPE a RIR y libras a kilos.
+   Después empareja cada ejercicio con el de MOOD ON que más se le parece: solo, si está muy claro; si no, propone y revisas. ---------- */
+function im64Csv(txt) {
+  txt = String(txt || '').replace(/^﻿/, '');
+  var l0 = txt.slice(0, txt.indexOf('\n') >= 0 ? txt.indexOf('\n') : txt.length), sep = (l0.split(';').length > l0.split(',').length) ? ';' : ',';
+  var F = [], fila = [], c = '', q = false, i, ch;
+  for (i = 0; i < txt.length; i++) {
+    ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; continue; }
+    if (ch === '"') q = true;
+    else if (ch === sep) { fila.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; fila.push(c); c = ''; if (fila.length > 1 || fila[0] !== '') F.push(fila); fila = []; }
+    else c += ch;
+  }
+  if (c !== '' || fila.length) { fila.push(c); F.push(fila); }
+  return F;
+}
+var IM64_MES = { ene: 1, jan: 1, feb: 2, fev: 2, mar: 3, mrz: 3, abr: 4, apr: 4, avr: 4, may: 5, mai: 5, mag: 5, jun: 6, giu: 6, jul: 7, lug: 7, ago: 8, aug: 8, sep: 9, set: 9, oct: 10, okt: 10, ott: 10, out: 10, nov: 11, dic: 12, dec: 12, dez: 12 };
+function im64Fecha(s) {
+  s = String(s || '').trim(); if (!s) return null;
+  var m, d, M, y, h = 0, mi = 0, sin = s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() : s.toLowerCase();
+  var hm = /(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm|a\. ?m\.|p\. ?m\.)?/.exec(sin);
+  if (hm) { h = +hm[1]; mi = +hm[2]; if (hm[3] && hm[3][0] === 'p' && h < 12) h += 12; if (hm[3] && hm[3][0] === 'a' && h === 12) h = 0; }
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(sin))) { y = +m[1]; M = +m[2]; d = +m[3]; }
+  else if ((m = /^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/.exec(sin))) { d = +m[1]; M = +m[2]; y = +m[3]; }
+  else if ((m = /^(\d{1,2})\.? (?:de )?([a-z]{3})[a-z]*\.?,? (?:de )?(\d{4})/.exec(sin))) { d = +m[1]; M = IM64_MES[m[2]]; y = +m[3]; }
+  else if ((m = /^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/.exec(sin))) { M = IM64_MES[m[1]]; d = +m[2]; y = +m[3]; }
+  if (!y || !M || !d || M > 12 || d > 31) return null;
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return { f: y + '-' + p(M) + '-' + p(d), min: h * 60 + mi };
+}
+function im64Num(v) { v = String(v == null ? '' : v).trim().replace(',', '.'); if (v === '') return null; var n = parseFloat(v); return isFinite(n) ? n : null; }
+function im64Dur(s) { s = String(s || '').toLowerCase(); var h = /(\d+)\s*h/.exec(s), m = /(\d+)\s*m(?!s)/.exec(s), sg = /(\d+)\s*s/.exec(s); if (!h && !m && !sg) { var n = im64Num(s); return n == null ? null : Math.round(n > 600 ? n / 60 : n); } return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0) + (sg ? Math.round(+sg[1] / 60) : 0); }
+/* El archivo entero → { W: entrenos, n: ejercicios distintos, … } o { err } */
+function im64Lee(txt) {
+  var F = im64Csv(txt); if (F.length < 2) return { err: 'vacio' };
+  var H = F[0].map(function (x) { return String(x).trim().toLowerCase().replace(/\s+/g, '_'); }), col = function () { for (var i = 0; i < arguments.length; i++) { var k = H.indexOf(arguments[i]); if (k >= 0) return k; } return -1; };
+  var c = { t: col('title', 'workout_name', 'name'), ini: col('start_time', 'date', 'workout_date'), fin: col('end_time'), dur: col('duration', 'workout_duration'),
+    ej: col('exercise_title', 'exercise_name', 'exercise'), tipo: col('set_type'), ord: col('set_index', 'set_order'), kg: col('weight_kg', 'weight', 'weight_(kg)'), lb: col('weight_lbs', 'weight_(lbs)'),
+    reps: col('reps', 'repetitions'), km: col('distance_km', 'distance', 'distance_(km)'), mi: col('distance_miles'), seg: col('duration_seconds', 'seconds', 'time'), rpe: col('rpe'),
+    nota: col('exercise_notes', 'notes'), desc: col('description', 'workout_notes') };
+  if (c.ej < 0) { var MD = im64Med(F, H); return MD || { err: 'formato' }; }
+  if (c.ini < 0) return { err: 'formato' };
+  var W = [], idx = {}, EJ = {}, KG = {}, nSer = 0, nRpe = 0, nNota = 0, nCar = 0, sinF = 0;
+  var TIPO = { warmup: 'aprox', 'warm_up': 'aprox', w: 'aprox', failure: 'fallo', f: 'fallo', dropset: 'drop', drop_set: 'drop', d: 'drop' };
+  for (var r = 1; r < F.length; r++) {
+    var L = F[r], g = function (k) { return k >= 0 ? String(L[k] == null ? '' : L[k]).trim() : ''; };
+    var n = g(c.ej).replace(/\s+/g, ' '); if (!n) continue;
+    var fe = im64Fecha(g(c.ini)); if (!fe) { sinF++; continue; }
+    var tit = g(c.t) || 'Entreno', k = g(c.ini) + '|' + tit, w = idx[k];
+    if (!w) { var fi = im64Fecha(g(c.fin)), min = fi ? ((fi.f === fe.f ? 0 : 1440) + fi.min - fe.min) : im64Dur(g(c.dur)); w = idx[k] = { t: tit, f: fe.f, h: fe.min, min: min > 0 && min < 600 ? min : null, nota: g(c.desc), ej: [], ix: {} }; W.push(w); }
+    var e = w.ix[n]; if (!e) { e = w.ix[n] = { n: n, nota: '', sets: [] }; w.ej.push(e); }
+    var nt = g(c.nota); if (nt && !e.nota) { e.nota = nt; nNota++; }
+    var kg = im64Num(g(c.kg)); if (kg == null && c.lb >= 0) { var lb = im64Num(g(c.lb)); if (lb != null) kg = Math.round(lb * 0.45359 * 4) / 4; }
+    var km = im64Num(g(c.km)); if (km == null && c.mi >= 0) { var mi = im64Num(g(c.mi)); if (mi != null) km = Math.round(mi * 1.60934 * 100) / 100; }
+    var s = { t: TIPO[g(c.tipo).toLowerCase()] || 'normal', kg: kg, reps: im64Num(g(c.reps)), km: km, seg: im64Num(g(c.seg)) }, rpe = im64Num(g(c.rpe));
+    if (rpe != null && rpe >= 5 && rpe <= 10) { s.rir = Math.max(0, Math.round((10 - rpe) * 2) / 2); nRpe++; }
+    if (s.km || s.seg) nCar++;
+    e.sets.push(s); nSer++; EJ[n] = (EJ[n] || 0) + 1; if (kg > 0) KG[n] = 1;
+  }
+  if (!W.length) return { err: sinF ? 'fechas' : 'vacio' };
+  W.forEach(function (w) { delete w.ix; });
+  W.sort(function (a, b) { return a.f < b.f ? -1 : a.f > b.f ? 1 : a.h - b.h; });
+  return { W: W, nSer: nSer, nRpe: nRpe, nNota: nNota, nCar: nCar, EJ: EJ, KG: KG, desde: W[0].f, hasta: W[W.length - 1].f, lb: c.kg < 0 && c.lb >= 0 };
+}
+
+/* El archivo de medidas (2 dic, 22:41, Javier: «¿y las métricas también se importan?»; 22:44: «añadiría solo % graso»): por cada día, el peso,
+   el % de grasa (gr65) y las medidas que MOOD ON ya tiene (cintura, cadera, pecho y cada lado de brazo, antebrazo, muslo y gemelo).
+   Cuello, hombros y abdomen no se traen. En pulgadas o libras, se pasan a cm y kg. Valores fuera de rango, fuera. */
+var IM64_MED = [['weight', 'peso', 25, 350], ['fat_percent', 'grasa', 2, 70], ['chest', 'pecho'], ['waist', 'cintura'], ['hips', 'cadera'], ['right_bicep', 'brazo'], ['left_bicep', 'brazo_i'],
+  ['right_forearm', 'antebrazo_d'], ['left_forearm', 'antebrazo_i'], ['right_thigh', 'muslo'], ['left_thigh', 'muslo_i'], ['right_calf', 'gemelo_d'], ['left_calf', 'gemelo_i']];
+function im64Med(F, H) {
+  var cf = H.indexOf('date'); if (cf < 0) return null;
+  var C = IM64_MED.map(function (m) { var k = m[0] === 'fat_percent' ? H.indexOf('fat_percent') : H.indexOf(m[0] + (m[1] === 'peso' ? '_kg' : '_cm')), alt = m[1] === 'peso' ? H.indexOf('weight_lbs') : H.indexOf(m[0] + '_in');
+    return { k: m[1], i: k, a: alt, f: m[1] === 'peso' ? 0.45359 : 2.54, min: m[2] || 10, max: m[3] || 250 }; }).filter(function (c) { return c.i >= 0 || c.a >= 0; });
+  if (!C.length) return null;
+  var L = [], K = {};
+  for (var r = 1; r < F.length; r++) {
+    var fe = im64Fecha(F[r][cf]); if (!fe) continue; var d = {}, n = 0;
+    C.forEach(function (c) { var v = c.i >= 0 ? im64Num(F[r][c.i]) : null; if (v == null && c.a >= 0) { v = im64Num(F[r][c.a]); if (v != null) v = v * c.f; } if (v == null || v < c.min || v > c.max) return; d[c.k] = Math.round(v * 10) / 10; K[c.k] = 1; n++; });
+    if (n) L.push({ f: fe.f, d: d });
+  }
+  var U = {}; L.forEach(function (m) { U[m.f] = Object.assign(U[m.f] || {}, m.d); });      // un día, una fila
+  L = Object.keys(U).sort().map(function (f) { return { f: f, d: U[f] }; });
+  return L.length ? { med: L, K: Object.keys(K) } : { err: 'vacio' };
+}
+/* ---- Emparejar nombres: se pasa cada nombre a «palabras base» (sin tildes, plurales ni marcas del gimnasio; inglés → español;
+   «cable» = polea, «smith» = multipower…) y se compara con cada ejercicio del banco. El material pesa menos que el movimiento,
+   y un material distinto (mancuerna frente a barra) resta mucho: mejor preguntar que emparejar mal. ---- */
+var IM64_RUIDO = { basic: 1, basicfit: 1, technogym: 1, dreamfit: 1, b: 1, s: 1, x: 1, y: 1, de: 1, del: 1, la: 1, el: 1, en: 1, con: 1, a: 1, al: 1, para: 1, por: 1, los: 1, las: 1, un: 1, una: 1, e: 1, the: 1, on: 1, with: 1, of: 1, to: 1, and: 1, in: 1 };
+var IM64_EN = { dumbbell: 'mancuerna', dumbbells: 'mancuerna', db: 'mancuerna', barbell: 'barra', bb: 'barra', machine: 'maquina', cable: 'polea', band: 'banda', resistance: '', smith: 'multipower', kettlebell: 'kettlebell', kb: 'kettlebell',
+  bodyweight: '', weighted: 'lastrada', assisted: 'asistida', squat: 'sentadilla', lunge: 'zancada', lunges: 'zancada', row: 'remo', pulldown: 'jalon', pullup: 'dominada', chin: 'dominada', deadlift: 'peso muerto', romanian: 'rumano', rdl: 'peso muerto rumano',
+  leg: 'pierna', legs: 'pierna', raise: 'elevacion', raises: 'elevacion', front: 'frontal', fly: 'apertura', flye: 'apertura', calf: 'gemelo', hammer: 'martillo', seated: 'sentado', lying: 'tumbado', incline: 'inclinado', decline: 'declinado',
+  bench: 'banca', shoulder: 'hombro', chest: 'pecho', plank: 'plancha', kickback: 'patada', glute: 'gluteo', hip: 'cadera', abduction: 'abduccion', adduction: 'aduccion', bulgarian: 'bulgara', split: 'split', overhead: 'sobrecabeza',
+  rope: 'cuerda', preacher: 'predicador', pushup: 'flexion', dip: 'fondo', dips: 'fondo', shrug: 'encogimiento', hyperextension: 'hiperextension', extension: 'extension', curl: 'curl', press: 'press', military: 'militar', single: 'unilateral',
+  arm: 'brazo', one: 'unilateral', walking: 'caminando', reverse: 'inverso', grip: 'agarre', close: 'estrecho', wide: 'abierto', neutral: 'neutro', straight: 'recto', crossover: 'cruce', standing: 'de pie', back: 'espalda', lat: 'dorsal',
+  pressdown: 'extension polea', pushdown: 'extension polea', triceps: 'tricep', tricep: 'tricep', biceps: 'bicep', bicep: 'bicep', abs: 'abdominal', crunch: 'crunch', wheel: 'rueda', ab: 'abdominal', farmer: 'granjero', carry: 'paseo', walk: 'caminar', running: 'carrera' };
+var IM64_TYPO = { curo: 'curl', triceap: 'triceps', tricesp: 'triceps', crunh: 'crunch', peck: 'pec', dek: 'deck', pataen: 'patada', correr: 'carrera', acostado: 'tumbado', acostada: 'tumbado', tumbada: 'tumbado', sentada: 'sentado',
+  apoyada: 'apoyado', inclinada: 'inclinado', lastrada: 'lastrado', lastradas: 'lastrado', asistida: 'asistido', asistidas: 'asistido', apoyo: 'apoyado', colgada: 'colgado', hanging: 'colgado', ancho: 'abierto', amplio: 'abierto', guiada: '', guiado: '', levantamiento: 'elevacion', unilt: 'unilateral', unilat: 'unilateral' };
+var IM64_FRASE = [[/\bhip thrust\b|\bcadera thrust\b|\bthrust\b|\bempuje cadera\b|\bhip trust\b/, 'hipthrust'], [/\bextension pierna\b|\bextension cuadricep\b|\bleg extension\b/, 'extension cuadricep'], [/\bcurl (de )?pierna\b|\bcurl femoral\b|\bleg curl\b|\bcurl isquio\b/, 'curlfemoral'],
+  [/\babdominal corto\b|\bcrunch abdominal\b/, 'crunch'], [/\bpress pierna\b|\bprensa pierna\b|\bpierna press\b|\bprensa\b/, 'prensa'], [/\btiron cara\b|\bface pull\b|\bfacepull\b/, 'facepull'], [/\bvuelo posterior\b|\brear delt\b|\breverse apertura\b|\bdeltoide posterior\b|\bpajaro\b|\bpec deck invertido\b/, 'pajaro'],
+  [/\bpec deck\b/, 'apertura pecdeck'], [/\babduccion cadera\b/, 'abduccion'], [/\baduccion cadera\b/, 'aduccion'], [/\bpierna barra\b/, 'pierna colgado'], [/\bpeso muerto\b/, 'pesomuerto'], [/\bsentadilla bulgara\b|\bbulgara\b|\bbulgarian split\b/, 'bulgara'], [/\bsplit sentadilla\b/, 'split squat'], [/\bagarre v\b|\bagarre cerrado\b|\bagarre estrecho\b|\btriangulo\b/, 'agarreestrecho'],
+  [/\bsobre cabeza\b|\bencima cabeza\b|\boverhead\b|\btras nuca\b|\bsobrecabeza\b/, 'sobrecabeza'], [/\bmaquina multipower\b|\bmultipower maquina\b/, 'multipower'], [/\bpress militar\b|\bpress hombro\b|\bhombro press\b|\bsobrecabeza press\b/, 'preshombro'],
+  [/\belevacion gemelo\b|\bgemelo\b|\bpantorrilla\b|\bcalf raise\b/, 'gemelo'], [/\bpallof\b|\bpalloff\b/, 'pallof'], [/\brueda abdominal\b|\bab wheel\b/, 'ruedaabdominal'], [/\bpaseo granjero\b|\bgranjero paseo\b|\bgranjero\b|\bfarmer\b/, 'farmer'], [/\bbueno dia\b|\bbuenos dias\b|\bgood morning\b/, 'goodmorning'], [/\bextension espalda\b/, 'hiperextension'], [/\bpatada burro\b|\bdonkey patada\b/, 'patada gluteo'], [/\bdominada asistido\b|\bdominada banda\b/, 'dominada asistido'],
+  [/\bpress frances\b|\bskull crusher\b/, 'presfrances'], [/\bcurl martillo\b|\bhammer curl\b/, 'curlmartillo'], [/\bcurl predicador\b|\bpreacher curl\b|\bscott\b/, 'curlpredicador'], [/\bpress banca\b|\bbanca press\b/, 'presbanca'], [/\bjalon( dorsal)? brazo recto\b|\bjalon cuerda brazo recto\b|\brecto brazo dorsal jalon\b|\bpull over\b|\bpullover\b/, 'pullover']];
+var IM64_EQ = { mancuerna: 1, barra: 1, maquina: 1, polea: 1, multipower: 1, banda: 1, kettlebell: 1, disco: 1, cuerda: 1 };
+var IM64_SUAVE = { sentado: 1, pie: 1, tumbado: 1, bilateral: 1, apoyo: 1, apoyado: 1, banco: 1, agarre: 1, brazo: 1, lastrado: 1, alta: 1, baja: 1, medio: 1, media: 1 };
+var IM64_POS = { sentado: 1, pie: 1, tumbado: 1 };
+function im64Base(w) { if (w.length > 4 && /[lnrdz]es$/.test(w)) return w.slice(0, -2); if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1); return w; }
+function im64Tok(n) {
+  var s = String(n || ''); try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { }
+  s = s.toLowerCase().replace(/basic-?fit/g, ' ').replace(/[^a-z0-9ºª°]+/g, ' ').replace(/\b(\d+)\s*[º°ª]/g, '$1');
+  s = ' ' + s + ' '; s = s.replace(/ (a )?(un|una|1) (brazo|mano|pierna) /g, ' unilateral ').replace(/ (single|one) (arm|leg) /g, ' unilateral ').replace(/ de pie /g, ' pie ').replace(/ standing /g, ' pie ');
+  var T = []; s.split(' ').forEach(function (w) { if (!w) return; w = IM64_TYPO[w] || w; var t = IM64_EN.hasOwnProperty(w) ? IM64_EN[w] : w; t.split(' ').forEach(function (x) { if (x && !IM64_RUIDO[x]) T.push(im64Base(x)); }); });
+  var j = ' ' + T.join(' ') + ' '; IM64_FRASE.forEach(function (f) { j = j.replace(new RegExp(f[0].source, 'g'), ' ' + f[1] + ' '); });
+  var out = [], vis = {}; j.split(' ').forEach(function (w) { if (w && !vis[w]) { vis[w] = 1; out.push(w); } }); return out;
+}
+function im64Peso(w) { return IM64_EQ[w] ? 0.5 : IM64_SUAVE[w] ? 0.6 : /^\d+$/.test(w) ? 0.3 : 1; }
+function im64EqDe(T) { for (var i = 0; i < T.length; i++) if (IM64_EQ[T[i]] && T[i] !== 'cuerda' && T[i] !== 'disco') return T[i]; return ''; }
+function im64EqBanco(b) { var k = String(b.equipo || '').toLowerCase(); return /mancuerna/.test(k) ? 'mancuerna' : /barra/.test(k) ? 'barra' : /multipower|smith/.test(k) ? 'multipower' : /maquina|máquina/.test(k) ? 'maquina' : /polea/.test(k) ? 'polea' : /banda|goma/.test(k) ? 'banda' : /kettle/.test(k) ? 'kettlebell' : /corporal/.test(k) ? 'corporal' : ''; }
+/* → { s: parecido 0…1, eq: material del nuestro, mov: el mismo movimiento (solo cambia un detalle) } */
+function im64Nota(A, B, eqB) {
+  var a = {}, b = {}, wa = 0, wb = 0, wi = 0, mov = false; A.forEach(function (w) { a[w] = 1; wa += im64Peso(w); }); B.forEach(function (w) { b[w] = 1; wb += im64Peso(w); });
+  A.forEach(function (w) { if (b[w]) wi += im64Peso(w); });
+  var ea = im64EqDe(A), eb = im64EqDe(B) || eqB; if (!wi) return { s: 0, eq: eb, mov: false };
+  var s = 2 * wi / (wa + wb), core = A.filter(function (w) { return im64Peso(w) === 1; }), cb = B.filter(function (w) { return im64Peso(w) === 1; });
+  if (core.length && !core.some(function (w) { return b[w]; })) s *= 0.4;      // ni una palabra del movimiento en común: no es el mismo
+  else if (cb.length && cb.every(function (w) { return a[w]; }) && core.every(function (w) { return b[w]; })) { s = 0.8 + 0.2 * s; mov = true; }      // el mismo movimiento; cambia un detalle
+  var otro = ea && eb && ea !== eb && !((ea === 'maquina' || ea === 'multipower') && (eb === 'maquina' || eb === 'multipower'));
+  if (otro) { s *= 0.55; mov = false; }      // otro material: no es el mismo
+  var pa = A.filter(function (w) { return IM64_POS[w]; }), pb = B.filter(function (w) { return IM64_POS[w]; });
+  if (pa.length && pb.length && !pa.some(function (w) { return b[w]; })) { s *= 0.6; mov = false; }      // sentado frente a tumbado o de pie
+  var sa = A.filter(function (w) { return w !== ea; }), sb = B.filter(function (w) { return w !== eb; }), ig = (!ea || !eb || ea === eb) && sa.length === sb.length && sa.every(function (w) { return b[w]; });
+  return { s: s, eq: eb, mov: mov, otro: otro, ig: ig };
+}
+/* nombres → { nombre: { b: 'Nombre en MOOD ON' | '', s: 0…1, alt: [hasta 3 propuestas] } } */
+function im64Empareja(nombres, banco, kg) {
+  kg = kg || {};
+  var BT = banco.map(function (b) { var T = im64Tok(b.nombre), eq = im64EqBanco(b), ex = !!im64EqDe(T); if (eq && IM64_EQ[eq] && !ex) T = T.concat([eq]); return { n: b.nombre, T: T, eq: eq, ex: ex, cl: im64Clave(b.nombre), mov: b.grupo === 'Movilidad' }; }), M = {};
+  nombres.forEach(function (n) {
+    var cl = im64Clave(n), ex = BT.filter(function (x) { return x.cl === cl; })[0];
+    if (ex) { M[n] = { b: ex.n, s: 1, alt: [] }; return; }
+    var T = im64Tok(n), sinEq = !im64EqDe(T), R = BT.map(function (x) { var o = im64Nota(T, x.T, x.eq); o.n = x.n; o.ex = x.ex; if (kg[n] && x.mov) o.s *= 0.6; return o; }).filter(function (x) { return x.s > 0.3; }).sort(function (a, b) { return (b.s + (b.ig ? 0.001 : 0)) - (a.s + (a.ig ? 0.001 : 0)); });
+    var top = R[0], seg = R[1], claro = false;
+    if (top && top.s >= 0.85) {
+      if (top.ig) claro = !(sinEq && top.ex) && !R.some(function (x) { return x !== top && x.ig; });      // mismo nombre, quitando el material: es ese (si no hay dos así)
+      else if (!seg || top.s - seg.s >= 0.06) { claro = true; if (sinEq) { var eqs = {}; R.forEach(function (x) { if (x.mov && x.s >= 0.8) eqs[x.eq || '?'] = 1; }); if (Object.keys(eqs).length > 1 || top.ex) claro = false; } }      // tu app no dice el material y lo tenemos de varios: eliges tú
+    }
+    var AL = R.filter(function (x) { return !x.otro && x.s >= 0.5; }).slice(0, 3);
+    M[n] = { b: claro ? top.n : '', s: top ? top.s : 0, ps: AL[0] ? AL[0].s : 0, alt: AL.map(function (x) { return x.n; }) };
+  });
+  return M;
+}
+function im64Clave(n) { var s = String(n || ''); try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { } return s.trim().toLowerCase().replace(/\s+/g, ' '); }
+if (typeof module === 'object' && module.exports) module.exports = { im64Csv: im64Csv, im64Fecha: im64Fecha, im64Lee: im64Lee, im64Med: im64Med, im64Tok: im64Tok, im64Empareja: im64Empareja };
 
 ;
 /* yo-1.96 (propuesta; Javier, 28 nov, 13:21 y 15:57: «ponte con el punto 4, que es importante»). Todo detrás de V32 (base.js, v32(k));
@@ -19138,54 +19326,111 @@ VISTAS.informes59 = function () {
    Hevy exporta en CSV… los nombres de ejercicios pueden no ser idénticos»). Traer el historial de entrenos de Hevy o Strong con su archivo CSV:
    la app y cómo sacar el archivo → lo que hay dentro → emparejar los ejercicios con otro nombre → confirmar → hecho (se puede deshacer 7 días).
    2 dic, 22:08 (Javier): «no pongas el nombre de otras apps» (todo en general: «tu otra app») y «cuando sea nuevo, que se le sugiera»
-   (una opción más en «¿Cómo quieres empezar?» y el primer paso de la guía de Inicio). De momento, solo el diseño, con datos de ejemplo (im64Ej) ---------- */
+   (una opción más en «¿Cómo quieres empezar?» y el primer paso de la guía de Inicio). De momento, solo el diseño.
+   2 dic, 22:19 (Javier, con sus dos archivos): ya lee el archivo de verdad (importar.js), empareja con el banco, deja cambiar cada uno
+   (propuestas, buscar o «crear como mío») y salta los días ya apuntados («deja claro lo de los 3 días»). Aún no guarda nada ---------- */
 function im64X() { return S.x.im64 = S.x.im64 || { paso: 'ini' }; }
-function im64Ej() {
-  return { ent: 148, ser: 2950, ej: 52, ok: 44, desde: '2024-03-04', hasta: '2026-11-27', dup: 3, rec: 23,
-    rev: [['Cable Crossover', 'Cruce de poleas'], ['Bulgarian Split Squat', 'Sentadilla búlgara'], ['Hip Thrust (Machine)', 'Hip thrust en máquina'], ['Lat Pulldown (Cable)', 'Jalón al pecho'],
-      ['Seated Leg Curl (Machine)', 'Curl femoral sentado'], ['Face Pull', 'Face pull en polea'], ['Landmine Rotation', ''], ['Glute Kickback on Floor', '']] };
-}
 function im64F(f) { var d = aDate(f); return d.getDate() + ' ' + d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '') + ' ' + d.getFullYear(); }
 A.im64Abrir = function () { S.x.im64 = { paso: 'ini' }; ir({ t: 'im64' }); };
-A.im64Archivo = function () { var X = im64X(); X.R = im64Ej(); X.paso = 'res'; pintar(); window.scrollTo(0, 0); };      /* diseño: todavía no lee el archivo */
 A.im64Paso = function (el) { im64X().paso = el.dataset.v; pintar(); window.scrollTo(0, 0); };
+/* El archivo, leído en el móvil: entrenos, ejercicios emparejados y días que ya tienes apuntados */
+CH.im64F = function (t) {
+  var L = [].slice.call(t.files || []), X = im64X(); if (!L.length) return;
+  X.err = ''; X.leyendo = 1; pintar();
+  Promise.all(L.map(function (f) { return new Promise(function (ok) { var rd = new FileReader(); rd.onload = function () { ok(im64Lee(String(rd.result || ''))); }; rd.onerror = function () { ok({ err: 'leer' }); }; rd.readAsText(f); }); })).then(function (RR) {
+    X.leyendo = 0; var W = RR.filter(function (r) { return r.W; })[0], M = RR.filter(function (r) { return r.med; })[0], E = RR.filter(function (r) { return r.err; })[0];
+    if (M) { var ya = {}; (S.medidas || []).forEach(function (m) { if (m.fecha) ya[String(m.fecha).slice(0, 10)] = 1; }); X.MED = M; X.medYa = M.med.filter(function (m) { return ya[m.f]; }).length; }
+    if (!W && !X.R) { X.err = M ? 'solomed' : (E && E.err) || 'formato'; return pintar(); }
+    if (W) {
+      var R = W, N = Object.keys(R.EJ).sort(function (a, b) { return R.EJ[b] - R.EJ[a]; }), ya2 = {};
+      (S.sesiones || []).forEach(function (s) { if (s.fecha) ya2[String(s.fecha).slice(0, 10)] = 1; });
+      var dupD = {}; R.W.forEach(function (w) { if (ya2[w.f]) dupD[w.f] = 1; });
+      X.R = R; X.N = N; X.M = im64Empareja(N, S.banco || [], R.KG); X.sel = {}; X.dupD = dupD; X.salta = true; X.verOk = 0;
+    }
+    X.paso = 'res'; pintar(); window.scrollTo(0, 0);
+  });
+};
+/* «Peso, % de grasa y 4 medidas» */
+function im64MedTxt(K) { var o = K.indexOf('peso') >= 0, g = K.indexOf('grasa') >= 0, n = K.filter(function (k) { return k !== 'peso' && k !== 'grasa'; }).length, P = [];
+  if (o) P.push('peso'); if (g) P.push('% de grasa'); if (n) P.push(n === 1 ? '1 medida' : n + ' medidas'); var t = P.length > 1 ? P.slice(0, -1).join(', ') + ' y ' + P[P.length - 1] : P[0] || ''; return t.charAt(0).toUpperCase() + t.slice(1); }
+var IM64_ERR = { medidas: 'Ese es el archivo de medidas. Elige el de entrenamientos: en tu otra app, «Exportar entrenamientos».', formato: 'Este archivo no parece de entrenos. Elige el .csv que exporta tu otra app con tus entrenamientos.',
+  vacio: 'El archivo está vacío. Vuelve a exportarlo desde tu otra app.', solomed: 'Ya tenemos tus medidas. Ahora elige también el archivo de entrenamientos (puedes elegir los dos a la vez).', fechas: 'No entendemos las fechas de este archivo. Escríbenos desde Perfil → Ayuda y lo miramos.', leer: 'No se ha podido abrir el archivo. Prueba otra vez.' };
+/* Con qué se queda cada ejercicio: lo que elegiste, el reconocido, el propuesto o uno nuevo tuyo con su nombre */
+function im64Ef(X, n) { var m = X.M[n] || {}; return X.sel[n] || (m.b ? { b: m.b } : m.alt && m.alt[0] && m.ps >= 0.8 ? { b: m.alt[0], pro: 1 } : { nuevo: n }); }      // propuesta clara, o se crea como tuyo (así no se mezcla con otro)
+function im64Ent(X, n) { return X.R.W.filter(function (w) { return w.ej.some(function (e) { return e.n === n; }); }).length; }
+function im64Fila(X, n) {
+  var e = im64Ef(X, n), i = X.N.indexOf(n);
+  var b = e.no ? '<b class="nt">No se trae</b>' : e.nuevo ? '<b class="nu">' + (e.nuevo === n ? 'Se crea como ejercicio tuyo' : 'Nuevo tuyo: ' + esc(e.nuevo)) + '</b>' : '<b>' + esc(e.b) + '</b>';
+  return '<div class="c32-r im64-e"><span><small>' + esc(n) + '</small>' + b + '</span><button class="c32-pill sec" data-a="im64Cam" data-i="' + i + '">Cambiar</button></div>';
+}
+function im64Op(n, on, i) { return '<button class="im64-op' + (on ? ' on' : '') + '" data-a="im64Pon" data-i="' + i + '" data-v="' + esc(n) + '"><span><b>' + esc(n) + '</b><small>' + esc(ejSub(n)) + '</small></span><i class="im64-rad"></i></button>'; }
+A.im64Cam = function (el) {
+  var X = im64X(), i = +el.dataset.i, n = X.N[i], m = X.M[n] || {}, e = im64Ef(X, n), en = im64Ent(X, n), c = X.R.EJ[n];
+  var alt = (m.b ? [m.b] : []).concat(m.alt || []).filter(function (x, k, L) { return L.indexOf(x) === k; }).slice(0, 3);
+  if (e.b && alt.indexOf(e.b) < 0) alt.unshift(e.b);
+  hoja('<div class="im64-h"><small class="im64-hs">En tu otra app · ' + c + (c === 1 ? ' serie' : ' series') + ' en ' + en + (en === 1 ? ' entreno' : ' entrenos') + '</small><h2>' + esc(n) + '</h2>' +
+    (alt.length ? '<b class="im64-ht">Te proponemos</b><div class="im64-ops">' + alt.map(function (x) { return im64Op(x, e.b === x, i); }).join('') + '</div>' : '') +
+    '<b class="im64-ht">Buscar en MOOD ON</b><label class="rd64-q">' + ic('buscar', 16, null, 2.2) + '<input type="search" placeholder="Por ejemplo: remo, sentadilla…" data-in="im64Q" data-i="' + i + '" autocomplete="off"></label><div class="im64-ops" id="im64-res"></div>' +
+    '<b class="im64-ht">¿No lo tenemos?</b><div class="im64-nu"><input id="im64-nn" maxlength="60" value="' + esc(e.nuevo || n) + '" aria-label="Nombre del ejercicio nuevo"><button class="btn" data-a="im64Nuevo" data-i="' + i + '">Crear como ejercicio mío</button></div>' +
+    '<button class="im64-no" data-a="im64No" data-i="' + i + '">' + (e.no ? 'Sí traerlo' : 'No traer este ejercicio') + '</button></div>');
+};
+IN.im64Q = function (t) { var X = im64X(), i = +t.dataset.i, e = im64Ef(X, X.N[i]), q = t.value.trim(), w = document.getElementById('im64-res'); if (!w) return;
+  w.innerHTML = q.length < 2 ? '' : (function (L) { return L.length ? L.map(function (b) { return im64Op(b.nombre, e.b === b.nombre, i); }).join('') : '<p class="mut sm">No hay ninguno así. Créalo como tuyo aquí debajo.</p>'; })(listaBanco(q, null, 8).L); };
+A.im64Pon = function (el) { var X = im64X(); X.sel[X.N[+el.dataset.i]] = { b: el.dataset.v }; cerrarHoja(); pintar(); };
+A.im64Nuevo = function (el) { var X = im64X(), v = ($('#im64-nn') || {}).value; v = String(v || '').trim().replace(/\s+/g, ' '); if (!v) return toast('Escribe un nombre'); X.sel[X.N[+el.dataset.i]] = { nuevo: v }; cerrarHoja(); pintar(); };
+A.im64No = function (el) { var X = im64X(), n = X.N[+el.dataset.i]; if (im64Ef(X, n).no) delete X.sel[n]; else X.sel[n] = { no: 1 }; cerrarHoja(); pintar(); };
+A.im64VerOk = function () { var X = im64X(); X.verOk = !X.verOk; pintar(); };
+A.im64Dup = function () { var X = im64X(); X.salta = !X.salta; pintar(); };
+function im64Cuenta(X) {
+  var nd = Object.keys(X.dupD || {}).length, W = X.R.W.filter(function (w) { return !(X.salta && X.dupD[w.f]); }), nus = {}, nuestros = {}, no = 0;
+  X.N.forEach(function (n) { var e = im64Ef(X, n); if (e.no) no++; else if (e.nuevo) nus[e.nuevo] = 1; else nuestros[e.b] = 1; });
+  return { nd: nd, W: W, ndW: X.R.W.length - W.length, nus: Object.keys(nus).length, nuestros: Object.keys(nuestros).length, no: no, nMed: X.MED ? X.MED.med.length - (X.medYa || 0) : 0 };
+}
 VISTAS.im64 = function () {
-  var X = im64X(), R = X.R || im64Ej(), p = X.paso, nRev = R.rev.length, nTrae = R.ent - R.dup;
+  var X = im64X(), p = X.paso, R = X.R;
   var fila = function (i, t, s, der, cl) { return '<div class="c32-r im64-r' + (cl ? ' ' + cl : '') + '">' + (i ? '<i class="im64-ri">' + i + '</i>' : '') + '<span><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + (der || '') + '</div>'; };
   var h = '<div class="pant pad c32 im64">' + cab(p === 'emp' ? 'Emparejar ejercicios' : 'Traer tus entrenos');
-  if (p === 'ini') {
+  if (p === 'ini' || !R) {
     h += '<section class="im64-hero"><b>¿Vienes de otra app?</b><p>Trae tu historial y sigue donde lo dejaste: tus récords y tu progreso contarán con él.</p></section>';
-    var P = [['En tu otra app, abre los ajustes', 'Busca «Exportar datos» o «Exportar entrenamientos»'], ['Exporta tus entrenos', 'Se guarda un archivo .csv'], ['Vuelve aquí y elígelo', 'Desde Archivos, iCloud o Drive']];
+    var P = [['En tu otra app, ve a Ajustes', 'Busca «Exportar datos»'], ['Exporta tus entrenamientos', 'Y, si quieres, también tus medidas: un archivo .csv de cada'], ['Vuelve aquí y elígelos', 'Desde Archivos, iCloud o Drive. Puedes elegir los dos a la vez']];
     h += hd32('descargar', 'Saca el archivo de tu otra app', '') + '<section class="c32-l">' + P.map(function (x, i) { return '<div class="c32-r"><i>' + (i + 1) + '</i><span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></div>'; }).join('') + '</section>';
-    h += '<button class="btn c32-big" data-a="im64Archivo">' + ic('subir', 17, null, 2.2) + 'Elegir el archivo (.csv)</button>';
+    if (X.err) h += '<p class="im64-err">' + ic('info', 15, null, 2.2) + '<span>' + (IM64_ERR[X.err] || IM64_ERR.formato) + '</span></p>';
+    h += X.leyendo ? '<button class="btn c32-big" disabled>Leyendo el archivo…</button>' : '<label class="btn c32-big">' + ic('subir', 17, null, 2.2) + 'Elegir los archivos (.csv)<input type="file" accept=".csv,text/csv,text/comma-separated-values,text/plain" data-ch="im64F" multiple hidden></label>';
     return h + '<p class="c32-nota">' + ic('candado', 14, null, 2.2) + '<span>El archivo se lee en tu móvil. Solo se guardan tus entrenos, como si los hubieras apuntado aquí.</span></p></div>';
   }
+  var ok = X.N.filter(function (n) { return X.M[n].b; }), rev = X.N.filter(function (n) { return !X.M[n].b; }), K = im64Cuenta(X), algoMin = R.W.some(function (w) { return w.min; });
   if (p === 'res') {
     h += '<section class="im64-ok"><span class="im64-oki">' + ic('check', 18, null, 2.6) + '</span><span><b>Archivo leído</b><small>Del ' + im64F(R.desde) + ' al ' + im64F(R.hasta) + '</small></span></section>';
-    h += '<div class="im64-k">' + [[R.ent, 'entrenos'], [fmil(R.ser), 'series'], [R.ej, 'ejercicios']].map(function (k) { return '<span><b>' + k[0] + '</b><small>' + k[1] + '</small></span>'; }).join('') + '</div>';
-    h += hd32('pesa', 'Ejercicios', '') + '<section class="c32-l">' + fila(ic('check', 15, null, 2.6), R.ok + ' reconocidos', 'Tienen el mismo ejercicio en MOOD ON', '', 'ok') +
-      fila(ic('lapiz', 14, null, 2.4), nRev + ' por revisar', 'Se llaman distinto o no los tenemos', '<button class="c32-pill" data-a="im64Paso" data-v="emp">Revisar</button>', 'rev') + '</section>';
-    h += hd32('lista', 'Qué se trae', '') + '<section class="c32-l">' + fila('', 'Cada entreno, con su día y su duración', '') + fila('', 'Series con kilos, repeticiones, RPE y notas', '') + fila('', 'Cardio y carrera: distancia y tiempo', '') + '</section>';
+    h += '<div class="im64-k">' + [[fmil(R.W.length), 'entrenos'], [fmil(R.nSer), 'series'], [X.N.length, 'ejercicios']].map(function (k) { return '<span><b>' + k[0] + '</b><small>' + k[1] + '</small></span>'; }).join('') + '</div>';
+    h += hd32('pesa', 'Ejercicios', '') + '<section class="c32-l">' + fila(ic('check', 15, null, 2.6), ok.length + ' reconocidos', 'Tienen el mismo ejercicio en MOOD ON', '', 'ok') +
+      (rev.length ? fila(ic('lapiz', 14, null, 2.4), rev.length + ' por revisar', 'Se llaman distinto o no los tenemos', '<button class="c32-pill" data-a="im64Paso" data-v="emp">Revisar</button>', 'rev') : '') + '</section>';
+    h += hd32('lista', 'Qué se trae', '') + '<section class="c32-l">' + fila('', algoMin ? 'Cada entreno, con su día y su duración' : 'Cada entreno, con su día', '') +
+      fila('', 'Series con kilos y repeticiones', R.nRpe ? 'Y el esfuerzo: el RPE pasa a RIR' : '') + (R.nNota ? fila('', 'Las notas de cada ejercicio', '') : '') + (R.nCar ? fila('', 'Cardio y carrera: distancia y tiempo', '') : '') +
+      (X.MED ? fila('', 'Medidas de ' + X.MED.med.length + (X.MED.med.length === 1 ? ' día' : ' días'), im64MedTxt(X.MED.K) + '. Solo las ves tú') : '') + '</section>';
+    if (!X.MED) h += '<label class="im64-med"><span><b>¿También tus medidas?</b><small>Peso, % de grasa y medidas, con el archivo de medidas</small></span><i>Elegir</i><input type="file" accept=".csv,text/csv,text/comma-separated-values,text/plain" data-ch="im64F" hidden></label>';
     h += '<p class="c32-nota">' + ic('info', 14, null, 2.2) + '<span>Tus rutinas guardadas y las fotos no vienen en el archivo: las otras apps no las exportan.</span></p>';
-    return h + '<button class="btn c32-big" data-a="im64Paso" data-v="emp">Revisar ' + nRev + ' ejercicios</button></div>';
+    return h + '<button class="btn c32-big" data-a="im64Paso" data-v="' + (rev.length ? 'emp' : 'conf') + '">' + (rev.length ? 'Revisar ' + rev.length + ' ejercicios' : 'Seguir') + '</button></div>';
   }
   if (p === 'emp') {
-    h += '<p class="im64-in">En tu otra app se llaman distinto. Comprueba el que te proponemos o elige otro.</p>';
-    h += '<section class="c32-l im64-el">' + R.rev.map(function (x) {
-      return '<div class="c32-r im64-e"><span><small>' + esc(x[0]) + '</small>' + (x[1] ? '<b>' + esc(x[1]) + '</b>' : '<b class="no">Sin pareja</b>') + '</span>' +
-        (x[1] ? '<button class="c32-pill sec">Cambiar</button>' : '<button class="c32-pill">Elegir</button>') + '</div>'; }).join('') + '</section>';
-    h += '<button class="im64-vis">' + R.ok + ' reconocidos solos <span>Ver</span></button>';
-    h += '<p class="c32-nota">' + ic('info', 14, null, 2.2) + '<span>Si no encuentras uno, en «Elegir» puedes crearlo como ejercicio tuyo con el mismo nombre.</span></p>';
+    h += '<p class="im64-in">En tu otra app se llaman distinto. Te proponemos el más parecido y, si no lo vemos claro, se crea como ejercicio tuyo con su nombre. Los que más usas van primero.</p>';
+    h += '<section class="c32-l im64-el">' + rev.map(function (n) { return im64Fila(X, n); }).join('') + '</section>';
+    h += '<button class="im64-vis" data-a="im64VerOk">' + ok.length + ' reconocidos solos <span>' + (X.verOk ? 'Ocultar' : 'Ver') + '</span></button>';
+    if (X.verOk) h += '<section class="c32-l im64-el">' + ok.map(function (n) { return im64Fila(X, n); }).join('') + '</section>';
     return h + '<button class="btn c32-big" data-a="im64Paso" data-v="conf">Listo</button></div>';
   }
   if (p === 'conf') {
-    h += hd32('check', 'Antes de traerlos', '') + '<section class="c32-l">' + fila('', R.ent + ' entrenos', 'Del ' + im64F(R.desde) + ' al ' + im64F(R.hasta)) + fila('', R.ej + ' ejercicios', nRev + ' emparejados por ti') +
-      fila('', R.dup + ' días que ya tienes aquí', 'Se saltan para no duplicar', '<button class="os-sw" role="switch" aria-checked="true" aria-label="No duplicar"></button>') + '</section>';
-    h += '<p class="c32-nota">' + ic('info', 14, null, 2.2) + '<span>Si no te convence, puedes deshacerlo durante 7 días desde Perfil → Traer tus entrenos.</span></p>';
-    return h + '<button class="btn c32-big" data-a="im64Paso" data-v="fin">Traer ' + nTrae + ' entrenos</button></div>';
+    h += hd32('check', 'Antes de traerlos', '') + '<section class="c32-l">' + fila('', fmil(K.W.length) + ' entrenos', 'Del ' + im64F(R.desde) + ' al ' + im64F(R.hasta)) +
+      fila('', X.N.length + ' ejercicios', 'Quedan como ' + K.nuestros + ' de MOOD ON' + (K.nus ? ' y ' + K.nus + (K.nus === 1 ? ' nuevo tuyo' : ' nuevos tuyos') : '') + (K.no ? '. ' + K.no + ' no se traen' : ''));
+    if (X.MED) h += fila('', K.nMed + (K.nMed === 1 ? ' día con medidas' : ' días con medidas'), im64MedTxt(X.MED.K) + '. Solo las ves tú' + (X.medYa ? '. Los ' + X.medYa + ' días que ya tienen medidas aquí se quedan como están' : ''));
+    if (K.nd) h += fila('', K.nd + (K.nd === 1 ? ' día ya apuntado aquí' : ' días ya apuntados aquí'),
+      X.salta ? (K.nd === 1 ? 'Ese día ya tienes un entreno en MOOD ON. No traemos el de tu otra app, para que no cuente doble.' : 'Esos días ya tienes un entreno en MOOD ON. No traemos los de tu otra app, para que no cuenten doble.')
+        : (K.nd === 1 ? 'Lo traemos también: ese día tendrás dos entrenos.' : 'Los traemos también: esos días tendrás dos entrenos.'),
+      '<button class="os-sw" role="switch" aria-checked="' + (X.salta ? 'true' : 'false') + '" aria-label="No traer esos días" data-a="im64Dup"></button>', 'dup');
+    h += '</section><p class="c32-nota">' + ic('info', 14, null, 2.2) + '<span>Si no te convence, puedes deshacerlo durante 7 días desde Perfil → Traer tus entrenos.</span></p>';
+    return h + '<button class="btn c32-big" data-a="im64Paso" data-v="fin">Traer ' + fmil(K.W.length) + ' entrenos</button></div>';
   }
-  h += '<section class="im64-fin"><span class="im64-fi">' + ic('check', 30, null, 2.6) + '</span><h2>' + nTrae + ' entrenos traídos</h2><p>Ya están en tu historial, en Progreso y en tus récords: <b>' + R.rec + ' récords nuevos</b>.</p>' +
-    '<button class="btn c32-big" data-a="im64Paso" data-v="ini">Ver mi historial</button><button class="im64-des">Deshacer la importación</button></section>';
+  h += '<section class="im64-fin"><span class="im64-fi">' + ic('check', 30, null, 2.6) + '</span><h2>' + fmil(K.W.length) + ' entrenos traídos</h2><p>Ya están en tu historial y en Progreso, y tus récords cuentan con ellos.</p>' +
+    (X.MED && K.nMed ? '<p class="im64-finm">Y ' + K.nMed + (K.nMed === 1 ? ' día con tus medidas' : ' días con tus medidas') + ', en Progreso.</p>' : '') + '<button class="btn c32-big" data-a="im64Paso" data-v="ini">Ver mi historial</button><button class="im64-des">Deshacer la importación</button></section>';
   return h + '</div>';
 };
 
