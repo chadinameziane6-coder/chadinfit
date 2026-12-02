@@ -2005,6 +2005,11 @@ body:has(.ecb) main.wrap{padding-bottom:150px}
 .pfa-b>.card{box-shadow:none!important;border:0!important;background:none!important;padding:0!important;margin:0!important}
 .pfa-b>.card>.card-t{display:none}
 .pf-pie{margin-top:4px}
+/* bco62: «Borrar mi cuenta» del entrenador */
+.bco62-lk{display:block;margin:14px auto 6px;padding:8px 12px;background:none;border:0;font:500 13px Plus Jakarta Sans,sans-serif;color:var(--mu);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bco62-dl{display:flex;gap:12px;align-items:center;width:100%;margin:2px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;color:var(--tx);text-align:left;cursor:pointer}
+.bco62-di{width:34px;height:34px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}.bco62-di .ic{width:18px;height:18px;margin:0}
+.bco62-dt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.bco62-dt b{font-size:14.5px}.bco62-dt small{color:var(--mu);font-size:12.5px}.bco62-dl .bco62-ch{width:16px;height:16px;color:var(--mu);margin:0}
 /* 22 nov: «Borrar mi cuenta» */
 .bc-f{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:14px 16px;border:0;border-radius:20px;background:var(--card);font:inherit;color:var(--tx);text-align:left;cursor:pointer;box-shadow:var(--sh)}
 .bc-i{width:36px;height:36px;border-radius:11px;background:rgba(209,59,59,.1);color:var(--bad);display:flex;align-items:center;justify-content:center;flex:none}.bc-i .ic{width:19px;height:19px;margin:0}
@@ -6164,7 +6169,7 @@ var DIAS = ['lun','mar','mie','jue','vie','sab','dom'];
 var DL = {lun:'L',mar:'M',mie:'X',jue:'J',vie:'V',sab:'S',dom:'D'};
 var DLARGO = {lun:'lunes',mar:'martes',mie:'miércoles',jue:'jueves',vie:'viernes',sab:'sábado',dom:'domingo'};
 var MAG = '#111111';
-var APP_V = 'v53.4.274';
+var APP_V = 'v53.4.276';
 /* v53.4.185 (21 nov 2026, Miguel por Javier: los mensajes del cliente salían vacíos en el chat del entrenador): el chat del botón «Chat»
    (#mchat) compartía la clase .mc con la tarjeta negra de macros y heredaba su letra blanca y su relleno: ahora color y padding propios. */
 /* v53.4.184 (21 nov 2026) · app de iPhone: nada debajo de la hora, el wifi y la batería (Javier: «para toda la app en general»).
@@ -13441,6 +13446,26 @@ function pintarLogin(msg){
   },function(e){ if(esRed(e)) return pantallaSinRed(''); pantallaMensaje('Ups',limpiaErr(e)); });
 }
 A.entrar=function(){ A.coEntrar(); };
+/* v53.4.276 · bco62 (Javier, 2 dic 2026, 01:43 y 19:32): «Borrar mi cuenta» del entrenador (norma 5.1.1(v) de Apple), al final de «Seguridad y acceso», pequeño y en gris
+   («que esté, pero difícil de llegar»). Solo los entrenadores invitados (no Chadín ni las demos). El servidor: coachBorrarMiCuenta (Code.gs) + bajaPropia (invitar.js). */
+var BCO62_ON=true;
+function bco62Ve(){ return BCO62_ON&&CO.casa===false&&!DEMO; }
+A.bco62Abrir=function(){ try{ sdCuPoner(false); }catch(e){} var n=(CO.lista||[]).length;
+  modal('<div class="bc-h bco62"><h2>¿Borrar tu cuenta de entrenador?</h2><p class="muted">Se borra todo lo tuyo en MOOD ON y lo de tus clientes:</p><ul class="bc-l">'+
+    '<li>'+(n?(n===1?'Tu cliente ya no podrá':'Tus '+n+' clientes ya no podrán'):'Tus clientes ya no podrán')+' entrar en su app</li><li>Sus entrenos, dietas, check-ins, fotos, peso y medidas</li><li>Tus rutinas, dietas, recetas y tu biblioteca</li><li>Los chats y tu página</li></ul>'+
+    '<button class="bco62-dl" data-a="coExportar">'+'<span class="bco62-di">'+ic('descargar')+'</span><span class="bco62-dt"><b>Descarga antes una copia</b><small>Todo lo tuyo y de tus clientes, en un Excel</small></span>'+ic('flecha','bco62-ch')+'</button>'+
+    '<div class="bc-n">Tienes <b>30 días</b> para echarte atrás: escríbenos a hola@moodonapp.com. Después se borra para siempre y no se puede recuperar.</div>'+
+    '<label class="bc-c"><input type="checkbox" id="bco62-ok" data-c="bco62Ok"><span>Entiendo que mis clientes pierden su acceso y sus datos</span></label>'+
+    '<button class="btn bc-go" id="bco62-go" data-a="bco62Si" disabled>Borrar mi cuenta</button><button class="btn sec mt" data-a="cerrarModal">Cancelar</button></div>'); };
+CH.bco62Ok=function(t){ var b=document.getElementById('bco62-go'); if(b) b.disabled=!t.checked; };
+A.bco62Si=function(el){ var ok=document.getElementById('bco62-ok'); if(el.disabled||!ok||!ok.checked) return; el.disabled=true; el.textContent='Borrando…';
+  var t=CO.pin;
+  api('coachBorrarMiCuenta',t,'BORRAR').then(function(r){
+    if(!r||!r.dia){ el.disabled=false; el.textContent='Borrar mi cuenta'; toast('No se ha podido borrar tu cuenta. Escríbenos a hola@moodonapp.com.','err'); return; }
+    if(/^C/.test(t||'')) pushSalir('co',t).catch(function(){});
+    sesGuarda('co',null); snapBorrar(SNAP.k()); CCACHE={}; CO.lista=null; CO.pin=''; mcCerrar(); cerrarModal(); window.scrollTo(0,0);
+    pintarLogin('Tu cuenta está dada de baja. Te hemos mandado un email con el enlace para descargar tu copia. Si cambias de idea, escríbenos antes del '+r.dia+' a hola@moodonapp.com.');
+  },function(e){ el.disabled=false; el.textContent='Borrar mi cuenta'; toast(limpiaErr(e),'err'); }); };
 A.salirCoach=function(){ if(DEMO) return A.demoSalir(); var t=CO.pin; if(/^C/.test(t||'')) pushSalir('co',t).then(function(){ return api('salir',t); }).catch(function(){}); sesGuarda('co',null); snapBorrar(SNAP.k()); CCACHE={}; CO.lista=null; CO.pin=''; mcCerrar(); pintarLogin('Has cerrado sesión.'); };
 /* 22 nov 2026: las clientas que han borrado su cuenta desde su app (solo el nombre y el día; al verlo, se quita) */
 function avisarBajas(L){ if(!L||!L.length||document.querySelector('#modal.open')) return;
@@ -27020,7 +27045,7 @@ function pintarSeg(){
       ?'<p class="seg-ok">'+ic('okc')+'<span>Contraseña + código a <b>'+esc(co.email)+'</b> en cada dispositivo nuevo.</span></p><p class="muted sm">'+co.confianza+' dispositivo(s) de confianza · '+co.sesiones+' sesión(es) abierta(s)</p><div class="row"><button class="btn sm sec" data-a="segPass">Cambiar contraseña</button><button class="btn sm sec" data-a="segSalirTodo">Cerrar sesión en todos</button></div>'
       :'<p class="seg-av">'+ic('info')+'<span>Ahora entras con el PIN. Crea tu contraseña: además, en cada dispositivo nuevo te llegará un código a tu email.</span></p><button class="btn sm" data-a="segPass">Crear mi contraseña</button>')+'</div>'+
     /* v53.4.43: fuera «Tus clientes» (Javier: sus clientes ya no entran por enlace; el acceso les llega solo al responder el cuestionario y cada cliente elige en su app cómo entrar y si mantiene la sesión abierta). Lo que había queda como estaba: el acceso automático, encendido; el enlace antiguo, solo hasta que crea su contraseña; el código para todos, apagado */
-    copiasSegHtml(r.copias)+velSegHtml()+privSegHtml(r.priv||{})+(r.cuota!=null?'<p class="muted sm">Emails que puedes enviar hoy desde tu cuenta de Google: '+r.cuota+'.</p>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
+    copiasSegHtml(r.copias)+velSegHtml()+privSegHtml(r.priv||{})+(r.cuota!=null?'<p class="muted sm">Emails que puedes enviar hoy desde tu cuenta de Google: '+r.cuota+'.</p>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>'+(bco62Ve()?'<button class="bco62-lk" data-a="bco62Abrir">Borrar mi cuenta</button>':''));
 }
 /* v41 · copias de seguridad automáticas del Sheet (en tu Drive), con «Hacer copia ahora» y la lista de las últimas */
 /* v46 · velocidad: cuánto tarda Google en contestar y cuánto en preparar los datos de una clienta (para saber dónde se va el tiempo) */
