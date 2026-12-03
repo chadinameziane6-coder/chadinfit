@@ -399,6 +399,17 @@ details.ses[open] summary b{color:var(--mg)}
 .fo-prev img{width:100%;height:100%;object-fit:cover}
 .fo-slot.ok .fo-prev{border:2px solid var(--mg)}
 .fo-slot.cargando .fo-prev{opacity:.45}
+/* v53.4.278: «Coloca la foto» (recortar la foto de progreso antes de subirla) */
+.fcr-l{position:fixed;inset:0;z-index:93;background:rgba(10,10,12,.55);display:flex;align-items:flex-end;justify-content:center}
+.fcr-c{width:100%;max-width:480px;max-height:100%;overflow:auto;background:var(--card,#fff);border-radius:22px 22px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+.fcr-c h2{margin:0 0 4px;font-size:19px}.fcr-c h2 small{font-size:14px;color:var(--mu);font-weight:600;margin-left:4px}
+.fcr-box{position:relative;margin:10px auto 0;overflow:hidden;border-radius:16px;background:#000;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fcr-box img{position:absolute;max-width:none;pointer-events:none;user-select:none}.fcr-box:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+.fcr-n{margin:10px 2px 12px;font-size:12.5px;line-height:1.45;color:var(--mu)}
+.fcr-fm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--card2,#F2F2F4);margin:0 0 12px}
+.fcr-fm button{height:38px;border:0;border-radius:11px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--mu)}.fcr-fm button.on{background:#fff;color:var(--tx,#141414);box-shadow:0 2px 8px rgba(13,13,15,.10)}
+.fcr-bs{display:flex;gap:8px;margin-top:8px}.fcr-bs .btn{flex:1;margin:0}
+.fcr-c>.btn{width:100%}
 .fo-slot b{display:block;font-size:12px;margin-top:6px}
 .fo-big{position:relative;margin-top:6px;min-height:120px}.fo-big img{width:100%;border-radius:12px;display:block;max-height:68vh;object-fit:contain;background:var(--card2)}
 .fo-big .spin{position:absolute;top:50%;left:50%;margin:-19px 0 0 -19px}
@@ -7852,10 +7863,55 @@ A.subirFotosModal=function(){
 CH.foto=function(t){
   var f=t.files&&t.files[0]; if(!f) return;
   var tipo=t.dataset.t, slot=document.getElementById('slot-'+tipo);
+  if(FCR_ON){ t.value=''; leerImagen(f).then(function(img){ FCR={im:img,url:img.src,fm:'e',tipo:tipo}; fcrFm(); fcrAbrir(); },function(e){ toast(limpiaErr(e),'err'); }); return; }      // v53.4.278: antes, «Coloca la foto»
   slot.classList.add('cargando');
   procesarImagen(f).then(function(r){ CL.fsel[tipo]=r; slot.querySelector('.fo-prev').innerHTML='<img src="'+r.mini+'" alt="">'; slot.classList.remove('cargando'); slot.classList.add('ok'); },
     function(e){ slot.classList.remove('cargando'); toast(limpiaErr(e),'err'); });
 };
+/* v53.4.278 (3 dic 2026; Javier, 11:10: «para clientas igual, que puedan recortarse la cara»; como en /yo, yo-1.147): al elegir la foto de cada ángulo,
+   «Coloca la foto» encima de «Subir fotos» (que no se pierde): entera (de 9:16 a 16:9), vertical o cuadrada; con dos dedos (o la rueda) se acerca y se mueve
+   para dejar fuera la cara. «Usar esta foto» deja en su hueco lo que se ve (a 1600 px y su miniatura, como antes); se sube con «Subir fotos». FCR_ON = false: como antes */
+var FCR_ON=true, FCR=null;
+function fcrFm(){ var C=FCR,M; if(C.fm==='q') M=[260,260]; else if(C.fm==='v') M=[232,290]; else { var w=C.im.naturalWidth||C.im.width, h=C.im.naturalHeight||C.im.height, r=Math.max(9/16,Math.min(16/9,w/h)); M=r>=1?[288,Math.round(288/r)]:[Math.round(320*r),320]; }
+  C.W=M[0]; C.H=M[1]; C.s0=Math.max(C.W/(C.im.naturalWidth||C.im.width),C.H/(C.im.naturalHeight||C.im.height)); C.x=0; C.y=0; C.z=1; }
+function fcrLim(){ var C=FCR, W=(C.im.naturalWidth||C.im.width)*C.s0*C.z, H=(C.im.naturalHeight||C.im.height)*C.s0*C.z; C.x=Math.max(-(W-C.W)/2,Math.min((W-C.W)/2,C.x)); C.y=Math.max(-(H-C.H)/2,Math.min((H-C.H)/2,C.y)); return {W:W,H:H}; }
+function fcrPinta(){ var C=FCR, i=document.getElementById('fcr-i'); if(!C||!i) return; var d=fcrLim(); i.style.width=d.W+'px'; i.style.height=d.H+'px'; i.style.left=(C.W/2+C.x-d.W/2)+'px'; i.style.top=(C.H/2+C.y-d.H/2)+'px'; }
+function fcrAbrir(){ var C=FCR, L=document.getElementById('fcr'), fino=false; try{ fino=matchMedia('(hover: hover) and (pointer: fine)').matches; }catch(e){}
+  if(!L){ L=document.createElement('div'); L.id='fcr'; L.className='fcr-l'; L.setAttribute('role','dialog'); L.setAttribute('aria-modal','true'); L.setAttribute('aria-label','Coloca la foto'); document.body.appendChild(L); }
+  L.innerHTML='<div class="fcr-c"><h2>Coloca la foto <small>'+esc(TIPO[C.tipo]||'')+'</small></h2><p class="muted sm">'+(fino?'Arrastra la foto para moverla y usa la rueda del ratón para acercarla o alejarla.':'Arrastra con un dedo para moverla. Con dos dedos, acércala o aléjala.')+'</p>'+
+    '<div class="fcr-box" id="fcr-box" tabindex="0" style="width:'+C.W+'px;height:'+C.H+'px"><img id="fcr-i" src="'+C.url+'" alt="" draggable="false"></div>'+
+    '<p class="fcr-n">¿Sin tu cara? Acércala y súbela hasta que quede fuera. Se guarda solo lo que ves aquí.</p>'+
+    '<div class="fcr-fm" role="radiogroup" aria-label="Forma de la foto">'+[['e','Entera'],['v','Vertical'],['q','Cuadrada']].map(function(f){ var on=C.fm===f[0]; return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="fcrFm" data-v="'+f[0]+'">'+f[1]+'</button>'; }).join('')+'</div>'+
+    '<button class="btn" data-a="fcrOk">Usar esta foto</button><div class="fcr-bs"><label class="btn sec">Elegir otra<input type="file" accept="image/*" data-c="foto" data-t="'+esc(C.tipo)+'" hidden></label><button class="btn sec" data-a="fcrNo">Cancelar</button></div></div>';
+  fcrPinta(); fcrGesto(document.getElementById('fcr-box')); }
+function fcrCerrar(){ FCR=null; var L=document.getElementById('fcr'); if(L) L.remove(); }
+A.fcrFm=function(el){ if(!FCR) return; FCR.fm=el.dataset.v; fcrFm(); fcrAbrir(); };
+A.fcrNo=function(){ fcrCerrar(); };
+A.fcrOk=function(el){ var C=FCR; if(!C||el.disabled) return; el.disabled=true;
+  var d=fcrLim(), k=1600/Math.max(C.W,C.H), W=Math.round(C.W*k), H=Math.round(C.H*k), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  var x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.drawImage(C.im,(C.W/2+C.x-d.W/2)*k,(C.H/2+C.y-d.H/2)*k,d.W*k,d.H*k);
+  var grande=cv.toDataURL('image/jpeg',0.82), s2=360, q=0.72, mini=lienzo(cv,s2,q);
+  while(mini.length>40000&&s2>120){ q-=0.12; if(q<0.4){ s2-=80; q=0.7; } mini=lienzo(cv,s2,q); }
+  var tipo=C.tipo, slot=document.getElementById('slot-'+tipo); CL.fsel=CL.fsel||{}; CL.fsel[tipo]={imagen:grande,mini:mini};
+  if(slot){ slot.querySelector('.fo-prev').innerHTML='<img src="'+mini+'" alt="">'; slot.classList.remove('cargando'); slot.classList.add('ok'); }
+  fcrCerrar(); };
+/* acercar con dos dedos o la rueda, y mover con uno (como gestoFoto de /yo) */
+function fcrGesto(box){
+  if(!box||box._g) return; box._g=1; var act={}, b0=null;
+  var lista=function(){ return Object.keys(act).sort(); }, med=function(p){ return p.length>1?{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}:p[0]; };
+  var dis=function(p){ return p.length>1?Math.max(8,Math.sqrt((p[0].x-p[1].x)*(p[0].x-p[1].x)+(p[0].y-p[1].y)*(p[0].y-p[1].y))):1; };
+  var cen=function(){ var r=box.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; };
+  var ini=function(){ var s=FCR, ids=lista(); b0=s&&ids.length?{z:s.z||1,x:s.x||0,y:s.y||0,ids:ids.join(),p:ids.map(function(i){ return act[i]; })}:null; };
+  var zoomEn=function(s,z0,x0,y0,z,m0,m){ var c=cen(); z=Math.max(1,Math.min(4,z)); s.z=z; s.x=(m.x-c.x)-((m0.x-c.x)-x0)*z/z0; s.y=(m.y-c.y)-((m0.y-c.y)-y0)*z/z0; };
+  box.addEventListener('pointerdown',function(ev){ act[ev.pointerId]={x:ev.clientX,y:ev.clientY}; try{ box.setPointerCapture(ev.pointerId); }catch(e){} ini(); ev.preventDefault(); });
+  box.addEventListener('pointermove',function(ev){ if(!act[ev.pointerId]) return; act[ev.pointerId]={x:ev.clientX,y:ev.clientY}; var ids=lista(); if(!b0||ids.join()!==b0.ids) return ini();
+    var s=FCR; if(!s) return; var p=ids.map(function(i){ return act[i]; }); zoomEn(s,b0.z,b0.x,b0.y,b0.z*dis(p)/dis(b0.p),med(b0.p),med(p)); fcrPinta(); });
+  var suelta=function(ev){ if(!act[ev.pointerId]) return; delete act[ev.pointerId]; ini(); };
+  box.addEventListener('pointerup',suelta); box.addEventListener('pointercancel',suelta); box.addEventListener('lostpointercapture',suelta);
+  box.addEventListener('wheel',function(ev){ var s=FCR; if(!s) return; ev.preventDefault(); var z0=s.z||1, m={x:ev.clientX,y:ev.clientY}; zoomEn(s,z0,s.x||0,s.y||0,z0*Math.exp(-ev.deltaY*(ev.ctrlKey?0.01:0.0015)),m,m); fcrPinta(); },{passive:false});
+  box.addEventListener('keydown',function(ev){ var s=FCR; if(!s) return; var k=ev.key, z0=s.z||1, c=cen(), d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[k];
+    if(k==='+'||k==='='||k==='-') zoomEn(s,z0,s.x||0,s.y||0,z0*(k==='-'?1/1.15:1.15),c,c); else if(d){ s.x=(s.x||0)+d[0]; s.y=(s.y||0)+d[1]; } else return; ev.preventDefault(); fcrPinta(); });
+}
 A.subirFotos=function(el){
   var tipos=ORDEN_T.filter(function(t){ return CL.fsel&&CL.fsel[t]; });
   if(!tipos.length) return toast('Elige al menos una foto');
