@@ -52,6 +52,27 @@ html:not(.grab),html:not(.grab) body{margin:0;height:100%;background:#F5F5F7;ove
 #sh .sh-acc button,#sh .sh-acc a{display:block;text-align:center;border:0;border-radius:999px;padding:14px;font:600 16px inherit;background:#111;color:#fff;text-decoration:none;cursor:pointer}
 #sh .sh-acc .sec{background:#F2F2F5;color:#111}
 #sh p{margin:10px 4px 0;font-size:13px;line-height:1.45;color:#6E6E73;text-align:center}
+/* 5 dic 2026 · la entrada de la app del iPhone (opción A, Javier, 5 dic): «Entreno por mi cuenta», «Tengo entrenador» o «Soy entrenador» */
+#ent{position:fixed;inset:0;z-index:3;background:#F5F5F7;overflow:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+#ent .ent-ft{position:absolute;left:0;right:0;top:0;height:54vh;min-height:330px;background:#111 url(/img/acceso.webp) center 24%/cover no-repeat}
+#ent .ent-ft:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(245,245,247,0) 62%,#F5F5F7 100%)}
+#ent .ent-in{position:relative;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 40px) 20px calc(env(safe-area-inset-bottom,0px) + 22px);max-width:460px;margin:0 auto}
+#ent .ent-lg{display:flex;justify-content:center}
+#ent .ent-lg svg{width:58%;max-width:230px;height:auto}
+#ent .ent-c{margin-top:auto;background:#fff;border-radius:26px;padding:22px 16px 16px;box-shadow:0 14px 40px rgba(0,0,0,.10)}
+#ent h1{font-size:21px;line-height:1.2;margin:0 4px 8px;font-weight:700;letter-spacing:-.01em}
+#ent .ent-sb{font-size:14px;color:#6E6E73;margin:0 4px 14px;line-height:1.4}
+#ent .ent-o{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:15px 16px;margin-top:8px;text-align:left;background:#F4F5F7;color:#111;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ent .ent-o:active{transform:scale(.985)}
+#ent .ent-o span{flex:1;min-width:0}
+#ent .ent-o b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.005em}
+#ent .ent-o small{display:block;font-size:13px;color:#6E6E73;margin-top:2px;line-height:1.35}
+#ent .ent-o i{flex:none;width:9px;height:9px;border:solid currentColor;border-width:2.2px 2.2px 0 0;transform:rotate(45deg);margin-right:4px;opacity:.55}
+#ent .ent-o.ent-p{background:#111;color:#fff}
+#ent .ent-o.ent-p small{color:rgba(255,255,255,.72)}
+#ent .ent-o.ent-p i{opacity:.8}
+#ent .ent-pie{font-size:12.5px;color:#8E8E93;text-align:center;margin:14px 8px 2px;line-height:1.4}
+@media (max-width:340px){#ent h1{font-size:19.5px}#ent .ent-o{padding:13px 14px}#ent .ent-o b{font-size:15.5px}}
 </style>
 <style id="grab-css" media="not all">
 *{box-sizing:border-box}
@@ -160,6 +181,42 @@ if (/(^|[#&])t=/.test(location.hash)) {
 } else (function () {
   var f = document.getElementById('app'), sp = document.getElementById('splash');
   var q = location.search || '';
+  /* 5 dic 2026 · la entrada de la app del iPhone (opción A, Javier: «A: todos»). Solo dentro de la app (?app=ios o Capacitor); en la web, nada cambia.
+     A quien ya tiene sesión de cliente o de entrenador en este móvil, la app de siempre. Si no, la primera vez elige y se recuerda (mo_ent):
+     «Entreno por mi cuenta» → /yo; «Tengo entrenador» → la app de clientes; «Soy entrenador» → el panel (?coach=1).
+     Desde cada pantalla de entrar se vuelve aquí con ?ent=elegir. */
+  var enApp = /[?&]app=ios(&|$)/.test(q) || (function () { try { return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); } catch (er) { return false; } })();
+  if (enApp) {
+    var pr = new URLSearchParams(q), pe = pr.get('ent'), ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (er) { return null; } };
+    if (!pr.get('app')) pr.set('app', 'ios');
+    pr.delete('ent');
+    var resto = pr.toString(), sin = function (k) { var x = new URLSearchParams(resto); x.delete(k); return x.toString(); };
+    var ir = function (v) {
+      ls('mo_ent', v);
+      if (v === 'yo') return location.replace('/yo/?' + sin('coach'));
+      if (v === 'co') { if (/[?&]coach(=|&|$)/.test(q) && !pe) return null; return location.replace('/?' + sin('coach') + '&coach=1'); }
+      if (/[?&]coach(=|&|$)/.test(q)) return location.replace('/?' + sin('coach'));
+      if (pe) return location.replace('/?' + resto);
+      return null;
+    };
+    var conSes = !!(ls('mo_ses_cl') || ls('mo_ses_co'));
+    if (pe === 'elegir') { ls('mo_ent', null); return entrada(); }
+    if (pe === 'yo' || pe === 'cl' || pe === 'co') { if (ir(pe) !== null) return; }
+    else if (!conSes) { var el = ls('mo_ent'); if (el === 'yo') return ir('yo'); if (el === 'co' && !/[?&]coach(=|&|$)/.test(q)) return ir('co'); if (el !== 'cl' && el !== 'co') return entrada(); }
+  }
+  function entrada() {
+    sp.className = 'fuera';
+    var lg = document.querySelector('#splash svg').outerHTML.replace(/fill="#111"/g, 'fill="#fff"');
+    var d = document.createElement('div'); d.id = 'ent';
+    d.innerHTML = '<div class="ent-ft" aria-hidden="true"></div><div class="ent-in"><div class="ent-lg">' + lg + '</div><div class="ent-c">' +
+      '<h1>¿Cómo vas a usar MOOD&nbsp;ON?</h1>' +
+      '<button class="ent-o ent-p" data-v="yo"><span><b>Entreno por mi cuenta</b><small>Tu plan, tus rutinas, tu alimentación y tu progreso.</small></span><i></i></button>' +
+      '<button class="ent-o" data-v="cl"><span><b>Tengo entrenador</b><small>Tu rutina, tu dieta y el chat con tu entrenador.</small></span><i></i></button>' +
+      '<button class="ent-o" data-v="co"><span><b>Soy entrenador</b><small>Tu panel, tus clientes y sus planes.</small></span><i></i></button>' +
+      '<p class="ent-pie">Para cambiarla, en la pantalla de entrar toca «Volver al inicio».</p></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; var v = b.dataset.v; ls('mo_ent', v); location.replace(v === 'yo' ? '/yo/?' + sin('coach') : '/?' + sin('coach') + (v === 'co' ? '&coach=1' : '')); });
+  }
   f.src = APP + q;
   function listo() { sp.className = 'fuera'; }
   setTimeout(listo, 9000);

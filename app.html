@@ -26865,7 +26865,11 @@ A.verPw=function(el){ var i=document.getElementById(el.dataset.i); if(i){ i.type
 function enterEn(ids,fn){ ids.forEach(function(id){ var i=document.getElementById(id); if(i) i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); fn(); } }); }); }
 function pantallaAcc(cuerpo,sub,foto){ cerrarModal(); app.innerHTML=(foto?'<div class="acc-ft" aria-hidden="true"><span class="acc-ftx">Tu espacio de entreno, alimentación y progreso</span></div>':'')+'<div class="login acc'+(foto?' acc-cf':'')+'">'+logoHtml('big',sub)+cuerpo+'</div>'; document.body.classList.add('pant-acc'); }
 /* v53.4.159 · la foto de MOOD ON solo en las pantallas de entrar (entrenador y cliente; el usuario por su cuenta, en /yo): no dentro de la app */
-function pantallaEntrar(cuerpo,sub){ pantallaAcc(cuerpo,sub,true); }
+/* v53.4.280 · en79 (5 dic 2026; Javier: opción A, la entrada única de la app del iPhone): en la app del iPhone (?app=ios), «Volver al inicio»
+   en las pantallas de entrar (cliente y entrenador) lleva a la entrada: «Entreno por mi cuenta», «Tengo entrenador» o «Soy entrenador». En la web, nada cambia */
+function enAppIOS(){ return /[?&]app=ios(&|$)/.test(location.search); }
+A.entIni=function(){ try{ var p=new URLSearchParams(location.search); p.delete('coach'); p.set('ent','elegir'); top.location.href='/?'+p.toString(); }catch(e){} };
+function pantallaEntrar(cuerpo,sub){ pantallaAcc(cuerpo+(enAppIOS()?'<button class="link en79-ini" data-a="entIni">Volver al inicio</button>':''),sub,true); }
 function reglasPass(){ return '<p class="muted sm pw-r">Mínimo 10 caracteres, con letras y números. Mejor una frase que puedas recordar, como <i>Mi perra Luna 2026</i>.</p>'; }
 
 /* ---------- clienta: entrar ---------- */
