@@ -6125,6 +6125,10 @@ body:has(.ecb2) main.wrap{padding-bottom:170px}
 
 /* pg81 · app del iPhone: lo de cobrar no se ve (respaldo; en la web no hay clase pg81) */
 html.pg81 [data-a=pgNuevo],html.pg81 [data-a=rnAbrir],html.pg81 [data-a=nrAbrir],html.pg81 [data-a=sdPagos],html.pg81 [data-a=mnPagos],html.pg81 [data-a=sdNeg],html.pg81 [data-a=mnNeg],html.pg81 [data-a=stCambiar],html.pg81 [data-a=ayPgPlanes],html.pg81 [data-a=pagarOnline],html.pg81 [data-a=plRenovarCl],html.pg81 [data-a=sdPagina],html.pg81 [data-a=mnPagina],html.pg81 [data-a=appCfg],html.pg81 [data-a=mnApp],html.pg81 [data-a=segPlan],html.pg81 [data-a=segEditPlan]{display:none!important}
+
+/* v53.4.282 · fx84 (revisión del lanzamiento): en la agenda de la semana de «Videollamada con…», la hora entera y el nombre debajo */
+.ll-sem .ll-ev{text-overflow:clip;padding:2px 2px}.ll-sem .ll-ev i{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:360px){.ll-ag{padding:10px 7px}.ll-sem{gap:2px}.ll-dia{padding:5px 1px}.ll-sem .ll-ev{font-size:9.5px;padding:2px 1px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -27288,7 +27292,8 @@ function pushInfo(){ var u=navigator.userAgent, d=/iPad/.test(u)||(navigator.pla
   var b=/Edg\//.test(u)?'Edge':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)&&!/Edg\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':''; return d+(b&&!/^i/.test(d)?' · '+b:'')+(pushNat()?' · app de la tienda':pushInstalada()?' · app':''); }
 function pushEstado(q){
   if(DEMO||PRUEBA) return Promise.resolve('no');
-  if(pushNat()) return pushNatEstado(q);      // v53.4.183: dentro de la app de iPhone
+  if(pushNat()) return pushNatEstado(q);
+  if(enAppIOS()||pg81Nativa()) return Promise.resolve('no');      // v53.4.282 · fx84: en la app del iPhone sin el plugin de avisos, nada de «añádela a tu pantalla de inicio»      // v53.4.183: dentro de la app de iPhone
   var W=pushW();
   if(pushIOS()&&!pushInstalada()) return Promise.resolve('ios');
   if(!('serviceWorker' in W.navigator)||!('PushManager' in W)||!('Notification' in W)) return Promise.resolve('no');
