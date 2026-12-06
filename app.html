@@ -9219,6 +9219,49 @@ function ecbT(){ var dr=CL.dr; if(!dr) return ''; var m=Math.floor(durMs(dr)/100
 function ecbSub(){ var dr=CL.dr; if(!dr) return ''; var r=CL.restFin?Math.ceil((CL.restFin-Date.now())/1000):0, e=null; try{ e=dr.ej.filter(function(x,i){ return uIni(i)===dr.uab; })[0]; }catch(x){} var n=e&&e.n?e.n:'';
   return (dr.pausaIni?'En pausa'+(n?' · ':''):'')+(r>0?'Descanso '+Math.floor(r/60)+':'+('0'+r%60).slice(-2)+(n?' · '+n:''):n?n:dr.pausaIni?'':'En curso'); }
 setInterval(function(){ var e=document.getElementById('ecb-s'); if(e) e.textContent=document.getElementById('ecb-t')?ecbSub():ecbTxt(); var t=document.getElementById('ecb-t'); if(t) t.textContent=ecbT(); var z=document.getElementById('zb-cur'); if(z) z.textContent='Llevas '+ecbT(); },1000);
+/* v53.4.285 · 7 dic 2026 · el cronómetro del entreno en la pantalla bloqueada y en la isla dinámica del iPhone, y el aviso «¿Has terminado de entrenar?»
+   si se queda a medias (Javier, 6 dic, 23:40: «el mismo cronómetro y aviso tiene que ir también para los clientes del entrenador… para todos los usuarios…
+   eso es un básico»). Igual que /usuario (yo-1.167 y yo-1.168, yo/src/crono.js): solo dentro de la app del iPhone que trae MoodonCrono
+   (app-tiendas, SceneDelegate.swift); en el navegador, nada. No cambia ninguna pantalla: cada segundo mira el entreno en curso y, solo si algo cambia
+   (empezar, otra serie, un descanso, +15 s, pausa, terminar), se lo pasa al iPhone. Solo va la rutina, el ejercicio, la serie y las horas. */
+var LVC={on:false,sig:'',vuelo:false,limpio:false,fallos:0,quitado:false,rsig:'',recEn:0,rlimpio:false}, LVC_REC=60*60000;
+function lvcP(){ try{ var C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.MoodonCrono||null; }catch(e){ return null; } }
+function lvcEstado(){
+  var dr=CL.dr; if(BOOT.mode!=='clienta'||!dr||dr.edit||!dr.t0||String(dr.fecha||hoyStr())<hoyStr()) return null;
+  var e=null; try{ e=dr.ej.filter(function(x,i){ return uIni(i)===dr.uab; })[0]; }catch(x){}
+  var t=Date.now(), des=!!(CL.restFin&&CL.restFin>t), W=((e&&e.sets)||[]).filter(function(z){ return z&&z.t!=='aprox'; }), n=-1;
+  for(var j=0;j<W.length;j++) if(!W[j].ok){ n=j; break; }
+  var fz=e&&e.tipo!=='cardio'&&e.tipo!=='bloque'&&e.tipo!=='run'&&W.length;
+  return { titulo:String(dr.rutina||'Entreno').slice(0,60), inicio:(+dr.t0)+(num(dr.pausa)||0), pausadoEn:+dr.pausaIni||0,
+    ejercicio:e&&e.n?String(e.n).slice(0,60):'', detalle:fz&&n>=0?'Serie '+(n+1)+' de '+W.length:'',
+    siguiente:des&&fz&&n>=0?'Siguiente: serie '+(n+1):'',
+    descansoDesde:des?Math.min(CL.restFin-1000,+CL.restIni||CL.restFin-60000):0, descansoHasta:des?CL.restFin:0 };
+}
+function lvcRec(P,o){
+  if(typeof P.recordar!=='function'||typeof P.olvidar!=='function') return;
+  if(!o){ if(LVC.recEn||!LVC.rlimpio){ LVC.recEn=0; LVC.rsig=''; LVC.rlimpio=true; try{ P.olvidar({id:'entreno'}).catch(function(){}); }catch(er){} } return; }
+  var sig=JSON.stringify(o); if(sig===LVC.rsig) return;
+  LVC.rsig=sig; LVC.rlimpio=true; LVC.recEn=Date.now()+LVC_REC;
+  try{ P.recordar({id:'entreno',en:LVC.recEn,titulo:'¿Has terminado de entrenar?',texto:'Cierra tu entreno para guardarlo y compartirlo.'}).catch(function(){}); }catch(er){}
+}
+function lvcSync(){
+  var P=lvcP(); if(!P) return;
+  var o=lvcEstado(); lvcRec(P,o);
+  if(LVC.vuelo||LVC.fallos>3) return;
+  if(!o){ if(LVC.on||LVC.quitado||!LVC.limpio){ LVC.on=false; LVC.sig=''; LVC.limpio=true; LVC.quitado=false; try{ P.terminar().catch(function(){}); }catch(er){} } return; }
+  if(LVC.quitado) return;
+  var sig=JSON.stringify(o); if(LVC.on&&sig===LVC.sig) return;
+  var nuevo=!LVC.on, f; LVC.vuelo=true; LVC.limpio=true;
+  try{ f=nuevo?P.empezar(o):P.actualizar(o); }catch(er){ LVC.vuelo=false; LVC.fallos++; return; }
+  Promise.resolve(f).then(function(r){ LVC.vuelo=false;
+    if(r&&r.ok){ LVC.on=true; LVC.sig=sig; LVC.fallos=0; return; }
+    if(nuevo){ LVC.fallos=9; return; }
+    LVC.on=false; LVC.sig=''; LVC.quitado=true; },function(){ LVC.vuelo=false; LVC.fallos++; });
+}
+setInterval(lvcSync,1000);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) return; LVC.fallos=Math.min(LVC.fallos,3);
+  if(LVC.recEn&&Date.now()>=LVC.recEn-1000&&CL.dr&&BOOT.mode==='clienta'){ LVC.recEn=0; LVC.rsig=''; try{ if(typeof A.continuar==='function') A.continuar(); }catch(er){} }      // al tocar el aviso: a su entreno
+  setTimeout(lvcSync,300); });
 function topComCl(){
   if(BOOT.mode!=='clienta'||CHT.com||!CL.d||!CL.d.com) return '';      // 21 nov, 22:41 (Chadín): el grupo arriba a la izquierda en todas las pestañas (y sin la luna: el modo oscuro, en Ajustes)
   var c=CL.d.com, nom=CL.d.coachNombre&&CL.d.coachNombre!=='tu coach'?CL.d.coachNombre:'tu coach';
@@ -11114,7 +11157,7 @@ A.relojH=function(){ var dr=CL.dr; if(!dr) return; var pz=!!dr.pausaIni;
     '<p class="muted sm du-n">«Seguir contando» sigue desde donde se quedó; «Poner a 0» empieza a contar desde ahora. Lo que llevas apuntado no se toca.</p>'); };
 /* descanso */
 var restI=null;
-function descanso(seg,lab){ CL.restFin=Date.now()+seg*1000; CL.restAv=false; CL.restLab=lab||'Descanso'; prepararAudio(); mostrarRest(); }
+function descanso(seg,lab){ CL.restIni=Date.now(); CL.restFin=Date.now()+seg*1000; CL.restAv=false; CL.restLab=lab||'Descanso'; prepararAudio(); mostrarRest(); }
 /* v52.6 · avisos del descanso: sonido (se puede silenciar), vibración (donde el móvil lo deja) y la pantalla encendida durante el entreno.
    Sus ajustes van en este móvil (chadin_desc). Los pitidos se dejan programados en el reloj del sonido (restProg) para que suenen a su hora aunque el navegador frene la página. */
 function descCfg(){ var c=LS.get('chadin_desc')||{}, son=c.son!==false; return {son:son,cta:son&&c.cta!==false,vib:son,siempre:c.modo==='siempre'}; }      // v52.7: dos preguntas: el aviso al acabar (y vibra donde se puede) y la cuenta atrás 3, 2, 1; la pantalla encendida, siempre
