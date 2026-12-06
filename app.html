@@ -23041,7 +23041,7 @@ var AYUDA=[
   {g:4,q:'¿Cómo pongo mi logo?',r:'En «Tu logo» (en Cuenta y ajustes) lo subes: sale junto a MOOD ON arriba en la app de tus clientes (una vez dentro) y en sus emails. Al abrir la app y en lo que comparten, solo MOOD ON. Mejor un PNG con fondo transparente.',a:'coLogo',b:'Subir mi logo',k:'logo marca imagen'},
   {g:4,q:'¿Cómo creo o cambio mi contraseña?',r:'En Seguridad y acceso: tu contraseña del panel y cómo entran tus clientes.',a:'segCfg',k:'contraseña seguridad acceso entrar'},
   {g:4,q:'¿Cómo veo la app como la ve un cliente?',r:'En Modo prueba ves los correos que les llegan y su app con una clienta de ejemplo, sin tocar a nadie real.',a:'sdPrueba',k:'prueba ejemplo correos ver app cliente'},
-  {g:4,q:'¿Cómo tengo el panel a mano en el móvil?',r:'Abre tu panel en el navegador del móvil ({PANEL}) y añádelo a la pantalla de inicio: en iPhone, Compartir → «Añadir a pantalla de inicio»; en Android, el menú ⋮ → «Añadir a pantalla de inicio».',k:'movil iphone android pantalla de inicio enlace panel'},
+  {g:4,web:1,q:'¿Cómo tengo el panel a mano en el móvil?',r:'Abre tu panel en el navegador del móvil ({PANEL}) y añádelo a la pantalla de inicio: en iPhone, Compartir → «Añadir a pantalla de inicio»; en Android, el menú ⋮ → «Añadir a pantalla de inicio».',k:'movil iphone android pantalla de inicio enlace panel'},
   {g:4,q:'¿Quién ve los datos de mis clientes?',r:'Tú y cada cliente lo suyo. MOOD ON los guarda para que funcione la app, como encargado del tratamiento. En el panel de MOOD ON solo vemos números (por ejemplo, cuántos clientes tienes), nunca sus datos de salud.',k:'privacidad datos rgpd proteccion salud seguridad'},
   {g:4,q:'Algo no va bien',r:'Recarga la página (o cierra y vuelve a abrir la app). Si sigue igual, escríbenos con «Algo no funciona» y cuéntanos qué hacías: el mensaje va con la pantalla en la que estabas y la versión de la app, así lo vemos antes.',a:'ayEscribir',b:'Escribir a MOOD ON',k:'error fallo no funciona problema bug'}
 ];
@@ -23059,7 +23059,7 @@ function marcarAyVisto(){
 }
 function ayFiltradas(){
   var P=sinTil(CO.ayQ||'').split(/[^a-z0-9ñ_]+/).filter(function(p){ return p.length>1; });
-  return AYUDA.filter(function(x){ if((x.a==='sdPrueba'&&CO.casa===false)||(x.a==='coLogo'&&CO.casa!==false)||(x.casa&&CO.casa===false)) return false; if(!P.length) return true; var t=sinTil(x.q+' '+x.r+' '+(x.k||'')); return P.every(function(p){ return t.indexOf(p)>=0; }); });
+  return AYUDA.filter(function(x){ if((x.web&&(enAppIOS()||pg81Nativa()))||(x.a==='sdPrueba'&&CO.casa===false)||(x.a==='coLogo'&&CO.casa!==false)||(x.casa&&CO.casa===false)) return false; if(!P.length) return true; var t=sinTil(x.q+' '+x.r+' '+(x.k||'')); return P.every(function(p){ return t.indexOf(p)>=0; }); });
 }
 function ayListaHtml(){
   var L=ayFiltradas(), q=String(CO.ayQ||'').trim();
@@ -27101,7 +27101,7 @@ function accesoCard(){
       '<input id="link" readonly value="'+esc(c.enlace)+'"><div class="row mt"><button class="btn sm sec" data-a="copiar">Copiar enlace</button><a class="btn sm sec" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>'+
       '<button class="link danger" data-a="nuevoEnlace">Generar enlace nuevo (el anterior dejará de funcionar)</button></details>';
   }
-  return h+'<p class="muted sm mt">Consejo para '+cG('ella','él')+': abrir su app en el móvil → Compartir → <b>Añadir a pantalla de inicio</b>.</p></div>';
+  return h+(enAppIOS()||pg81Nativa()?'':'<p class="muted sm mt">Consejo para '+cG('ella','él')+': abrir su app en el móvil → Compartir → <b>Añadir a pantalla de inicio</b>.</p>')+'</div>';      // v53.4.283 · ap83: en la app del iPhone, sin el consejo de la web
 }
 function fechaHoraTxt(s){ s=String(s||''); var d=s.slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return s; var h=s.slice(11,16); var hoy=CO.hoy||hoyStr(); return (d===hoy?'hoy':d===sumar(hoy,-1)?'ayer':fCorta(d))+(h?' a las '+h:''); }
 function accPost(x,ok){ return cargando(api('coachAccesoClienta',CO.pin,CO.cid,x)).then(function(r){ CO.d.clienta.acceso=r.acceso; var cl=cliDe(CO.cid); if(cl){ cl.acceso=r.acceso.estado==='activa'?'activa':r.acceso.estado==='invitada'?'invitada':''; cl.email=r.acceso.email?1:0; } if(ok) ok(r); var el=document.getElementById('acc-card'); if(el) el.outerHTML=accesoCard(); return r; },function(e){ toast(limpiaErr(e),'err'); }); }
@@ -27456,7 +27456,7 @@ function pushCoModal(){
     '<p class="muted sm mt">Para recibirlos también en tu móvil, abre ahí tu panel y actívalos. En el iPhone, con tu panel en la pantalla de inicio.</p><button class="link" data-a="pushOff">Desactivar los avisos '+aqui+'</button>';
   else if(e==='ios') h+='<p class="muted">En el iPhone y el iPad, los avisos llegan con tu panel en la pantalla de inicio:</p><ol class="push-pasos"><li>Abre tu panel en <b>Safari</b>.</li><li>Toca '+ic('compartir')+' <b>Compartir</b> → <b>«Añadir a pantalla de inicio»</b>.</li><li>Ábrelo desde ese icono, entra y vuelve aquí: <b>Avisos → Activar</b>.</li></ol>';
   else if(e==='bloq') h+='<p class="muted">Has bloqueado los avisos de MOOD ON '+aqui+'. Para volver a recibirlos: '+esc(pushBloqTxt())+'</p>';
-  else if(e==='no') h+='<p class="muted">Este navegador no permite avisos. Usa Chrome, Edge, Safari o Firefox (en el móvil, con tu panel en la pantalla de inicio).</p>';
+  else if(e==='no') h+=(enAppIOS()||pg81Nativa())?'<p class="muted">En la app del iPhone todavía no hay avisos para entrenadores. Puedes activarlos en tu panel desde el ordenador.</p>':'<p class="muted">Este navegador no permite avisos. Usa Chrome, Edge, Safari o Firefox (en el móvil, con tu panel en la pantalla de inicio).</p>';      // v53.4.283 · ap83
   else h+='<p class="muted">Te llegará un aviso '+aqui+', aunque tengas MOOD ON cerrado, cuando un cliente te escriba, responda su cuestionario, suba sus fotos o apunte su peso y sus medidas. Y cada mañana, lo que tienes pendiente.</p><p class="muted sm">En la pantalla bloqueada nunca sale lo que te escriben: solo quién.</p><button class="btn mt" data-a="pushOn">'+ic('campana')+'Activar avisos</button>'+(LS.get('mo_push_no_co')?'':'<button class="btn sec mt" data-a="pushNo">Ahora no</button>');
   h+=prepAvisoHtml();      // v53.4.246
   modal(h+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
