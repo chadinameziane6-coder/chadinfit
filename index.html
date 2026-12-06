@@ -3,7 +3,7 @@
 <head>
 <script>/* 28 nov 2026: los enlaces de Supabase de /yo (cambiar la contraseña, confirmar el email) llegan aquí, a la portada, si /yo no está en
    «Redirect URLs» de Supabase. Se mandan a /yo con todo lo que traen para que salga «Pon tu contraseña nueva» */
-(function(){ var h=location.hash||''; if((/access_token=/.test(h)&&/(^|[#&])type=(recovery|signup|magiclink|email_change|invite)(&|$)/.test(h))||/(^|[#&])error_code=otp_expired/.test(h)) location.replace('/yo/'+h); })();</script>
+(function(){ var h=location.hash||''; if((/access_token=/.test(h)&&/(^|[#&])type=(recovery|signup|magiclink|email_change|invite)(&|$)/.test(h))||/(^|[#&])error_code=otp_expired/.test(h)) location.replace('/usuario/'+h); })();</script>
 <script>/* v52.20 · la web de entrada */(function(){try{if(location.search||/(^|[#&])t=/.test(location.hash))return;if(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))return;var k=['mo_ses_cl','mo_ses_co','mo_disp_cl','mo_disp_co'];for(var i=0;i<k.length;i++){if(localStorage.getItem(k[i]))return;}location.replace('/bienvenida/'+location.hash);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -193,7 +193,7 @@ if (/(^|[#&])t=/.test(location.hash)) {
     var resto = pr.toString(), sin = function (k) { var x = new URLSearchParams(resto); x.delete(k); return x.toString(); };
     var ir = function (v) {
       ls('mo_ent', v);
-      if (v === 'yo') return location.replace('/yo/?' + sin('coach'));
+      if (v === 'yo') return location.replace('/usuario/?' + sin('coach'));
       if (v === 'co') { if (/[?&]coach(=|&|$)/.test(q) && !pe) return null; return location.replace('/?' + sin('coach') + '&coach=1'); }
       if (/[?&]coach(=|&|$)/.test(q)) return location.replace('/?' + sin('coach'));
       if (pe) return location.replace('/?' + resto);
@@ -215,7 +215,7 @@ if (/(^|[#&])t=/.test(location.hash)) {
       '<button class="ent-o" data-v="co"><span><b>Soy entrenador</b><small>Tu panel, tus clientes y sus planes.</small></span><i></i></button>' +
       '<p class="ent-pie">Para cambiarla, en la pantalla de entrar toca «Volver al inicio».</p></div></div>';
     document.body.appendChild(d);
-    d.addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; var v = b.dataset.v; ls('mo_ent', v); location.replace(v === 'yo' ? '/yo/?' + sin('coach') : '/?' + sin('coach') + (v === 'co' ? '&coach=1' : '')); });
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; var v = b.dataset.v; ls('mo_ent', v); location.replace(v === 'yo' ? '/usuario/?' + sin('coach') : '/?' + sin('coach') + (v === 'co' ? '&coach=1' : '')); });
   }
   f.src = APP + q;
   function listo() { sp.className = 'fuera'; }
