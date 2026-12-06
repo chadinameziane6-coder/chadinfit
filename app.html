@@ -6122,6 +6122,9 @@ body:has(.ecb2) main.wrap{padding-bottom:170px}
 .ses .mvp-k .ic{width:16px;height:16px}
 .ses .mvp-nb{font-size:11.5px;padding:4px 0 0 50px}
 .ses .mvp-nt{margin-left:50px;width:calc(100% - 50px);font-size:13px}
+
+/* pg81 · app del iPhone: lo de cobrar no se ve (respaldo; en la web no hay clase pg81) */
+html.pg81 [data-a=pgNuevo],html.pg81 [data-a=rnAbrir],html.pg81 [data-a=nrAbrir],html.pg81 [data-a=sdPagos],html.pg81 [data-a=mnPagos],html.pg81 [data-a=sdNeg],html.pg81 [data-a=mnNeg],html.pg81 [data-a=stCambiar],html.pg81 [data-a=ayPgPlanes],html.pg81 [data-a=pagarOnline],html.pg81 [data-a=plRenovarCl],html.pg81 [data-a=sdPagina],html.pg81 [data-a=mnPagina],html.pg81 [data-a=appCfg],html.pg81 [data-a=mnApp],html.pg81 [data-a=segPlan],html.pg81 [data-a=segEditPlan]{display:none!important}
 </style>
 </head>
 <body>
@@ -13805,8 +13808,8 @@ function pintarClienta(arriba){
   var lc=document.querySelector('.dk-cols.lado>.dk-col:first-child'), ly=!arriba&&lc&&CO._lsub===CO.sub+'|'+CO.cid?lc.scrollTop:0;      // v53.4.217: la columna de la izquierda no vuelve arriba al cambiar algo (la chuleta de series sigue a la vista)
   if(CO.sub==='chat'&&MC.modo) mcCerrar();     // v26: un solo chat abierto a la vez (el de la ficha o el pequeño)
   var nCh=((CO.lista||[]).filter(function(x){ return x.id===CO.cid; })[0]||{}).chat, nC=nCh?nCh.noLeidos:0;
-  var tabs=[['seguimiento','Seguimiento'],['chat','Chat'+(nC?'<b class="dot-n" aria-label="'+nC+' sin leer">'+nC+'</b>':'')],['evolucion','Evolución'],['progreso','Progreso'],['calendario','Calendario']].concat(plnOn()?[['plan','Plan']]:[]).concat([['entrenos','Entrenos'],['dieta','Dieta'],['pagos','Pagos'],['enlace','Ficha']]);      // v39: Pagos · v53.4.122: Plan (solo panel nº 1)
-  if(CO.sub==='plan'&&!plnOn()) CO.sub='seguimiento';
+  var tabs=[['seguimiento','Seguimiento'],['chat','Chat'+(nC?'<b class="dot-n" aria-label="'+nC+' sin leer">'+nC+'</b>':'')],['evolucion','Evolución'],['progreso','Progreso'],['calendario','Calendario']].concat(plnOn()?[['plan','Plan']]:[]).concat([['entrenos','Entrenos'],['dieta','Dieta']]).concat(sinPagos()?[]:[['pagos','Pagos']]).concat([['enlace','Ficha']]);      // v39: Pagos · v53.4.122: Plan (solo panel nº 1)
+  if(CO.sub==='plan'&&!plnOn()) CO.sub='seguimiento'; if(CO.sub==='pagos'&&sinPagos()) CO.sub='seguimiento';
   if(CO.sub==='cuestionario'){ CO.sub='enlace'; CO.irCuest=true; }      // v23: el cuestionario va dentro de Ficha
   var v=({seguimiento:vSeg,chat:vChatCo,evolucion:vEvo,progreso:vAnalisis,calendario:vCalendario,plan:vPlan,entrenos:vRutinas,dieta:vDietaEd,pagos:vPagosCl,enlace:vEnlace}[CO.sub]||vSeg)();
   app.innerHTML='<header class="top"><button class="link" data-a="volver">'+ic('atras')+'Inicio</button><div class="top-n'+(c.foto?' top-nf':'')+'">'+(c.foto?'<button class="top-av" data-a="verFotoCl" data-id="'+esc(c.id)+'" aria-label="Ver su foto en grande">'+avCo(c.id,c.nombre,'sd-av')+'</button>':'')+'<span class="top-nt">'+esc(c.nombre)+(c.plan||c.plan_cada?'<small class="top-p">'+esc(planCompleto(c))+'</small>':'')+'</span></div>'+(hayVistaOrd()?'<button class="ico-b" data-a="vistaOrd">'+ic('pantalla')+'<span>Vista ordenador</span></button>':'<span style="width:70px"></span>')+'</header>'+
@@ -14734,7 +14737,7 @@ function ppPasos(){
 }
 function ppHtml(){
   if(CO.casa!==false||!CO.empezar||LS.get('moodon_pp_off')) return '';
-  var P=ppPasos(), n=P.filter(function(x){ return x.ok; }).length; if(n===P.length) return '';
+  var P=ppPasos().filter(function(x){ return !(sinPagos()&&x.a==='sdPagos'); }), n=P.filter(function(x){ return x.ok; }).length; if(n===P.length) return '';
   var sig=P.filter(function(x){ return !x.ok&&!x.off; })[0];
   return '<div class="card pp"><div class="pp-h"><b>Primeros pasos</b><span class="muted sm">'+n+' de '+P.length+'</span><button class="link sm" data-a="ppOcultar">Ocultar</button></div>'+
     '<div class="pp-bar" aria-hidden="true"><i style="width:'+Math.round(n*100/P.length)+'%"></i></div>'+
@@ -15169,7 +15172,7 @@ function pintarLista(){
 A.menuCo=function(){
   function it(a,i,t){ return '<button class="mn-i" data-a="'+a+'">'+ic(i)+'<span>'+t+'</span>'+ic('flecha','hm-ch')+'</button>'; }
   var novN=novNuevas().length, novIt=it('novLista','nuevo','Novedades'+(novN?'<b class="dot-n">'+novN+'</b>':'')+'<small class="mn-s">Lo nuevo de tu panel</small>');      // v53.4.241: arriba solo si hay sin ver; si no, en «Tu cuenta»
-  modal('<h2>Más</h2><div class="mn">'+(NOVEDADES.length&&novN?novIt:'')+it('mnClientes','clientes','Clientes'+'<small class="mn-s">Todos, con el buscador y filtros</small>')+it('mnPagos','euro','Pagos'+'<small class="mn-s">Cobros, tus planes y cómo va tu negocio</small>')+it('mnSug','idea','Feedback'+(CO.sugNuevas?'<small class="mn-s">'+CO.sugNuevas+(CO.sugNuevas===1?' nueva':' nuevas')+'</small>':''))+'<div class="sd-bk mn-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('mnBanco','lista','Banco de ejercicios')+it('mnRutBib','modelo','Banco de rutinas')+it('mnBancoDie','dieta','Banco de dietas')+it('mnNutri','dieta','Alimentos y recetas')+'</div><div class="sd-bk-h mn-h">Tu cuenta</div>'+it('mnPagina','enlace','Tu página'+'<small class="mn-s">Para mandar a posibles clientes</small>')+it('coFoto','foto','Tu foto'+'<small class="mn-s">'+(CO.cfotoV?'Cámbiala o quítala':'Sale en el chat de tus clientes')+'</small>')+it('comCfg','clientes','Comunidad'+'<small class="mn-s">'+(CO.comOff?'Apagada':'Encendida · mensajes para todos tus clientes')+'</small>')+(NOVEDADES.length&&!novN?novIt:'')+(CO.casa===false?it('mnLogo','foto','Tu logo'+'<small class="mn-s">'+(CO.logoV?'Cámbialo o quítalo':'Sale junto a MOOD ON en la app de tus clientes')+'</small>'):'')+(CO.casa?it('mnPrueba','ojo','Modo prueba'+'<small class="mn-s">Los correos y la app como la ve un cliente</small>'):'')+it('pushCo','campana','Avisos'+'<small class="mn-s">'+(PUSH.est==='on'?'Activados en este '+(pushMovil()?'móvil':'ordenador'):'Mensajes, cuestionarios y fotos de tus clientes, al momento')+'</small>')+it('mnSeg','candado','Seguridad y acceso'+(CO.seg&&CO.seg.conPass?'':'<small class="mn-s">Crea tu contraseña y dales su acceso</small>'))+it('mnExportar','descargar','Exportar tus datos'+'<small class="mn-s">Todo lo tuyo y de tus clientes, en un Excel</small>')+(CO.casa!==false?it('mnApp','enlace','Página de inicio'+(CO.appUrl?'':'<small class="mn-s">Quita el aviso de Google y activa las notas de voz</small>')):'')+it('mnAyuda','ayuda','Ayuda'+'<small class="mn-s">'+(CO.ayudaNuevas?(CO.ayudaNuevas===1?'1 respuesta nueva':CO.ayudaNuevas+' respuestas nuevas'):'Cómo se hace… y escribir a MOOD ON')+'</small>')+(hayVistaOrd()?it('mnOrd','pantalla','Vista ordenador'):'')+it('mnSalir','atras','Salir')+'</div><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
+  modal('<h2>Más</h2><div class="mn">'+(NOVEDADES.length&&novN?novIt:'')+it('mnClientes','clientes','Clientes'+'<small class="mn-s">Todos, con el buscador y filtros</small>')+(sinPagos()?'':it('mnPagos','euro','Pagos'+'<small class="mn-s">Cobros, tus planes y cómo va tu negocio</small>'))+it('mnSug','idea','Feedback'+(CO.sugNuevas?'<small class="mn-s">'+CO.sugNuevas+(CO.sugNuevas===1?' nueva':' nuevas')+'</small>':''))+'<div class="sd-bk mn-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('mnBanco','lista','Banco de ejercicios')+it('mnRutBib','modelo','Banco de rutinas')+it('mnBancoDie','dieta','Banco de dietas')+it('mnNutri','dieta','Alimentos y recetas')+'</div><div class="sd-bk-h mn-h">Tu cuenta</div>'+(sinPagos()?'':it('mnPagina','enlace','Tu página'+'<small class="mn-s">Para mandar a posibles clientes</small>'))+it('coFoto','foto','Tu foto'+'<small class="mn-s">'+(CO.cfotoV?'Cámbiala o quítala':'Sale en el chat de tus clientes')+'</small>')+it('comCfg','clientes','Comunidad'+'<small class="mn-s">'+(CO.comOff?'Apagada':'Encendida · mensajes para todos tus clientes')+'</small>')+(NOVEDADES.length&&!novN?novIt:'')+(CO.casa===false?it('mnLogo','foto','Tu logo'+'<small class="mn-s">'+(CO.logoV?'Cámbialo o quítalo':'Sale junto a MOOD ON en la app de tus clientes')+'</small>'):'')+(CO.casa?it('mnPrueba','ojo','Modo prueba'+'<small class="mn-s">Los correos y la app como la ve un cliente</small>'):'')+it('pushCo','campana','Avisos'+'<small class="mn-s">'+(PUSH.est==='on'?'Activados en este '+(pushMovil()?'móvil':'ordenador'):'Mensajes, cuestionarios y fotos de tus clientes, al momento')+'</small>')+it('mnSeg','candado','Seguridad y acceso'+(CO.seg&&CO.seg.conPass?'':'<small class="mn-s">Crea tu contraseña y dales su acceso</small>'))+it('mnExportar','descargar','Exportar tus datos'+'<small class="mn-s">Todo lo tuyo y de tus clientes, en un Excel</small>')+(CO.casa!==false&&!sinPagos()?it('mnApp','enlace','Página de inicio'+(CO.appUrl?'':'<small class="mn-s">Quita el aviso de Google y activa las notas de voz</small>')):'')+it('mnAyuda','ayuda','Ayuda'+'<small class="mn-s">'+(CO.ayudaNuevas?(CO.ayudaNuevas===1?'1 respuesta nueva':CO.ayudaNuevas+' respuestas nuevas'):'Cómo se hace… y escribir a MOOD ON')+'</small>')+(hayVistaOrd()?it('mnOrd','pantalla','Vista ordenador'):'')+it('mnSalir','atras','Salir')+'</div><button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
 };
 A.mnBanco=function(){ cerrarModal(); A.abrirBanco(); };
 A.mnNutri=function(){ cerrarModal(); A.abrirNutri(); };
@@ -21194,10 +21197,10 @@ function ladoHtml(){
     '<nav class="sd-n">'+it('sdInicio','inicio','Inicio',v==='lista',urg?'<b class="cnt">'+urg+'</b>':'')+it('sdClientes','clientes','Clientes',v==='clientes'||v==='clienta'&&!!CO.cid,(CO.lista||[]).length?'<span class="sd-num">'+(CO.lista||[]).length+'</span>':'')+it('sdCal','cal','Calendario',v==='agenda')+it('sdRev','rev','Revisiones',v==='semana',semPendN()?'<b class="cnt">'+semPendN()+'</b>':'')+
     '<div class="sd-chw">'+it('verChats','nota','Chat',v==='chats',(totNoLeidos()?'<b class="dot-n" aria-label="'+totNoLeidos()+' sin leer">'+totNoLeidos()+'</b>':''))+(v==='chats'?'':'<button class="sd-tgb" data-a="sdChat" aria-expanded="'+sdChatAb()+'" aria-label="'+(sdChatAb()?'Ocultar':'Ver')+' los chats en el menú">'+ic('flecha','sd-tg'+(sdChatAb()?' ab':''))+'</button>')+'</div>'+
     (sdChatAb()&&v!=='chats'?'<div class="sd-chats">'+comFila('sd-ch')+chatsOrden().map(function(c){ return chatFila(c,'sd-ch'); }).join('')+'</div>':'')+
-    it('sdPagos','euro','Pagos',v==='pagos')+it('sdPagina','enlace','Tu página',v==='pagina')+it('sdNov','nuevo','Novedades',false,novDot())+it('sdSug','idea','Feedback',v==='sug',CO.sugNuevas?'<b class="dot-n" aria-label="'+CO.sugNuevas+' nuevas">'+CO.sugNuevas+'</b>':'')+'<div class="sd-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('sdBanco','lista','Banco de ejercicios',v==='banco')+it('sdRutBib','modelo','Banco de rutinas',v==='rutbib'||(v==='clienta'&&!!CO.md&&!CO.cid))+it('sdBancoDie','dieta','Banco de dietas',v==='bancodie')+it('sdNutri','dieta','Alimentos y recetas',v==='nutri')+'</div>'+      // v53.4.43: los bancos, juntos y resaltados (opción C de Javier)
+    (sinPagos()?'':it('sdPagos','euro','Pagos',v==='pagos'))+(sinPagos()?'':it('sdPagina','enlace','Tu página',v==='pagina'))+it('sdNov','nuevo','Novedades',false,novDot())+it('sdSug','idea','Feedback',v==='sug',CO.sugNuevas?'<b class="dot-n" aria-label="'+CO.sugNuevas+' nuevas">'+CO.sugNuevas+'</b>':'')+'<div class="sd-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('sdBanco','lista','Banco de ejercicios',v==='banco')+it('sdRutBib','modelo','Banco de rutinas',v==='rutbib'||(v==='clienta'&&!!CO.md&&!CO.cid))+it('sdBancoDie','dieta','Banco de dietas',v==='bancodie')+it('sdNutri','dieta','Alimentos y recetas',v==='nutri')+'</div>'+      // v53.4.43: los bancos, juntos y resaltados (opción C de Javier)
 (CO.casa?it('sdPrueba','ojo','Modo prueba',v==='prueba'):'')+it('sdAyuda','ayuda','Ayuda',v==='ayuda',CO.ayudaNuevas?'<b class="dot-n" aria-label="'+CO.ayudaNuevas+(CO.ayudaNuevas===1?' respuesta nueva':' respuestas nuevas')+'">'+CO.ayudaNuevas+'</b>':'')+'</nav>'+
     '<button class="sd-i sd-nueva" data-a="nuevaClienta">'+ic('mas')+'<span>Nuevo cliente</span></button>'+(CO.vista==='semana'?rvGuiaLado():'')+
-    '<div class="sd-pie">'+(CO.casa===false?'<button class="sd-i" data-a="coLogo">'+ic('foto')+'<span>Tu logo</span>'+(CO.logoV?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="pushCo">'+ic('campana')+'<span>Avisos</span>'+(pushNuevo(PUSH.est)?'<b class="sd-new">Nuevo</b>':'')+'</button>'+'<button class="sd-i" data-a="segCfg">'+ic('candado')+'<span>Seguridad y acceso</span>'+(CO.seg&&CO.seg.conPass?'':'<b class="sd-new">Revisar</b>')+'</button>'+(CO.casa!==false?'<button class="sd-i" data-a="appCfg">'+ic('enlace')+'<span>Página de inicio</span>'+(CO.appUrl?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="vistaMovil">'+ic('movil')+'<span>Vista móvil</span></button><button class="sd-i" data-a="salirCoach">'+ic('atras')+'<span>Salir</span></button><small>MOOD ON · '+APP_V+'</small></div>';
+    '<div class="sd-pie">'+(CO.casa===false?'<button class="sd-i" data-a="coLogo">'+ic('foto')+'<span>Tu logo</span>'+(CO.logoV?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="pushCo">'+ic('campana')+'<span>Avisos</span>'+(pushNuevo(PUSH.est)?'<b class="sd-new">Nuevo</b>':'')+'</button>'+'<button class="sd-i" data-a="segCfg">'+ic('candado')+'<span>Seguridad y acceso</span>'+(CO.seg&&CO.seg.conPass?'':'<b class="sd-new">Revisar</b>')+'</button>'+(CO.casa!==false&&!sinPagos()?'<button class="sd-i" data-a="appCfg">'+ic('enlace')+'<span>Página de inicio</span>'+(CO.appUrl?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="vistaMovil">'+ic('movil')+'<span>Vista móvil</span></button><button class="sd-i" data-a="salirCoach">'+ic('atras')+'<span>Salir</span></button><small>MOOD ON · '+APP_V+'</small></div>';
 }
 /* v53.4.116 · menú lateral del diseño D (v53.4.117: todos los entrenadores; «Modo prueba» y «Página de inicio», solo la nº 1; «Tu logo», los demás): lo del día a día arriba; tu biblioteca; tus clientes con un punto de color
    (rojo atrasado, ámbar pendiente, verde al día) y sus mensajes sin leer; y abajo un solo botón «Cuenta y ajustes»
@@ -21209,7 +21212,7 @@ function ladoHtml2(act,v,urg,it){
   var ab=!!CO.cuAb, dentro=['sug','ayuda','prueba','pagina'].indexOf(v)>=0, novN=novNuevas().length;      // v53.4.241 (Chadín, 17:16): «Tu página» y «Novedades», en tu cuenta
   var menu='<div class="sd-cm" id="sd-cm" role="menu" aria-label="Cuenta y ajustes"'+(ab?'':' hidden')+'>'+
     '<div class="sd-cmh">Tu cuenta</div>'+
-    it('sdPagina','enlace','Tu página',v==='pagina')+
+    (sinPagos()?'':it('sdPagina','enlace','Tu página',v==='pagina'))+
     it('coFoto','foto','Tu foto',false,CO.cfotoV?'':nw('Nuevo'))+      // v53.4.243 (Word 16 y 17)
     it('comCfg','clientes','Comunidad',false,CO.comOff?'<small class="sd-st">Apagada</small>':'')+
     (NOVEDADES.length?it('sdNov','nuevo','Novedades',false,novDot()):'')+
@@ -21217,7 +21220,7 @@ function ladoHtml2(act,v,urg,it){
     it('pushCo','campana','Avisos',false,pushNuevo(PUSH.est)?nw('Nuevo'):'')+
     it('segCfg','candado','Seguridad y acceso',false,CO.seg&&CO.seg.conPass?'':nw('Revisar'))+
     it('coExportar','descargar','Exportar tus datos')+      // v53.4.273
-    (CO.casa!==false?it('appCfg','enlace','Página de inicio',false,CO.appUrl?'':nw('Nuevo')):'')+
+    (CO.casa!==false&&!sinPagos()?it('appCfg','enlace','Página de inicio',false,CO.appUrl?'':nw('Nuevo')):'')+
     '<div class="sd-cmh">Herramientas</div>'+
     it('vistaMovil','movil','Vista móvil')+
     (CO.casa?it('sdPrueba','ojo','Modo prueba',v==='prueba'):'')+
@@ -21229,7 +21232,7 @@ function ladoHtml2(act,v,urg,it){
     '<nav class="sd-n">'+it('sdInicio','inicio','Inicio',v==='lista',urg?'<b class="cnt">'+urg+'</b>':'')+it('sdClientes','clientes','Clientes',v==='clientes'||v==='clienta'&&!!CO.cid,(CO.lista||[]).length?'<span class="sd-num">'+(CO.lista||[]).length+'</span>':'')+it('sdCal','cal','Calendario',v==='agenda')+it('sdRev','rev','Revisiones',v==='semana',semPendN()?'<b class="cnt">'+semPendN()+'</b>':'')+
     '<div class="sd-chw">'+it('verChats','nota','Chat',v==='chats',(totNoLeidos()?'<b class="dot-n" aria-label="'+totNoLeidos()+' sin leer">'+totNoLeidos()+'</b>':''))+(v==='chats'?'':'<button class="sd-tgb" data-a="sdChat" aria-expanded="'+sdChatAb()+'" aria-label="'+(sdChatAb()?'Ocultar':'Ver')+' los chats en el menú">'+ic('flecha','sd-tg'+(sdChatAb()?' ab':''))+'</button>')+'</div>'+
     (sdChatAb()&&v!=='chats'?'<div class="sd-chats">'+comFila('sd-ch')+chatsOrden().map(function(c){ return chatFila(c,'sd-ch'); }).join('')+'</div>':'')+
-    it('sdPagos','euro','Pagos',v==='pagos')+(novN?it('sdNov','nuevo','Novedades',false,novDot()):'')+      // a la izquierda, solo mientras haya alguna sin ver
+    (sinPagos()?'':it('sdPagos','euro','Pagos',v==='pagos'))+(novN?it('sdNov','nuevo','Novedades',false,novDot()):'')+      // a la izquierda, solo mientras haya alguna sin ver
     '<div class="sd-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('sdBanco','lista','Banco de ejercicios',v==='banco')+it('sdRutBib','modelo','Banco de rutinas',v==='rutbib'||(v==='clienta'&&!!CO.md&&!CO.cid))+it('sdBancoDie','dieta','Banco de dietas',v==='bancodie')+it('sdNutri','dieta','Alimentos y recetas',v==='nutri')+'</div></nav>'+
     '<button class="sd-i sd-nueva" data-a="nuevaClienta">'+ic('mas')+'<span>Nuevo cliente</span></button>'+(CO.vista==='semana'?rvGuiaLado():'')+
     '<div class="sd-cu'+(ab?' ab':'')+'">'+menu+'<button class="sd-cb'+(dentro?' on':'')+'" data-a="sdCuenta" aria-expanded="'+ab+'" aria-controls="sd-cm">'+cfotoAv('sd-av sd-cav',nom==='Tu cuenta'?ic('user'):esc(iniciales(nom)))+'<span class="sd-ct"><b>'+esc(nom)+'</b> <small>Cuenta y ajustes</small></span>'+(nov?'<i class="sd-cdot" aria-label="Hay algo nuevo"></i>':'')+ic('flecha','sd-cc')+'</button></div>';
@@ -23058,7 +23061,7 @@ function ayListaHtml(){
   var L=ayFiltradas(), q=String(CO.ayQ||'').trim();
   if(!L.length) return '<div class="card"><p class="muted">No hay ninguna respuesta con «'+esc(q)+'». Escríbenos abajo y te contestamos.</p></div>';
   return AY_G.map(function(g,gi){
-    var I=L.filter(function(x){ return x.g===gi; }); if(!I.length) return '';
+    var I=L.filter(function(x){ return x.g===gi&&!(sinPagos()&&gi===3); }); if(!I.length) return '';
     return '<div class="ay-g">'+esc(g)+'</div>'+I.map(function(x){
       return '<details class="card ay-it"'+(q&&L.length<=2?' open':'')+'><summary><span>'+esc(x.q)+'</span>'+ic('flecha')+'</summary><div class="ay-r"><p>'+esc(x.r.replace('{PANEL}',location.origin+location.pathname+'?coach=1'))+'</p>'+
         (x.a?'<button class="btn sm" data-a="ayIr" data-i="'+AYUDA.indexOf(x)+'">'+esc(x.b||'Llévame ahí')+ic('flecha')+'</button>':'')+'</div></details>';
@@ -24288,6 +24291,10 @@ function guardarRutCl(rut){ return rut?api('guardarRutinaCl',BOOT.token,rut.id,r
 function vBloqueo(){
   var d=CL.d, B=d.bloqueo||{}, p=d.plan||{}, L=(p.planes||[]), nombre=primerNombre((d.clienta&&d.clienta.nombre)||'');
   var sel=CL.blqSel||(L.some(function(x){ return x.id===p.plan_id; })?p.plan_id:(L[0]?L[0].id:'')); CL.blqSel=sel;
+  if(sinPagos()) return '<div class="login blq">'+logoHtml('big')+'<div class="card blq-c">'+      // pg81: en la app del iPhone, sin precios ni pagar
+    '<div class="blq-ic">'+ic('candado')+'</div><h2>'+(nombre?'Hola, '+esc(nombre)+'. ':'')+'Tu plan terminó el '+esc(fLarga(B.hasta||p.hasta).toLowerCase())+'</h2>'+
+    '<p class="muted">Todo lo que has hecho sigue guardado: entrenos, medidas, fotos y tu dieta. Cuando tu plan vuelva a estar activo, lo tendrás todo como lo dejaste.</p>'+
+    '</div><button class="link mt" data-a="clSalir">Cerrar sesión</button></div>';
   var h='<div class="login blq">'+logoHtml('big')+'<div class="card blq-c">'+
     '<div class="blq-ic">'+ic('candado')+'</div><h2>'+(nombre?'Hola, '+esc(nombre)+'. ':'')+'Tu plan terminó el '+esc(fLarga(B.hasta||p.hasta).toLowerCase())+'</h2>'+
     '<p class="muted">Para seguir con tus entrenos, tu dieta y el chat con tu coach, renueva tu plan. Todo lo que has hecho sigue guardado: en cuanto renueves, lo tienes de vuelta.</p>';
@@ -24304,7 +24311,7 @@ CH.blqSel=function(t){ CL.blqSel=t.value; var b=document.getElementById('blq-pag
 function blqPedir(nota,msg){
   return cargando(api('pedirRenovacion',BOOT.token,CL.blqSel||'',nota)).then(function(x){
     CL.d.bloqueo.pedido=hoyStr(); pintarCl();
-    modal('<h2>¡Hecho!</h2><p>'+msg+'</p>'+(x.enlace?'<a class="btn mt" href="'+esc(x.enlace)+'" target="_blank" rel="noopener noreferrer">Pagar ahora</a>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
+    modal('<h2>¡Hecho!</h2><p>'+msg+'</p>'+(x.enlace&&!sinPagos()?'<a class="btn mt" href="'+esc(x.enlace)+'" target="_blank" rel="noopener noreferrer">Pagar ahora</a>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
   },function(e){ toast(limpiaErr(e),'err'); });
 }
 A.blqPedir=function(){ blqPedir('','Le hemos dicho a tu coach que quieres renovar. Te contestará por el chat o por email.'); };
@@ -24314,7 +24321,7 @@ var PLANFIN_T=null;
 function planTerminado(){ clearTimeout(PLANFIN_T); PLANFIN_T=setTimeout(function(){ if(BOOT.mode!=='clienta') return; api('apiClienta',BOOT.token).then(function(d){ CL.d=d; if(d.bloqueo){ CL.dr=null; cerrarModal(); } pintarCl(); },function(){}); },60); }
 
 /* --- pagar online: la página segura de Stripe se abre en otra pestaña; al volver lo comprobamos solos --- */
-A.pagarOnline=function(el){
+A.pagarOnline=function(el){ if(sinPagos()) return;
   var id=el.dataset.id||((document.querySelector('#modal input[name=plr]:checked')||{}).value)||''; if(!id) return toast('Elige el plan');
   if(el.disabled) return; el.disabled=true;
   var w=null; try{ w=window.open('','_blank'); if(w) w.document.write('<!doctype html><meta name="viewport" content="width=device-width"><p style="font:16px -apple-system,Helvetica,Arial,sans-serif;padding:32px;color:#111">Abriendo el pago seguro…</p>'); }catch(e){ w=null; }
@@ -25355,15 +25362,15 @@ function plTono(d){ return d==null?'':d<0?' roj':d<=5?' nar':''; }      // venci
 function planClDias(){ var p=CL.d&&CL.d.plan; if(!p||!p.hasta||p.estado==='baja') return null; return diff(hoyStr(),p.hasta); }
 function diasTxt(d){ return d<0?'Venció hace '+(-d)+' día'+(d===-1?'':'s'):d===0?'Vence hoy':d===1?'Vence mañana':'Quedan '+d+' días'; }
 function planClCard(){
-  var p=CL.d.plan; if(!p||(!p.nombre&&!p.hasta&&!(p.pagos||[]).length)) return '';
+  var p=CL.d.plan; if(!p||(!p.nombre&&!p.hasta&&(sinPagos()||!(p.pagos||[]).length))) return '';
   var d=planClDias();
-  var h='<div class="card plan-cl"><div class="card-t"><i class="pf-ti pf-ti-plan">'+ic('euro')+'</i>Tu plan</div><h2>'+esc(p.nombre||'Tu plan')+'</h2>'+
+  var h='<div class="card plan-cl"><div class="card-t"><i class="pf-ti pf-ti-plan">'+ic(sinPagos()?'cal':'euro')+'</i>Tu plan</div><h2>'+esc(p.nombre||'Tu plan')+'</h2>'+
     /* 22 nov, 20:19 (Chadín): «que en la app de la clienta no salga el botón de renovar plan, solo 5 días antes de vencer; resalta la fecha de vencimiento» */
     (pl29()&&p.hasta&&p.desde?'<div class="plc-2"><div class="plc-2d"><span>Empezaste</span><b>'+esc(fAnio(p.desde))+'</b></div><div class="plc-2v'+plTono(d)+'"><span>'+(d!=null&&d<0?'Venció el':'Vence el')+'</span><b>'+esc(fAnio(p.hasta))+'</b>'+(d!=null?'<small>'+diasTxt(d)+'</small>':'')+'</div></div>':
     (p.hasta?'<div class="plc-ven'+(pl29()?plTono(d):d!=null&&d<0?' bad':d!=null&&d<=5?' warn':'')+'"><span>'+(d!=null&&d<0?'Venció el':'Vence el')+'</span><b>'+esc(fAnio(p.hasta))+'</b>'+(d!=null?'<small>'+diasTxt(d)+'</small>':'')+'</div>':'')+
     (p.desde?'<div class="plc-f"><div><span>Empezaste</span><b>'+esc(fAnio(p.desde))+'</b></div></div>':''))+
-    (p.estado!=='baja'&&(p.hasta||(p.planes||[]).length)&&(p.pedido||(d!=null&&d<=5))?'<button class="btn mt6" data-a="plRenovarCl">'+(p.pedido?ic('okc')+'Renovación pedida':'Renovar mi plan')+'</button>':'');
-  if((p.pagos||[]).length) h+='<div class="lab">Tus pagos</div>'+p.pagos.map(function(x){ return '<div class="plc-p"><span><b>'+esc(fAnio(x.fecha))+'</b><small>'+esc(x.plan)+(x.desde&&x.hasta?' · del '+esc(fCorta(x.desde))+' al '+esc(fCorta(x.hasta)):'')+(x.metodo?' · '+esc(METODO_L[x.metodo]||x.metodo):'')+'</small></span>'+
+    (!sinPagos()&&p.estado!=='baja'&&(p.hasta||(p.planes||[]).length)&&(p.pedido||(d!=null&&d<=5))?'<button class="btn mt6" data-a="plRenovarCl">'+(p.pedido?ic('okc')+'Renovación pedida':'Renovar mi plan')+'</button>':'');
+  if(!sinPagos()&&(p.pagos||[]).length) h+='<div class="lab">Tus pagos</div>'+p.pagos.map(function(x){ return '<div class="plc-p"><span><b>'+esc(fAnio(x.fecha))+'</b><small>'+esc(x.plan)+(x.desde&&x.hasta?' · del '+esc(fCorta(x.desde))+' al '+esc(fCorta(x.hasta)):'')+(x.metodo?' · '+esc(METODO_L[x.metodo]||x.metodo):'')+'</small></span>'+
     '<span class="plc-r"><b>'+eur(x.importe)+'</b>'+(x.id?'<button class="link plc-j" data-a="justCl" data-id="'+esc(x.id)+'">'+ic('descargar')+'Justificante</button>':'')+'</span></div>'; }).join('');      // v53.4.31
   return h+'</div>';
 }
@@ -25390,18 +25397,29 @@ function planAvisoHoy(){
   if(d<0&&g!=null){ tit='Tu plan ha vencido'; sub=g>0?(g===1?'Te queda 1 día':'Te quedan '+g+' días')+' de cortesía: si no renuevas antes del '+fMedia(sumar(p.acceso,1)).toLowerCase()+', perderás el acceso a la app':'Hoy es tu último día de cortesía: renueva hoy para no perder el acceso'; }
   else { tit=d<0?'Tu plan ha vencido':d===0?'Tu plan vence hoy':d<=3?'Tu plan vence en '+d+' día'+(d===1?'':'s'):'Tu plan vence pronto'; sub=diasTxt(d)+' · '+fAnio(p.hasta)+(d>=0&&p.acceso?(p.cortesia===false?' · renuévalo antes para no perder el acceso':' · después tendrás 3 días de cortesía'):''); }
   if(pl29()&&p.pedido) sub='Pediste renovarlo el '+fCorta(p.pedido)+' y tu coach aún no lo ha confirmado'+(g!=null?(g>0?' · te quedan '+g+' día'+(g===1?'':'s')+' de cortesía':' · hoy es tu último día de cortesía'):'');
+  if(sinPagos()){      // pg81: en la app del iPhone, sin «Renovar»
+    if(d<0&&g!=null) sub=g>0?(g===1?'Te queda 1 día':'Te quedan '+g+' días')+' de cortesía':'Hoy es tu último día de cortesía'; else if(d>=0) sub=diasTxt(d)+' · '+fAnio(p.hasta);
+    return '<div class="card plan-av np81'+(pl29()?' pl29'+plTono(d):d<=3?' urg':'')+'"><div><b>'+esc(tit)+'</b><small>'+esc(sub)+'</small></div></div>';
+  }
   return '<div class="card plan-av'+(pl29()?' pl29'+plTono(d):d<=3?' urg':'')+'"><div><b>'+esc(tit)+'</b><small>'+esc(sub)+(p.pedido&&!pl29()?' · ya has pedido renovarlo':'')+'</small></div><button class="btn sm" data-a="plRenovarCl">'+(p.pedido?'Ver':'Renovar')+'</button></div>';
 }
 function planAvisoPopup(){
   var d=planClDias(); if(d==null||d>3||CL.d.plan.pedido||document.querySelector('#modal.open')) return;
   var p=CL.d.plan, g=planGracia(), th=d>=0?'3':(g!=null&&g<=0?'ult':'venc'), k='chadin_plav_'+p.hasta+'_'+th; if(LS.get(k)) return; LS.set(k,1);
   var tit=d>0?'Tu plan vence en '+d+' día'+(d===1?'':'s'):d===0?'Tu plan vence hoy':g!=null&&g<=0?'Último día para renovar':'Tu plan ha vencido';
+  if(sinPagos()){      // pg81
+    if(g!=null&&g<=0&&d<0) tit='Hoy es tu último día de cortesía';
+    return modal('<h2>'+esc(tit)+'</h2><p>'+(d>=0?esc(p.nombre||'Tu plan')+' vence el '+esc(fAnio(p.hasta))+'.'
+      :(g!=null?'Te '+(g===1?'queda':'quedan')+' <b>'+Math.max(0,g)+' día'+(g===1?'':'s')+' de cortesía</b>. Todo lo tuyo sigue guardado.':'Venció el '+esc(fAnio(p.hasta))+'. Todo lo tuyo sigue guardado.'))+'</p>'+
+      (d>=0&&p.acceso?'<p class="muted sm">'+(p.cortesia===false?'Si al vencer no se ha renovado, la app se cierra hasta que se renueve. Todo lo tuyo queda guardado.':'Al vencer tendrás 3 días de cortesía. Todo lo tuyo queda guardado.')+'</p>':'')+
+      '<button class="btn mt" data-a="cerrarModal">Entendido</button>');
+  }
   var txt=d>=0?esc(p.nombre||'Tu plan')+' vence el '+esc(fAnio(p.hasta))+'. Renuévalo para seguir con tus entrenos, tu dieta y el chat con tu coach.'
     :(g!=null?'Tienes <b>'+Math.max(0,g)+' día'+(g===1?'':'s')+' de cortesía</b>: si no lo renuevas antes del '+esc(fMedia(sumar(p.acceso,1)).toLowerCase())+', perderás el acceso a la app (todo lo tuyo queda guardado).':'Venció el '+esc(fAnio(p.hasta))+'.');
   modal('<h2>'+esc(tit)+'</h2><p>'+txt+'</p>'+(d>=0&&p.acceso?'<p class="muted sm">'+(p.cortesia===false?'Si al vencer no lo has renovado, ya no podrás entrar en la app hasta que lo hagas (todo lo tuyo queda guardado).':'Si al vencer aún no has pagado, tendrás 3 días de cortesía para hacerlo.')+'</p>':'')+
     '<button class="btn mt" data-a="plRenovarCl">Renovar mi plan</button><button class="btn sec mt" data-a="cerrarModal">Más tarde</button>');
 }
-A.plRenovarCl=function(){
+A.plRenovarCl=function(){ if(sinPagos()) return;
   var p=CL.d.plan, L=p.planes||[], sel=L.some(function(x){ return x.id===p.plan_id; })?p.plan_id:(L[0]?L[0].id:'');
   modal('<h2>Renovar mi plan</h2>'+(p.pedido?'<p class="seg-ok">'+ic('okc')+'<span>Ya se lo pediste a tu coach el '+esc(fMedia(p.pedido))+'. Si quieres, vuelve a pedirlo o elige otro plan.</span></p>':'<p class="muted">Elige el plan y se lo decimos a tu coach por el chat.</p>')+
     (L.length?'<div class="pl-ops">'+L.map(function(x){ return '<label class="pl-op"><input type="radio" name="plr" value="'+esc(x.id)+'"'+(x.id===sel?' checked':'')+'><span><b>'+esc(x.nombre)+(x.id===p.plan_id?' <i class="pill">El tuyo</i>':'')+'</b><small>'+[x.precio?eur(x.precio):'',mesesTxt(x.meses),x.descripcion?esc(x.descripcion):''].filter(Boolean).join(' · ')+'</small></span></label>'; }).join('')+'</div>':'')+
@@ -25413,7 +25431,7 @@ A.plRenovarOk=function(el){
   var r=document.querySelector('#modal input[name=plr]:checked'); if(el.disabled) return; el.disabled=true;
   cargando(api('pedirRenovacion',BOOT.token,r?r.value:'',val('plr-n'))).then(function(x){
     CL.d.plan.pedido=hoyStr(); if(CL.d.chat) CL.d.chat.ult=null;
-    modal('<h2>¡Hecho!</h2><p>Le hemos dicho a tu coach que quieres renovar. Te contestará por el chat.</p>'+(x.enlace?'<a class="btn mt" href="'+esc(x.enlace)+'" target="_blank" rel="noopener noreferrer">Pagar ahora</a>':'')+(x.instr?'<div class="nota sm mt"><b>Cómo pagar</b><br>'+br(x.instr)+'</div>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
+    modal('<h2>¡Hecho!</h2><p>Le hemos dicho a tu coach que quieres renovar. Te contestará por el chat.</p>'+(x.enlace&&!sinPagos()?'<a class="btn mt" href="'+esc(x.enlace)+'" target="_blank" rel="noopener noreferrer">Pagar ahora</a>':'')+(x.instr?'<div class="nota sm mt"><b>Cómo pagar</b><br>'+br(x.instr)+'</div>':'')+'<button class="btn sec mt" data-a="cerrarModal">Cerrar</button>');
     CL.keep=true; pintarCl();
   },function(e){ el.disabled=false; toast(limpiaErr(e),'err'); });
 };
@@ -25581,8 +25599,8 @@ function mesTxtL(m,corto){ var t=MESES_L[+m.slice(5,7)-1]||''; return (corto?t.s
 function mesMasCl(m,n){ var y=+m.slice(0,4), mo=+m.slice(5,7)-1+n, d=new Date(y,mo,1); return d.getFullYear()+'-'+pad(d.getMonth()+1); }
 /* v53.4.43 · «Tu negocio» dentro de Pagos (Javier: «es prácticamente la misma info»), con sus cobros de cada mes y el Excel del periodo que elijas */
 function irNegocio(mes){ CO.pgF=CO.pgF||{t:'res',f:'',q:'',mes:'',m:''}; CO.pgF.t='neg'; if(mes) CO.negMes=mes; return cargarPagos(true); }
-A.sdNeg=function(){ siCambiosOk(function(){ irNegocio(); }); };
-A.mnNeg=function(){ cerrarModal(); irNegocio(); };
+A.sdNeg=function(){ if(sinPagos()) return; siCambiosOk(function(){ irNegocio(); }); };
+A.mnNeg=function(){ if(sinPagos()) return cerrarModal(); cerrarModal(); irNegocio(); };
 function cargarNegocio(arriba,mes){
   return cargando(api('coachNegocio',CO.pin,mes||CO.negMes||'')).then(function(r){ CO.neg=r; CO.negMes=r.mes; if(CO.vista==='pagos') pintarPagos(arriba); else irNegocio(); },function(e){ toast(limpiaErr(e),'err'); });
 }
@@ -26279,8 +26297,8 @@ function pagQModal(){ var E=CO.pqEd, x=(CO.pag.cuests||[]).filter(function(z){ r
     '<p class="muted sm">Se crea su ficha con sus datos y su cuestionario ya respondido. Y, si quieres, ya mismo:</p>'+
     '<label class="f">Su plan<select id="pq-pl" data-c="pqPlan"><option value="">Sin plan por ahora</option>'+L.map(function(p){ return '<option value="'+esc(p.id)+'"'+(p.id===E.plan_id?' selected':'')+'>'+esc(p.nombre)+' · '+eur(p.precio)+' · '+mesesTxt(p.meses)+'</option>'; }).join('')+'</select></label>'+
     '<div class="fila pqx-f"><span>Mandarle ya su acceso a la app<small class="fila-s">'+(x.email?'Le llega un email a '+esc(x.email)+' para crear su contraseña.':'No dejó su email: dale acceso luego desde su ficha.')+'</small></span><button class="sw'+(E.acceso?' on':'')+'" data-a="pqTog" data-v="acceso" aria-pressed="'+E.acceso+'" aria-label="Mandarle ya su acceso"'+(x.email?'':' disabled')+'><i></i></button></div>'+
-    '<div class="fila pqx-f"><span>Apuntar su primer pago<small class="fila-s">Si ya te ha pagado. Su plan queda al día desde hoy.</small></span><button class="sw'+(E.pago?' on':'')+'" data-a="pqTog" data-v="pago" aria-pressed="'+E.pago+'" aria-label="Apuntar su primer pago"><i></i></button></div>'+
-    (E.pago?'<label class="f">Importe (€)<input id="pq-i" inputmode="decimal" data-v29="pqImp" value="'+esc(E.importe)+'" placeholder="0"></label><div class="lab">Forma de pago</div><div class="tipos">'+Object.keys(METODO_L).filter(function(k){ return k!=='online'; }).map(function(k){ return '<button class="'+(E.metodo===k?'on':'')+'" data-a="pqMet" data-v="'+k+'">'+METODO_L[k]+'</button>'; }).join('')+'</div>':'')+
+    (sinPagos()?'':'<div class="fila pqx-f"><span>Apuntar su primer pago<small class="fila-s">Si ya te ha pagado. Su plan queda al día desde hoy.</small></span><button class="sw'+(E.pago?' on':'')+'" data-a="pqTog" data-v="pago" aria-pressed="'+E.pago+'" aria-label="Apuntar su primer pago"><i></i></button></div>')+
+    (E.pago&&!sinPagos()?'<label class="f">Importe (€)<input id="pq-i" inputmode="decimal" data-v29="pqImp" value="'+esc(E.importe)+'" placeholder="0"></label><div class="lab">Forma de pago</div><div class="tipos">'+Object.keys(METODO_L).filter(function(k){ return k!=='online'; }).map(function(k){ return '<button class="'+(E.metodo===k?'on':'')+'" data-a="pqMet" data-v="'+k+'">'+METODO_L[k]+'</button>'; }).join('')+'</div>':'')+
     '<button class="btn mt" data-a="pagQPasarOk">Pasar a cliente</button><button class="btn sec mt" data-a="cerrarModal">Cancelar</button>'); }
 CH.pqPlan=function(t){ var E=CO.pqEd, p=(CO.pag.planes||[]).filter(function(z){ return z.id===t.value; })[0]; E.plan_id=t.value; if(p) E.importe=String(p.precio).replace('.',','); pagQModal(); };
 A.pqTog=function(el){ var E=CO.pqEd, k=el.dataset.v; if(el.disabled) return; E[k]=!E[k]; pagQModal(); };
@@ -26293,8 +26311,8 @@ A.pagQPasarOk=function(el){ var E=CO.pqEd; if(el.disabled) return;
     toast('Ya es cliente'+(r.acceso?' y le hemos mandado su acceso':'')+(r.pago?' · pago apuntado':'')+(r.errAcceso?' · el acceso no se ha podido mandar: hazlo desde su ficha':''),r.errAcceso?'err':'ok');
     return cargarLista(false).then(function(){ return abrirClienta(r.id,r.acceso?'seguimiento':'enlace'); }); },function(e){ el.disabled=false; toast(limpiaErr(e),'err'); }); };
 A.pagQBorrar=function(el){ var id=el.dataset.id; confirmar('¿Borrar este cuestionario? No se puede deshacer.','Borrar',function(){ cargando(api('coachPaginaCuestBorrar',CO.pin,id)).then(function(r){ CO.pag.cuests=r.cuests; cerrarModal(); var b=document.getElementById('pag-llega'); if(b) b.outerHTML=pagLlegaHtml(); toast('Borrado'); },function(e){ toast(limpiaErr(e),'err'); }); }); };
-A.sdPagos=function(){ siCambiosOk(function(){ CO.pagVolver=null; cargarPagos(true); }); };
-A.mnPagos=function(){ cerrarModal(); CO.pagVolver=null; cargarPagos(true); };
+A.sdPagos=function(){ if(sinPagos()) return; siCambiosOk(function(){ CO.pagVolver=null; cargarPagos(true); }); };
+A.mnPagos=function(){ if(sinPagos()) return cerrarModal(); cerrarModal(); CO.pagVolver=null; cargarPagos(true); };
 function cargarPagos(arriba){
   var pon=function(r){ CO.pg=r; CO.planes=r.planes; CO.vista='pagos'; CO.pgF=CO.pgF||{t:'res',f:'',q:'',mes:'',m:''}; pintarPagos(arriba); };
   if(CO.pg){ pon(CO.pg); refrescarPagos(); return Promise.resolve(); }      // v30: al momento, y se actualiza por detrás
@@ -26868,6 +26886,13 @@ function pantallaAcc(cuerpo,sub,foto){ cerrarModal(); app.innerHTML=(foto?'<div 
 /* v53.4.280 · en79 (5 dic 2026; Javier: opción A, la entrada única de la app del iPhone): en la app del iPhone (?app=ios), «Volver al inicio»
    en las pantallas de entrar (cliente y entrenador) lleva a la entrada: «Entreno por mi cuenta», «Tengo entrenador» o «Soy entrenador». En la web, nada cambia */
 function enAppIOS(){ return /[?&]app=ios(&|$)/.test(location.search); }
+/* v53.4.281 · pg81 (5 dic 2026; Javier, 19:17: «ok»; Apple, norma 3.1.1): en la app del iPhone, la app de clientes no ofrece pagar ni renovar
+   (sin «Renovar», sin precios ni «Pagar ahora», sin «Tus pagos») y no invita a pagar fuera: solo informa (versión estricta, 6 dic). En la web, igual que siempre. */
+var PG81_ON=true; function sinPagos(){ return PG81_ON&&(enAppIOS()||pg81Nativa()); }
+function pg81Nativa(){ try{ return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(!Capacitor.getPlatform||Capacitor.getPlatform()==='ios')); }catch(e){ return false; } }
+/* pg81 · el panel del entrenador en la app del iPhone (Javier, 6 dic, 18:20: «Esconderlo en el iPhone»): sin Pagos, Tu negocio, Tu página ni Página de inicio;
+   en la ficha, sin la pestaña Pagos; sin «Apuntar su primer pago» al pasar a cliente. En la web, todo igual. */
+try{ if(sinPagos()) document.documentElement.classList.add('pg81'); }catch(e){}
 A.entIni=function(){ try{ var p=new URLSearchParams(location.search); p.delete('coach'); p.set('ent','elegir'); top.location.href='/?'+p.toString(); }catch(e){} };
 function pantallaEntrar(cuerpo,sub){ pantallaAcc(cuerpo+(enAppIOS()?'<button class="link en79-ini" data-a="entIni">Volver al inicio</button>':''),sub,true); }
 function reglasPass(){ return '<p class="muted sm pw-r">Mínimo 10 caracteres, con letras y números. Mejor una frase que puedas recordar, como <i>Mi perra Luna 2026</i>.</p>'; }
