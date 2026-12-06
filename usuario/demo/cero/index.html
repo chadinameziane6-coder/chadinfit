@@ -7248,7 +7248,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.167';
+var YO_V = 'yo-1.168';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -21577,7 +21577,7 @@ setTimeout(function () { if (!av85On() || !av85P()) return; av85Oir(); av85Estad
    Solo hace algo dentro de la app de iPhone que trae MoodonCrono (app-tiendas, SceneDelegate.swift). En el navegador y en Android, nada.
    No cambia nada de la pantalla: cada segundo mira el entreno en curso y, solo si algo ha cambiado (empezar, otra serie, un descanso,
    pausa, terminar), se lo pasa al iPhone. Los relojes los cuenta el iPhone. Solo va el nombre de la rutina, el ejercicio y la serie. */
-var LV88 = { on: false, sig: '', vuelo: false, limpio: false, fallos: 0, quitado: false };
+var LV88 = { on: false, sig: '', vuelo: false, limpio: false, fallos: 0, quitado: false, rsig: '', recEn: 0, rlimpio: false };
 function lv88P() { try { var C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.MoodonCrono || null; } catch (e) { return null; } }
 
 // la próxima serie de un ejercicio de fuerza: { n: 3, de: 4, txt: '60 kg × 8' }
@@ -21609,9 +21609,33 @@ function lv88Estado() {
   };
 }
 
+/* yo-1.168 · 6 dic 2026, 23:12 (Javier: «cuando dejas un entrenamiento a medias o se te ha olvidado cerrarlo, que la app te avise… acuérdate
+   de cerrar tu entrenamiento… para que lleguen a la pantalla final, que es compartir el entreno»): con un entreno en curso, el iPhone tiene
+   guardado un aviso para dentro de 1 hora; cada cambio (una serie, un descanso, pausa…) lo vuelve a poner a 1 hora. Si se olvida, a la hora
+   le llega «¿Has terminado de entrenar?» con sonido; al tocarlo, la app abre su entreno. Al terminar o descartar, se quita. No depende de
+   las «Actividades en directo» (MoodonCrono.recordar / olvidar; con la app de antes, nada). */
+var LV88_REC = 60 * 60000;
+function lv88Rec(P, o) {
+  if (typeof P.recordar !== 'function' || typeof P.olvidar !== 'function') return;
+  if (!o) {
+    if (LV88.recEn || !LV88.rlimpio) { LV88.recEn = 0; LV88.rsig = ''; LV88.rlimpio = true; try { P.olvidar({ id: 'entreno' }).catch(function () { }); } catch (er) { } }
+    return;
+  }
+  var sig = JSON.stringify(o); if (sig === LV88.rsig) return;
+  LV88.rsig = sig; LV88.rlimpio = true; LV88.recEn = Date.now() + LV88_REC;
+  try { P.recordar({ id: 'entreno', en: LV88.recEn, titulo: '¿Has terminado de entrenar?', texto: 'Cierra tu entreno para guardarlo y compartirlo.' }).catch(function () { }); } catch (er) { }
+}
+// al volver a la app después del aviso (al tocarlo): directo a su entreno, para terminarlo y compartirlo; y otra hora de margen
+function lv88Vuelve() {
+  if (!LV88.recEn || Date.now() < LV88.recEn - 1000 || !S.ses) return;
+  LV88.recEn = 0; LV88.rsig = '';
+  try { if (typeof A.abrirSes === 'function') A.abrirSes(); } catch (er) { }
+}
 function lv88Sync() {
-  var P = lv88P(); if (!P || !v35('lv88') || LV88.vuelo || LV88.fallos > 3) return;
+  var P = lv88P(); if (!P || !v35('lv88')) return;
   var o = lv88Estado();
+  lv88Rec(P, o);
+  if (LV88.vuelo || LV88.fallos > 3) return;
   if (!o) {
     if (LV88.on || LV88.quitado || !LV88.limpio) {      // al terminar (o al abrir la app sin entreno): se quita el de antes y su aviso, si quedó alguno
       LV88.on = false; LV88.sig = ''; LV88.limpio = true; LV88.quitado = false;
@@ -21633,7 +21657,7 @@ function lv88Sync() {
 }
 setInterval(lv88Sync, 1000);
 // al volver a la app: lo que haya cambiado fuera (p. ej. se acabó el descanso), al momento
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { LV88.fallos = Math.min(LV88.fallos, 3); setTimeout(lv88Sync, 300); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { LV88.fallos = Math.min(LV88.fallos, 3); lv88Vuelve(); setTimeout(lv88Sync, 300); } });
 
 arrancar();
 </script>
