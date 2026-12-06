@@ -6191,6 +6191,11 @@ var DL = {lun:'L',mar:'M',mie:'X',jue:'J',vie:'V',sab:'S',dom:'D'};
 var DLARGO = {lun:'lunes',mar:'martes',mie:'miércoles',jue:'jueves',vie:'viernes',sab:'sábado',dom:'domingo'};
 var MAG = '#111111';
 var APP_V = 'v53.4.277';
+/* v53.4.286 (7 dic 2026, Javier: «que la app de cliente entrenador también aparezca con la versión 1.1»): lo que se ve al final de
+   Perfil, Progreso y el panel es la versión de la tienda (la misma que /usuario, YO_VER_PUB). APP_V sigue por dentro (avisos de versión
+   y el mensaje de Ayuda, para saber qué código tiene cada uno). */
+var APP_VER_PUB = '1.1';
+function verPubTxt(){ return 'MOOD ON · Versión '+APP_VER_PUB; }
 /* v53.4.185 (21 nov 2026, Miguel por Javier: los mensajes del cliente salían vacíos en el chat del entrenador): el chat del botón «Chat»
    (#mchat) compartía la clase .mc con la tarjeta negra de macros y heredaba su letra blanca y su relleno: ahora color y padding propios. */
 /* v53.4.184 (21 nov 2026) · app de iPhone: nada debajo de la hora, el wifi y la batería (Javier: «para toda la app en general»).
@@ -13459,7 +13464,7 @@ function vProgreso(){
   if(sub==='met') h+=met;
   else h+='<div class="kpis">'+kpi(d.sesiones.length,'Entrenos totales',s30+' en los últimos 30 días')+kpi(recs,'Récords conseguidos')+'</div>'+histCard(CL,false)+ejercicioCard(d.series,CL,false)+(d.logros?logrosCard():'')+
     (vol?'<p class="muted sm center">Has movido '+fN(vol,0)+' kg en total. ¡Sigue así!</p>':'');
-  return h+'<p class="muted sm center" style="opacity:.6">MOOD ON · '+APP_V+'</p>';
+  return h+'<p class="muted sm center" style="opacity:.6">'+verPubTxt()+'</p>';
 }
 A.progSub=function(el){ var v=el.dataset.v; if(CL.pSub===v) return; CL.pSub=v; LS.set('moodon_prog_sub',v); CL.keep=true; pintarCl();
   var t=document.querySelector('.pf-pt'); if(t&&t.getBoundingClientRect().top<0) t.scrollIntoView({block:'start'}); };
@@ -15212,7 +15217,7 @@ function pintarLista(){
   CO.vista='lista';
   var anc=vistaAncha(), t=totNoLeidos();
   app.innerHTML=(anc?'':'<header class="top top-home">'+logoHtml('top')+'<div class="row top-acc"><button class="ico-r" data-a="verClientes" aria-label="Clientes">'+ic('clientes')+'</button><button class="ico-r" data-a="verAgenda" aria-label="Calendario">'+ic('cal')+'</button><button class="ico-r mc-hb" data-a="sdRev" aria-label="Revisiones">'+ic('rev')+(semPendN()?'<b class="dot-n">'+semPendN()+'</b>':'')+'</button><button class="ico-r mc-hb" data-a="verChats" aria-label="Chat">'+ic('nota')+(t?'<b class="dot-n">'+t+'</b>':'')+'</button><button class="ico-r" data-a="menuCo" aria-label="Más opciones">'+ic('lista')+novDot()+'</button></div></header>')+
-    '<main class="wrap coachw hm">'+novBanner()+inicioHtml()+'<p class="muted sm center ver-app">MOOD ON · '+APP_V+'</p></main>';
+    '<main class="wrap coachw hm">'+novBanner()+inicioHtml()+'<p class="muted sm center ver-app">'+verPubTxt()+'</p></main>';
   window.scrollTo(0,0);
 }
 /* móvil: lo que antes iba en la cabecera */
@@ -21247,7 +21252,7 @@ function ladoHtml(){
     (sinPagos()?'':it('sdPagos','euro','Pagos',v==='pagos'))+(sinPagos()?'':it('sdPagina','enlace','Tu página',v==='pagina'))+it('sdNov','nuevo','Novedades',false,novDot())+it('sdSug','idea','Feedback',v==='sug',CO.sugNuevas?'<b class="dot-n" aria-label="'+CO.sugNuevas+' nuevas">'+CO.sugNuevas+'</b>':'')+'<div class="sd-bk"><div class="sd-bk-h">Tu biblioteca</div>'+it('sdBanco','lista','Banco de ejercicios',v==='banco')+it('sdRutBib','modelo','Banco de rutinas',v==='rutbib'||(v==='clienta'&&!!CO.md&&!CO.cid))+it('sdBancoDie','dieta','Banco de dietas',v==='bancodie')+it('sdNutri','dieta','Alimentos y recetas',v==='nutri')+'</div>'+      // v53.4.43: los bancos, juntos y resaltados (opción C de Javier)
 (CO.casa?it('sdPrueba','ojo','Modo prueba',v==='prueba'):'')+it('sdAyuda','ayuda','Ayuda',v==='ayuda',CO.ayudaNuevas?'<b class="dot-n" aria-label="'+CO.ayudaNuevas+(CO.ayudaNuevas===1?' respuesta nueva':' respuestas nuevas')+'">'+CO.ayudaNuevas+'</b>':'')+'</nav>'+
     '<button class="sd-i sd-nueva" data-a="nuevaClienta">'+ic('mas')+'<span>Nuevo cliente</span></button>'+(CO.vista==='semana'?rvGuiaLado():'')+
-    '<div class="sd-pie">'+(CO.casa===false?'<button class="sd-i" data-a="coLogo">'+ic('foto')+'<span>Tu logo</span>'+(CO.logoV?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="pushCo">'+ic('campana')+'<span>Avisos</span>'+(pushNuevo(PUSH.est)?'<b class="sd-new">Nuevo</b>':'')+'</button>'+'<button class="sd-i" data-a="segCfg">'+ic('candado')+'<span>Seguridad y acceso</span>'+(CO.seg&&CO.seg.conPass?'':'<b class="sd-new">Revisar</b>')+'</button>'+(CO.casa!==false&&!sinPagos()?'<button class="sd-i" data-a="appCfg">'+ic('enlace')+'<span>Página de inicio</span>'+(CO.appUrl?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="vistaMovil">'+ic('movil')+'<span>Vista móvil</span></button><button class="sd-i" data-a="salirCoach">'+ic('atras')+'<span>Salir</span></button><small>MOOD ON · '+APP_V+'</small></div>';
+    '<div class="sd-pie">'+(CO.casa===false?'<button class="sd-i" data-a="coLogo">'+ic('foto')+'<span>Tu logo</span>'+(CO.logoV?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="pushCo">'+ic('campana')+'<span>Avisos</span>'+(pushNuevo(PUSH.est)?'<b class="sd-new">Nuevo</b>':'')+'</button>'+'<button class="sd-i" data-a="segCfg">'+ic('candado')+'<span>Seguridad y acceso</span>'+(CO.seg&&CO.seg.conPass?'':'<b class="sd-new">Revisar</b>')+'</button>'+(CO.casa!==false&&!sinPagos()?'<button class="sd-i" data-a="appCfg">'+ic('enlace')+'<span>Página de inicio</span>'+(CO.appUrl?'':'<b class="sd-new">Nuevo</b>')+'</button>':'')+'<button class="sd-i" data-a="vistaMovil">'+ic('movil')+'<span>Vista móvil</span></button><button class="sd-i" data-a="salirCoach">'+ic('atras')+'<span>Salir</span></button><small>'+verPubTxt()+'</small></div>';
 }
 /* v53.4.116 · menú lateral del diseño D (v53.4.117: todos los entrenadores; «Modo prueba» y «Página de inicio», solo la nº 1; «Tu logo», los demás): lo del día a día arriba; tu biblioteca; tus clientes con un punto de color
    (rojo atrasado, ámbar pendiente, verde al día) y sus mensajes sin leer; y abajo un solo botón «Cuenta y ajustes»
@@ -21274,7 +21279,7 @@ function ladoHtml2(act,v,urg,it){
     it('sdSug','idea','Feedback',v==='sug',CO.sugNuevas?'<b class="dot-n" aria-label="'+CO.sugNuevas+' nuevas">'+CO.sugNuevas+'</b>':'')+
     it('sdAyuda','ayuda','Ayuda',v==='ayuda',CO.ayudaNuevas?'<b class="dot-n" aria-label="'+CO.ayudaNuevas+(CO.ayudaNuevas===1?' respuesta nueva':' respuestas nuevas')+'">'+CO.ayudaNuevas+'</b>':'')+
     '<div class="sd-cmx"></div>'+it('salirCoach','salir','Salir').replace('class="sd-i"','class="sd-i sd-out"')+
-    '<small>MOOD ON · '+APP_V+'</small></div>';
+    '<small>'+verPubTxt()+'</small></div>';
   return '<div class="sd-b">'+logoHtml('side','Panel de coach')+'</div>'+demoLado()+
     '<nav class="sd-n">'+it('sdInicio','inicio','Inicio',v==='lista',urg?'<b class="cnt">'+urg+'</b>':'')+it('sdClientes','clientes','Clientes',v==='clientes'||v==='clienta'&&!!CO.cid,(CO.lista||[]).length?'<span class="sd-num">'+(CO.lista||[]).length+'</span>':'')+it('sdCal','cal','Calendario',v==='agenda')+it('sdRev','rev','Revisiones',v==='semana',semPendN()?'<b class="cnt">'+semPendN()+'</b>':'')+
     '<div class="sd-chw">'+it('verChats','nota','Chat',v==='chats',(totNoLeidos()?'<b class="dot-n" aria-label="'+totNoLeidos()+' sin leer">'+totNoLeidos()+'</b>':''))+(v==='chats'?'':'<button class="sd-tgb" data-a="sdChat" aria-expanded="'+sdChatAb()+'" aria-label="'+(sdChatAb()?'Ocultar':'Ver')+' los chats en el menú">'+ic('flecha','sd-tg'+(sdChatAb()?' ab':''))+'</button>')+'</div>'+
@@ -25578,7 +25583,7 @@ function vPerfil(){
   return '<div class="saludo pf-cab"><div class="pf-avw"><button class="pf-av'+(ft?' ft':'')+'" data-a="'+(ft?'pfVer':'pfFoto')+'" aria-label="'+(ft?'Ver tu foto en grande':'Tu foto de perfil')+'">'+(ft?'<img src="'+esc(ft)+'" alt="">':esc(iniciales(nom)||'·'))+'</button><button class="pf-avb" data-a="pfFoto" aria-label="Cambiar tu foto">'+ic('foto')+'</button></div><div><h1>'+esc(nom||'Tu perfil')+'</h1><div class="muted">Tu plan, tu feedback y tu privacidad</div></div></div>'+
     (planClCard()||'<div class="card"><div class="card-t">'+ic('euro')+'Tu plan</div><p class="muted sm">Cuando tu coach registre tu plan, aquí verás cuándo empieza, cuándo vence y tus pagos.</p></div>')+
     pfAjHtml()+      // v53.4.141: lo demás, recogido en «Ajustes» (cada apartado se abre al tocarlo)
-    '<div class="pf-pie">'+salirBtn()+borrarCuentaBtn()+'</div><p class="muted sm center" style="opacity:.6">MOOD ON · '+APP_V+'</p>';
+    '<div class="pf-pie">'+salirBtn()+borrarCuentaBtn()+'</div><p class="muted sm center" style="opacity:.6">'+verPubTxt()+'</p>';
 }
 /* v53.4.141 (Javier, «Fallos a corregir» 7: «la pestaña de perfil cliente no puede venir más limpia? Lo de pagos vale pero el resto más
    cerrado y si quiere modificar ajustes le da y ya sale todo»): su plan y sus pagos, a la vista; el feedback, el descanso, los avisos,
