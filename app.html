@@ -9230,7 +9230,9 @@ setInterval(function(){ var e=document.getElementById('ecb-s'); if(e) e.textCont
    (app-tiendas, SceneDelegate.swift); en el navegador, nada. No cambia ninguna pantalla: cada segundo mira el entreno en curso y, solo si algo cambia
    (empezar, otra serie, un descanso, +15 s, pausa, terminar), se lo pasa al iPhone. Solo va la rutina, el ejercicio, la serie y las horas. */
 var LVC={on:false,sig:'',vuelo:false,limpio:false,fallos:0,quitado:false,rsig:'',recEn:0,rlimpio:false}, LVC_REC=60*60000;
-function lvcP(){ try{ var C=window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.MoodonCrono||null; }catch(e){ return null; } }
+/* v53.4.287 (7 dic 2026, Javier, probándolo en su iPhone: «no me sale el segundo plano, el cronómetro, si salgo de la app»): en la app del iPhone
+   la app de clientes va dentro del marco de index.html y Capacitor está fuera, en la ventana de arriba (como los avisos: pushW()). */
+function lvcP(){ try{ var C=pushW().Capacitor||window.Capacitor; return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.MoodonCrono||null; }catch(e){ return null; } }
 function lvcEstado(){
   var dr=CL.dr; if(BOOT.mode!=='clienta'||!dr||dr.edit||!dr.t0||String(dr.fecha||hoyStr())<hoyStr()) return null;
   var e=null; try{ e=dr.ej.filter(function(x,i){ return uIni(i)===dr.uab; })[0]; }catch(x){}
