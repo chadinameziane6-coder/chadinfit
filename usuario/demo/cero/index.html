@@ -7301,7 +7301,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.169';
+var YO_V = 'yo-1.170';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -21843,8 +21843,30 @@ function lv88Vuelve() {
   LV88.recEn = 0; LV88.rsig = '';
   try { if (typeof A.abrirSes === 'function') A.abrirSes(); } catch (er) { }
 }
+/* yo-1.170 · 7 dic 2026 (Javier, 17:34: «que se pudieran ampliar ahí los segundos de descanso o reducir, sin la necesidad de entrar a la app»;
+   17:40: «nos gusta la 2 y la 4»): en la app del iPhone 1.1, la pantalla bloqueada y la isla dinámica traen −15 s / +15 s / Saltar. El iPhone
+   cambia su reloj y el aviso al momento y lo deja apuntado (MoodonCrono.ajuste() → {base, hasta, accion}): al volver a la app (o con su evento
+   «ajuste»), la web pone su descanso igual que si los hubiera tocado aquí. Solo si es el mismo descanso (base = su hora de antes). */
+function lv88Ajuste(a) {
+  if (!a || !(+a.base) || !S.ses || typeof DESC === 'undefined') return false;
+  var R = +DESC.fin || 0; if (!R || Math.abs(R - (+a.base)) > 1500) return false;
+  var h = +a.hasta || 0; if (h <= Date.now() + 500) { A.descFin(); return true; }
+  var f0 = DESC.fin; DESC.fin = h; if (typeof CTA !== 'undefined' && CTA.auto && CTA.auto.fin === f0) CTA.auto.fin = DESC.fin;
+  DESC.tot = Math.max(DESC.tot, Math.round((DESC.fin - Date.now()) / 1000)); pintaDescanso(); return true;
+}
+function lv88LeerAj() {
+  var P = lv88P(); if (!P || typeof P.ajuste !== 'function' || !v35('lv88')) { LV88.espAj = 0; return; }
+  LV88.espAj = Date.now() + 1500;      // mientras llega, no se le manda al iPhone lo de antes
+  var fin = function () { LV88.espAj = 0; lv88Sync(); };
+  try { Promise.resolve(P.ajuste()).then(function (r) { try { if (r && r.ajuste) lv88Ajuste(r.ajuste); } catch (er) { } fin(); }, fin); } catch (er) { fin(); }
+}
+function lv88Escuchar(P) {
+  if (LV88.esc || typeof P.addListener !== 'function') return; LV88.esc = true;
+  try { P.addListener('ajuste', function () { lv88LeerAj(); }); } catch (er) { }
+}
 function lv88Sync() {
   var P = lv88P(); if (!P || !v35('lv88')) return;
+  lv88Escuchar(P); if (LV88.espAj && Date.now() < LV88.espAj) return;
   var o = lv88Estado();
   lv88Rec(P, o);
   if (LV88.vuelo || LV88.fallos > 3) return;
@@ -21869,7 +21891,7 @@ function lv88Sync() {
 }
 setInterval(lv88Sync, 1000);
 // al volver a la app: lo que haya cambiado fuera (p. ej. se acabó el descanso), al momento
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { LV88.fallos = Math.min(LV88.fallos, 3); lv88Vuelve(); setTimeout(lv88Sync, 300); } });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { LV88.fallos = Math.min(LV88.fallos, 3); lv88LeerAj(); lv88Vuelve(); setTimeout(lv88Sync, 300); } });
 
 arrancar();
 </script>

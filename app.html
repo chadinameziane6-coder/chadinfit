@@ -9251,8 +9251,29 @@ function lvcRec(P,o){
   LVC.rsig=sig; LVC.rlimpio=true; LVC.recEn=Date.now()+LVC_REC;
   try{ P.recordar({id:'entreno',en:LVC.recEn,titulo:'¿Has terminado de entrenar?',texto:'Cierra tu entreno para guardarlo y compartirlo.'}).catch(function(){}); }catch(er){}
 }
+/* v53.4.288 (7 dic 2026, Javier, 17:34: «que se pudieran ampliar ahí los segundos de descanso o reducir, sin la necesidad de entrar a la app»;
+   17:40: «nos gusta la 2 y la 4»): en la app del iPhone 1.1, la pantalla bloqueada y la isla dinámica traen −15 s / +15 s / Saltar. El iPhone cambia
+   su reloj y el aviso al momento y lo deja apuntado (MoodonCrono.ajuste() → {base, hasta, accion}): al volver a la app (o con su evento «ajuste»),
+   la web pone su descanso igual que si los hubiera tocado aquí (+15 s / Saltar). Solo si es el mismo descanso (base = su hora de antes). */
+function lvcAjuste(a){
+  if(!a||!(+a.base)||BOOT.mode!=='clienta'||!CL.dr) return false;
+  var R=+CL.restFin||0; if(!R||Math.abs(R-(+a.base))>1500) return false;
+  var h=+a.hasta||0; if(h<=Date.now()+500){ A.restFin(); return true; }
+  var ca=CL.ctaAuto&&CL.ctaAuto.fin===CL.restFin; CL.restFin=h; if(ca) CL.ctaAuto.fin=CL.restFin; CL.restAv=false; restCancelar(); mostrarRest(); return true;
+}
+function lvcLeerAj(){
+  var P=lvcP(); if(!P||typeof P.ajuste!=='function'){ LVC.espAj=0; return; }
+  LVC.espAj=Date.now()+1500;      // mientras llega, no se le manda al iPhone lo de antes
+  var fin=function(){ LVC.espAj=0; lvcSync(); };
+  try{ Promise.resolve(P.ajuste()).then(function(r){ try{ if(r&&r.ajuste) lvcAjuste(r.ajuste); }catch(er){} fin(); },fin); }catch(er){ fin(); }
+}
+function lvcEscuchar(P){
+  if(LVC.esc||typeof P.addListener!=='function') return; LVC.esc=true;
+  try{ P.addListener('ajuste',function(){ lvcLeerAj(); }); }catch(er){}
+}
 function lvcSync(){
   var P=lvcP(); if(!P) return;
+  lvcEscuchar(P); if(LVC.espAj&&Date.now()<LVC.espAj) return;
   var o=lvcEstado(); lvcRec(P,o);
   if(LVC.vuelo||LVC.fallos>3) return;
   if(!o){ if(LVC.on||LVC.quitado||!LVC.limpio){ LVC.on=false; LVC.sig=''; LVC.limpio=true; LVC.quitado=false; try{ P.terminar().catch(function(){}); }catch(er){} } return; }
@@ -9266,7 +9287,7 @@ function lvcSync(){
     LVC.on=false; LVC.sig=''; LVC.quitado=true; },function(){ LVC.vuelo=false; LVC.fallos++; });
 }
 setInterval(lvcSync,1000);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) return; LVC.fallos=Math.min(LVC.fallos,3);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) return; LVC.fallos=Math.min(LVC.fallos,3); lvcLeerAj();
   if(LVC.recEn&&Date.now()>=LVC.recEn-1000&&CL.dr&&BOOT.mode==='clienta'){ LVC.recEn=0; LVC.rsig=''; try{ if(typeof A.continuar==='function') A.continuar(); }catch(er){} }      // al tocar el aviso: a su entreno
   setTimeout(lvcSync,300); });
 function topComCl(){
