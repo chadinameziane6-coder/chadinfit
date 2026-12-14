@@ -3044,7 +3044,7 @@ input[type=radio]:focus-visible{outline:2px solid #111;outline-offset:2px}input[
 
 /* ===== v31 ===== */
 /* plan vencido: pantalla de renovar */
-.blq-c{text-align:left}.blq-ic{width:52px;height:52px;border-radius:16px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin-bottom:10px}.blq-ic .ic{margin:0;width:26px;height:26px}
+.blq-sal{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:14px}.blq-sal .link{margin:0}.blq-c{text-align:left}.blq-ic{width:52px;height:52px;border-radius:16px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin-bottom:10px}.blq-ic .ic{margin:0;width:26px;height:26px}
 .blq-c h2{font-size:22px;line-height:1.25;margin:0 0 8px}.blq-pl{margin-top:12px}.blq-seg{margin:8px 0 0}
 .pago-ok .big-ok{color:var(--ok)}
 /* renovar (coach): no renueva, sin acceso y días extra */
@@ -24369,7 +24369,7 @@ function vBloqueo(){
   if(sinPagos()) return '<div class="login blq">'+logoHtml('big')+'<div class="card blq-c">'+      // pg81: en la app del iPhone, sin precios ni pagar
     '<div class="blq-ic">'+ic('candado')+'</div><h2>'+(nombre?'Hola, '+esc(nombre)+'. ':'')+'Tu plan terminó el '+esc(fLarga(B.hasta||p.hasta).toLowerCase())+'</h2>'+
     '<p class="muted">Todo lo que has hecho sigue guardado: entrenos, medidas, fotos y tu dieta. Cuando tu plan vuelva a estar activo, lo tendrás todo como lo dejaste.</p>'+
-    '</div><button class="link mt" data-a="clSalir">Cerrar sesión</button></div>';
+    '</div><p class="blq-sal"><button class="link" data-a="clSalir">Cerrar sesión</button><button class="link" data-a="borrarCuentaCl">Borrar mi cuenta</button></p></div>';      // bc14 (14 dic, Apple 5.1.1(v)): borrar la cuenta también con el plan terminado
   var h='<div class="login blq">'+logoHtml('big')+'<div class="card blq-c">'+
     '<div class="blq-ic">'+ic('candado')+'</div><h2>'+(nombre?'Hola, '+esc(nombre)+'. ':'')+'Tu plan terminó el '+esc(fLarga(B.hasta||p.hasta).toLowerCase())+'</h2>'+
     '<p class="muted">Para seguir con tus entrenos, tu dieta y el chat con tu coach, renueva tu plan. Todo lo que has hecho sigue guardado: en cuanto renueves, lo tienes de vuelta.</p>';
@@ -24379,7 +24379,7 @@ function vBloqueo(){
   h+='<button class="btn '+(B.pagoOnline&&L.length?'sec':'')+' mt" data-a="blqPedir">'+(B.pagoOnline&&L.length?'Prefiero pagar de otra forma':'Quiero renovar')+'</button>'+
     '<button class="btn sec mt6" data-a="blqPagado">Ya he pagado: avisar a mi coach</button>'+
     (p.instr?'<div class="nota sm mt"><b>Cómo pagar</b><br>'+br(p.instr)+'</div>':'')+
-    '</div><button class="link mt" data-a="clSalir">Cerrar sesión</button></div>';
+    '</div><p class="blq-sal"><button class="link" data-a="clSalir">Cerrar sesión</button><button class="link" data-a="borrarCuentaCl">Borrar mi cuenta</button></p></div>';      // bc14 (14 dic, Apple 5.1.1(v)): borrar la cuenta también con el plan terminado
   return h;
 }
 CH.blqSel=function(t){ CL.blqSel=t.value; var b=document.getElementById('blq-pagar'); if(b) b.dataset.id=t.value; };

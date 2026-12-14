@@ -6041,6 +6041,20 @@ html[data-tema="oscuro"] .pe71-ops .pe71-o.on{background:var(--card)}
 .su86-links>*+*:before{content:"·";display:inline-block;margin-right:8px;color:var(--tx3);text-decoration:none}
 @media (max-width:340px){.su86-links{column-gap:6px}.su86-links .link,.su86-links a{font-size:11.5px}.su86-links>*+*:before{margin-right:6px}
   .su86-pill{font-size:11px;padding:0 9px;gap:5px}.su86-p small{font-size:10.5px}}
+/* fu14 · 14 dic 2026: fuentes de la información de salud y aviso de la ventana fértil */
+.fu14-av{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--suave);font-size:12.5px;line-height:1.4;color:var(--tx2);text-align:left}
+.fu14-av .ic{flex:none;margin-top:1px;color:var(--tx3)}
+.fu14-l{display:flex;flex-direction:column;margin:8px 0 4px}
+.fu14-i{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--borde);color:var(--tx);text-decoration:none}
+.fu14-i:first-child{border-top:0}
+.fu14-i span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.fu14-i b{font-size:13.5px;font-weight:600;line-height:1.3}
+.fu14-i small{font-size:12px;color:var(--tx3);line-height:1.3}
+.fu14-i .ic{flex:none;color:var(--tx3)}
+.fu14-b{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px}
+/* bc14 · 14 dic 2026: «Cerrar sesión · Borrar mi cuenta» en la pantalla de la suscripción */
+.su86-cta{display:flex;justify-content:center;align-items:center;gap:18px;margin:-6px 0 0}
+.su86-cta .su86-salir{margin-top:0}
 
 </style>
 </head>
@@ -6756,7 +6770,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.170';
+var YO_V = 'yo-1.171';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -13169,7 +13183,7 @@ function znNom(z) { var m = /Z(\d)(?:-Z?(\d))?/.exec(z || ''); if (!m || !ZN[+m[
 A.zonasInfo = function () {
   hoja('<h2>Las zonas de carrera</h2><p class="mut sm">Cuánto aprietas, de Z0 a Z6. El esfuerzo va de 0 a 10 (RPE). Si no llevas pulsómetro, guíate por cómo hablas.</p><div class="zn-t">' +
     ZN.map(function (z, i) { return '<div class="zn-f"><b class="zn-n" style="--c:' + ZN_C[i] + '">Z' + i + '</b><span><b>' + z[0] + ' <em>RPE ' + z[2] + '</em></b><small>' + z[1] + '. ' + z[4] + '.</small><small class="zn-x">' + z[3] + '</small></span></div>'; }).join('') + '</div>' +
-    '<p class="mut sm">La mayor parte de la semana va en Z0-Z1; una o dos sesiones, en Z2-Z3; lo demás, poco y con buena recuperación.</p><button class="btn" data-a="cerrarHoja">Entendido</button>'); };
+    '<p class="mut sm">La mayor parte de la semana va en Z0-Z1; una o dos sesiones, en Z2-Z3; lo demás, poco y con buena recuperación.</p><b class="sm">Fuentes</b>' + fuLista('zonas') + '<button class="btn" data-a="cerrarHoja">Entendido</button>'); };      // fu14 (14 dic): fuentes
 function trSeg(v, u) {      // «1:30» → 90 · «45 s» → 45 · «2 min» → 120 · «1,5 min» → 90
   v = String(v || '').trim(); var m = /^(\d+):(\d{2})$/.exec(v); if (m) return +m[1] * 60 + +m[2];
   var n = parseFloat(v.replace(',', '.')); if (!(n > 0)) return 0; return Math.round(/^s/.test(u || '') ? n : n * 60);
@@ -16462,7 +16476,7 @@ VISTAS.ncalc = function () {
   h += '</section>';
   if (r) {
     h += '<section class="card n-obj"><small>Tu objetivo</small><b class="n-kc">' + fmil(r.k) + '</b><small>kcal al día · ' + (c.obj === 'mant' ? 'mantener' : c.obj === 'def' ? 'perder grasa −' + c.pct + ' %' : 'ganar músculo +' + c.pct + ' %') + '</small>' +
-      '<div class="n-cuenta"><span>Gasto basal</span><b>' + fmil(r.geb) + '</b><span>× actividad ' + ACT_N[c.act][2] + '</span><b>× ' + fN(ACT_N[c.act][0], 3).replace(/0+$/, '') + '</b><span>Mantenimiento</span><b>' + fmil(r.get) + '</b>' + (c.obj !== 'mant' ? '<span>' + (c.obj === 'def' ? 'Déficit' : 'Superávit') + '</span><b>' + (c.obj === 'def' ? '−' : '+') + fmil(Math.abs(r.k - r.get)) + '</b>' : '') + '</div></section>';
+      '<div class="n-cuenta"><span>Gasto basal</span><b>' + fmil(r.geb) + '</b><span>× actividad ' + ACT_N[c.act][2] + '</span><b>× ' + fN(ACT_N[c.act][0], 3).replace(/0+$/, '') + '</b><span>Mantenimiento</span><b>' + fmil(r.get) + '</b>' + (c.obj !== 'mant' ? '<span>' + (c.obj === 'def' ? 'Déficit' : 'Superávit') + '</span><b>' + (c.obj === 'def' ? '−' : '+') + fmil(Math.abs(r.k - r.get)) + '</b>' : '') + '</div><button class="link fu14-b" data-a="fuentes" data-v="nutri">' + ic('info', 14, null, 2.2) + 'Cómo se calcula y fuentes</button></section>';      // fu14 (14 dic)
     var OP = [['mant', 0, 'Mantenimiento'], ['def', 10, 'Déficit −10 %'], ['def', 15, 'Déficit −15 %'], ['def', 20, 'Déficit −20 %'], ['sup', 5, 'Volumen +5 %'], ['sup', 10, 'Volumen +10 %'], ['sup', 15, 'Volumen +15 %']];
     if (pctOtro(c)) OP.push([c.obj, c.pct, (c.obj === 'def' ? 'Déficit −' : 'Volumen +') + c.pct + ' % (el tuyo)']);
     h += '<section class="card"><div class="card-h"><b>Comparar opciones</b><small class="mut">toca una para elegirla</small></div><div class="n-cmp"><span class="mut">Objetivo</span><span class="mut">Kcal/día</span><span class="mut">Hidratos</span>' +
@@ -17036,7 +17050,8 @@ VISTAS.ciclo = function () {
     '<p class="cy-t"><i class="cy-pt" style="background:' + col + '"></i>' + esc(CIC_T[C.f]) + '</p>' +
     '<div class="cy-ley">' + [['menstrual', 'Periodo'], ['folicular', 'Folicular'], ['fertil', 'Fértil'], ['lutea', 'Lútea'], ['premenstrual', 'Premenstrual']].map(function (x) { return '<span><i style="background:' + CIC_C[x[0]] + '"></i>' + x[1] + '</span>'; }).join('') + '</div>' +
     (C.f === 'menstrual' ? (C.reglaHoy ? '' : '<button class="btn-o" data-a="reglaNo">Hoy ya no tengo la regla</button>') : '<button class="' + (C.f === 'premenstrual' || C.f === 'largo' ? 'btn cy-btn' : 'btn-o cy-btn2') + '" data-a="reglaHoy">' + ic('gota', 16) + 'Me ha venido hoy</button>') +
-    '<small class="mut center">Próximo periodo, hacia el ' + esc(fCorta(C.prox)) + ' · tu ciclo dura unos ' + C.L + ' días</small></section>';
+    '<small class="mut center">Próximo periodo, hacia el ' + esc(fCorta(C.prox)) + ' · tu ciclo dura unos ' + C.L + ' días</small>' +
+    '<p class="fu14-av">' + ic('info', 14, null, 2.2) + '<span>Los días fértiles y tu próximo periodo son una <b>estimación</b> con tus fechas. No sirven para evitar ni para buscar un embarazo.</span></p></section>';      // fu14 (14 dic)
   h += ckHoyCard();
   var R = cicPat();
   h += '<section class="card"><div class="card-h"><b>Lo que dicen tus datos</b></div>';
@@ -17052,6 +17067,7 @@ VISTAS.ciclo = function () {
     for (var k = 1; k <= mx; k++) { var v = R.porDia[k] ? media(R.porDia[k]) : null; dd += '<span class="cy-d1' + (v == null ? ' v' : v <= Math.min(R.mE - 1.2, 5.5) ? ' lt' : v >= Math.max(R.mE + 1, 7.5) ? ' hi' : '') + (k === C.d ? ' hoy' : '') + '"><small>' + k + '</small><b>' + (v == null ? '' : fN(v, 0)) + '</b></span>'; }
     h += '<section class="card"><div class="card-h"><b>Tu energía, día a día del ciclo</b></div><div class="cy-dd">' + dd + '</div><div class="cy-ley sm"><span><i class="lt"></i>Sueles estar cansada</span><span><i class="hi"></i>Más on fire</span></div></section>';
   }
+  h += fuentesCard('ciclo');      // fu14 (14 dic): las fuentes, siempre a la vista
   return h + '<p class="cm-nunca">' + ic('escudo', 15) + '<span>Solo lo ves tú: ni tu coach ni la Comunidad. Puedes quitarlo y borrarlo cuando quieras en los ajustes de arriba.</span></p></div>';
 };
 
@@ -17157,6 +17173,26 @@ function cicHoja37() {
   hoja(h);
 }
 A.cicSw = function (el) { var c = S.perfil.cic; if (!c || !c.ult || !c.ok) { cerrarHoja(); return A.cicActivar(); } var si = el.getAttribute('aria-checked') !== 'true'; c.on = si ? 1 : 0; guardaPerfil(); toast(si ? 'Tu ciclo, activado' : 'Tu ciclo, en pausa', si ? 'ok' : ''); cicHoja37(); pintar(); };
+
+/* fu14 · 14 dic 2026 (Apple, norma 1.4.1: «la app da información de salud sin citar fuentes»; Javier, 15:03: «pero real, porque no lo hemos hecho bien»):
+   de dónde sale lo que dice la app de salud. Tu ciclo: tarjeta «Fuentes» siempre a la vista; el cálculo de calorías y las zonas de carrera: enlace a la misma lista */
+var FUENTES = {
+  ciclo: [['Your menstrual cycle', 'Office on Women’s Health, Gobierno de EE. UU.', 'https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle'],
+    ['Periods and fertility in the menstrual cycle', 'NHS, sanidad pública del Reino Unido', 'https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/'],
+    ['Normal menstruation', 'Cleveland Clinic', 'https://my.clevelandclinic.org/health/articles/10132-normal-menstruation'],
+    ['The effects of menstrual cycle phase on exercise performance in eumenorrheic women', 'McNulty y cols. · Sports Medicine, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/'],
+    ['Natural family planning', 'NHS, sanidad pública del Reino Unido', 'https://www.nhs.uk/contraception/methods-of-contraception/natural-family-planning/']],
+  nutri: [['The Harris Benedict equation reevaluated', 'Roza y Shizgal · American Journal of Clinical Nutrition, 1984', 'https://pubmed.ncbi.nlm.nih.gov/6741850/'],
+    ['Dietary Reference Values for energy', 'EFSA, Autoridad Europea de Seguridad Alimentaria', 'https://efsa.europa.eu/en/efsajournal/pub/3005'],
+    ['Dietary Reference Values for nutrients', 'EFSA, Autoridad Europea de Seguridad Alimentaria', 'https://efsa.europa.eu/en/supporting/pub/e15121']],
+  zonas: [['WHO 2020 guidelines on physical activity and sedentary behaviour', 'Organización Mundial de la Salud · British Journal of Sports Medicine, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/'],
+    ['Exercise prescription when there is no exercise test: the Talk Test', 'Foster y cols. · Kinesiology, 2018', 'https://hrcak.srce.hr/file/284311'],
+    ['What is best practice for training intensity and duration distribution in endurance athletes?', 'Seiler · International Journal of Sports Physiology and Performance, 2010', 'https://pubmed.ncbi.nlm.nih.gov/20861519/']]
+};
+var FU_T = { ciclo: 'Las fases, la duración del ciclo, la ventana fértil y cómo influye el ciclo al entrenar.', nutri: 'El gasto basal (Harris-Benedict revisada), el gasto con tu actividad y los macros.', zonas: 'Cuánto aprietas, la prueba de hablar y cómo repartir las zonas en la semana.' };
+function fuLista(k) { return '<div class="fu14-l">' + (FUENTES[k] || []).map(function (f) { return '<a class="fu14-i" href="' + f[2] + '" target="_blank" rel="noopener"><span><b>' + esc(f[0]) + '</b><small>' + esc(f[1]) + '</small></span>' + ic('enlace', 15, null, 2.2) + '</a>'; }).join('') + '</div>'; }
+function fuentesCard(k) { return '<section class="card fu14"><div class="card-h"><b>Fuentes</b></div><p class="mut sm">' + FU_T[k] + ' Es información general: no sustituye a tu médico.</p>' + fuLista(k) + '</section>'; }
+A.fuentes = function (el) { var k = el.dataset.v; hoja('<h2>Fuentes</h2><p class="mut sm">' + FU_T[k] + ' Es información general: no sustituye a tu médico.</p>' + fuLista(k) + '<button class="btn sec" data-a="cerrarHoja">Cerrar</button>'); };
 
 ;
 /* ---------- Comunidad (tablero 23) ----------
@@ -21115,13 +21151,15 @@ function su86Sincronizar() { var P = su86P(); if (!P) return;
   Promise.resolve(P.activas()).then(function (x) { var L = (x && x.jws) || []; if (L.length) su86Enviar(L, true); }, function () { }); }
 function su86Oir() { var P = su86P(); if (!P || SU86.oye) return; SU86.oye = true;
   try { P.addListener('compra', function (d) { if (d && d.jws) su86Enviar([d.jws], true); }); } catch (e) { } }
-function su86Productos() { var P = su86P(); if (!P || SU86.prod) return; SU86.perr = '';
+function su86Productos(n) { var P = su86P(); if (!P || SU86.prod) return; SU86.perr = ''; n = n | 0;
+  // pl14 (14 dic, Apple 2.1(b): «error al cargar las compras»): si Apple no contesta o no da los planes, lo vuelve a pedir solo 2 veces (a los 1,5 y 4 s) antes de enseñar el aviso
+  var mal = function () { if (n < 2) { setTimeout(function () { if (!SU86.prod) su86Productos(n + 1); }, n ? 4000 : 1500); return; } SU86.perr = 'Ahora mismo no se pueden cargar los planes.'; pintar(); };
   Promise.resolve(P.productos({ ids: SU86.ids })).then(function (x) {
     var M = {}; ((x && x.productos) || []).forEach(function (p) { M[p.id] = p; });
-    if (!M[SU86.ids[0]] && !M[SU86.ids[1]]) SU86.perr = 'Ahora mismo no se pueden cargar los planes.'; else SU86.prod = M;
+    if (!M[SU86.ids[0]] && !M[SU86.ids[1]]) return mal(); SU86.prod = M;
     if (!M[SU86.sel]) SU86.sel = M[SU86.ids[0]] ? SU86.ids[0] : SU86.ids[1];
     pintar();
-  }, function () { SU86.perr = 'Ahora mismo no se pueden cargar los planes.'; pintar(); });
+  }, mal);
 }
 // a nuestro servidor, que lo comprueba con Apple; después, el acceso de nuevo
 function su86Enviar(jws, calla) {
@@ -21162,7 +21200,7 @@ function su86Letra() { var a = su86Pr(SU86.ids[0]), m = su86Pr(SU86.ids[1]), pa 
   return '<p class="su86-letra">' + (su86Prueba() ? '7 días gratis; después, ' : '') + esc(pa) + ' al año o ' + esc(pm) + ' al mes con tu cuenta de Apple. Se renueva sola: cancélala cuando quieras en Ajustes › Suscripciones, al menos 24 h antes de que acabe el periodo.</p>'; }
 function su86Links(salir) {
   return '<p class="su86-links"><button class="link" data-a="su86Restaurar">Restaurar compras</button><a href="../condiciones.html" target="_blank" rel="noopener">Condiciones</a><a href="../privacidad.html#yo" target="_blank" rel="noopener">Privacidad</a>' +
-    '</p>' + (salir ? '<button class="link su86-salir" data-a="su86Salir">Cerrar sesión</button>' : ''); }
+    '</p>' + (salir ? '<p class="su86-cta"><button class="link su86-salir" data-a="su86Salir">Cerrar sesión</button><button class="link su86-salir" data-a="borrarCuenta">Borrar mi cuenta</button></p>' : ''); }      // bc14 (14 dic, Apple 5.1.1(v)): borrar la cuenta sin tener que suscribirse
 function su86Boton(txt) { return '<button class="btn" data-a="su86Comprar"' + (SU86.vuelo || !su86Pr(SU86.sel) ? ' disabled' : '') + '>' + (SU86.vuelo ? 'Un momento…' : txt) + '</button>'; }
 function su86Msg() { return (SU86.msg ? '<p class="aviso-r" role="alert">' + esc(SU86.msg) + '</p>' : '') +
   (SU86.perr ? '<p class="aviso-r" role="alert">' + esc(SU86.perr) + ' <button class="link" data-a="su86Recargar">Reintentar</button></p>' : ''); }
