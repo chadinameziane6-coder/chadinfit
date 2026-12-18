@@ -6775,7 +6775,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.172';
+var YO_V = 'yo-1.173';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -11533,7 +11533,7 @@ A.terminarSi = function () {
   cerrarHoja(); var X = S.ses, vol = 0, nser = 0, recs = [];
   var CR = S.x.trRut ? sesCambiosRut(X) : null; if (CR) { sesGuardaEnRut(X, CR); toast('Guardado también en «' + esc(CR.r.nombre) + '»', 'ok'); } S.x.trRut = 0;      // yo-1.48
   var ej = X.ej.filter(function (e) { return !e.cal && ((e.sets || []).some(function (s) { return s.ok; }) || e.hecho); }).map(function (e) {
-    var o = { n: e.n, tipo: e.tipo || 'fuerza', u: e.u || '', sets: (e.sets || []).filter(function (s) { return s.ok; }).map(function (s) { var p = num(s.kg) || 0, r = num(s.reps) || 0; nser++; if (!e.u) vol += serVol(s); var o2 = { t: s.t || 'normal', kg: s.kg, reps: s.reps, rir: s.rir, ok: true, rec: !!s.rec }; if (s.lad) o2.lad = s.lad; var mz = (s.mini || []).filter(function (z) { return z.ok; }), mr = mz.map(function (z) { return z.reps; }); if (mr.length) { o2.mini = mr; if (mz.some(function (z) { return z.kg !== undefined && z.kg !== ''; })) o2.minik = mz.map(function (z) { return z.kg === undefined || z.kg === '' ? s.kg : z.kg; }); } return o2; }) };      // 23 nov: los kilos de cada bajada o mini-serie (minik)
+    var o = { n: e.n, tipo: e.tipo || 'fuerza', u: e.u || '', sets: (e.sets || []).filter(function (s) { return s.ok; }).map(function (s) { var p = num(s.kg) || 0, r = num(s.reps) || 0; if (s.t !== 'aprox') { nser++; if (!e.u) vol += serVol(s); }      /* ap90 (18 dic, Chadín: «no quiero que las aproximaciones se cuenten como series… ni en comunidad y tampoco el volumen») */ var o2 = { t: s.t || 'normal', kg: s.kg, reps: s.reps, rir: s.rir, ok: true, rec: !!s.rec }; if (s.lad) o2.lad = s.lad; var mz = (s.mini || []).filter(function (z) { return z.ok; }), mr = mz.map(function (z) { return z.reps; }); if (mr.length) { o2.mini = mr; if (mz.some(function (z) { return z.kg !== undefined && z.kg !== ''; })) o2.minik = mz.map(function (z) { return z.kg === undefined || z.kg === '' ? s.kg : z.kg; }); } return o2; }) };      // 23 nov: los kilos de cada bajada o mini-serie (minik)
     if (e.tipo === 'bloque' && e.hecho) { o.hecho = 1; o.f = e.f; o.fmt = blqFmt(e); o.txt = blqResTxt(e); o.res = e.res || null; o.lista = (e.ej || []).map(function (x) { return { n: x.n, q: blqQTxt(e, x) }; }); nser++; }
     if ((e.tipo === 'run' || e.tipo === 'cardio') && e.hecho) { o.hecho = 1; o.txt = runHoy(e, rutinaDe(X.rid)); nser++; var km = runKm(e.km), mn = runMn(e.mn); if (km) o.km = km; if (mn) o.mn = mn; if (e.tipo === 'cardio') { var kc = runKc(e.kcal), nv = runNv(e.niv); if (kc) o.kcal = kc; if (nv != null && String(e.niv || '').trim()) o.niv = nv; var ps = runPs(e.pasos); if (ps) o.pasos = ps; } if (e.rp) o.rp = rpReg(e);
       if (v35('cr70') && e.tipo === 'run') { if (e.crT) o.mn = Math.round(e.crT / 0.6) / 100; if (e.st) o.st = e.st; if (e.crD && e.crD.some(function (x) { return x && x[1] > 0; })) o.tr = e.crD.filter(function (x) { return x; }); }      // cr70
@@ -11668,7 +11668,7 @@ function recorta(x, t, max) { if (x.measureText(t).width <= max) return t; while
 /* 19 nov (Chadín): «tipo Hevy», estilo «Grande» (aprobado): Resumen, Ejercicios («4×» = series) y Tu carga (el dibujo grande y los kilos en una pastilla).
    Cifras enormes, alineadas a la izquierda; con foto, abajo (encima de la barra de Instagram); en negro y en blanco, centradas en alto. */
 function soloRunYo(U) { var e = U.ej || []; return !U.vol && e.length > 0 && e.every(function (x) { return x.tipo === 'run'; }); }
-function grSer(e) { return (e.tipo === 'fuerza' || !e.tipo) && !e.hecho && (e.sets || []).length ? e.sets.length : 0; }
+function grSer(e) { return (e.tipo === 'fuerza' || !e.tipo) && !e.hecho ? (e.sets || []).filter(function (z) { return z.t !== 'aprox'; }).length : 0; }      // ap90 (18 dic): sin las de aproximación
 function grLin(x, t, max, n) { var P = String(t).split(' '), L = [], a = ''; P.forEach(function (w) { var b = a ? a + ' ' + w : w; if (x.measureText(b).width > max && a) { L.push(a); a = w; } else a = b; }); if (a) L.push(a);
   if (L.length > n) { L = L.slice(0, n); L[n - 1] = recorta(x, L[n - 1] + ' …', max); } return L; }
 function grEsp(x, v) { try { x.letterSpacing = v; } catch (e) { } }
@@ -20428,7 +20428,7 @@ function im64Sesiones(X, W, lote) {
         if (km) oc.km = Math.round(km * 100) / 100; if (mn) oc.mn = mn; if (e.nota) oc.nota = e.nota; ej.push(oc); nser++; return; }
       var b0 = best[n] ? { p: best[n].p, r: best[n].r } : null, rb = null;
       var sets = e.sets.map(function (s) { var o = { t: s.t || 'normal', kg: s.kg != null ? s.kg : '', reps: s.reps != null ? s.reps : '', rir: s.rir != null ? s.rir : '', ok: true }, p = s.kg || 0, r = s.reps || 0;
-        vol += p * r; nser++;
+        if (o.t !== 'aprox') { vol += p * r; nser++; }      // ap90 (18 dic): las de aproximación, ni series ni volumen
         if (p > 0 && r > 0 && o.t !== 'aprox') {
           if (b0 && (p > b0.p || (p === b0.p && r > b0.r))) { o.rec = true; if (!rb || p > rb.p || (p === rb.p && r > rb.r)) rb = { e: n, p: p, r: r }; }      // récord: mejor que todo lo de antes
           if (!best[n] || p > best[n].p || (p === best[n].p && r > best[n].r)) best[n] = { p: p, r: r }; }
