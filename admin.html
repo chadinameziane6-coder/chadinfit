@@ -320,6 +320,8 @@ td.fin{text-align:right;white-space:nowrap}
 .pyo-hb span.b i{display:block;height:100%;background:#141414;border-radius:5px}
 .pyo-hb b{text-align:right;white-space:nowrap}
 .pyo-hb b small{margin:0;display:inline;font-weight:500;color:#87878B;font-size:12.5px}
+.sus-f{margin:16px 0 4px}#sus-ch button{background:#EDEDF0}#sus-ch button[aria-pressed=true]{background:#141414}.sus-d{display:block;font-size:12.5px;color:#6E6E73;margin-top:5px}.sus-eq{margin-top:14px}.sus-eq summary{cursor:pointer;font-weight:600;font-size:14px;color:#4A4A4E;padding:6px 0}
+#yo-sus .tabla td{word-break:break-word}
 .pyo-g{margin-top:16px}
 .pyo-g:first-of-type{margin-top:8px}
 .pyo-g>b{font-size:13.5px;color:#4A4A4E}
@@ -456,7 +458,7 @@ td.fin{text-align:right;white-space:nowrap}
     <!-- 16 nov 2026 · «Por su cuenta»: el resumen de «Entreno por mi cuenta» (moodonapp.com/usuario). Solo números. -->
     <div id="v-yo" class="vista h">
       <header class="cab-v"><div class="t"><span class="pre"><span class="pi">Por su cuenta · sin entrenador</span></span><h1>Resumen</h1><p>Las personas que usan «Entreno por mi cuenta» (moodonapp.com/usuario).</p></div><div class="cab-b"><button class="chip-b" id="b-yo-demo-ir" type="button">Ver como usuaria</button><a class="chip-b" href="https://moodonapp.com/usuario/" target="_blank" rel="noopener">Abrir la app</a></div></header>
-      <div class="pyo-solo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Solo números. Aquí no se ven nombres, emails ni entrenos de nadie; de Comunidad, solo lo que alguien denuncia, para que puedas decidir.</span></div>
+      <div class="pyo-solo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>En «Suscripciones» ves el nombre, el email, la fecha de alta y el estado de cada persona que se registra. Lo demás son solo números: nunca sus entrenos ni nada de su salud; de Comunidad, solo lo que alguien denuncia, para que puedas decidir.</span></div>
       <div id="yo-c" class="pyo-c"><section><div class="vacio">Cargando…</div></section></div>
       <section id="yo-demo" aria-labelledby="t-yo-demo">
         <h2 id="t-yo-demo">Ver como usuaria</h2>
@@ -1121,6 +1123,7 @@ td.fin{text-align:right;white-space:nowrap}
     if (d.msj) yeContar(n(d.msj.abiertas));
     if (d.msj && n(d.msj.abiertas)) h += '<a class="pyo-amb" href="#yesc" style="text-decoration:none;color:inherit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B07A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg><span><b>' + (n(d.msj.abiertas) === 1 ? '1 mensaje sin contestar' : mil(d.msj.abiertas) + ' mensajes sin contestar') + ' en «Escríbenos».</b> Contéstalo desde aquí.</span></a>';
     if (d.comu && n(d.comu.abiertas)) h += '<a class="pyo-roj" href="#yo" id="yo-ir-den"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11l-2.2 4 2.2 4h-11"/></svg><span><b>' + (n(d.comu.abiertas) === 1 ? 'Hay 1 denuncia' : 'Hay ' + mil(d.comu.abiertas) + ' denuncias') + ' en Comunidad.</b> Revísalas abajo, en «Comunidad».</span></a>';
+    h += susYo(d.sus, n, mil, cif);      // 18 dic 2026 · Suscripciones (indep/043)
     var S = Array.isArray(d.semanas) ? d.semanas : [];
     h += '<section><h2>Cómo va</h2><p class="sub">Últimas 12 semanas (de lunes a domingo).</p><div class="pyo-dos"><div class="pyo-graf"><b class="gt">Altas nuevas</b>' + bar(S, 'altas') + '</div><div class="pyo-graf"><b class="gt">Personas que entrenaron</b>' + bar(S, 'activos') + '</div></div></section>';
     var sig = n(SG.base) ? '<p class="pyo-nota">De las cuentas de más de 4 semanas, <b>' + mil(SG.n) + ' de ' + mil(SG.base) + ' (' + pc(SG.n, SG.base) + ')</b> han entrenado en las 2 últimas.</p>' : '<p class="pyo-nota">Cuando haya cuentas de más de 4 semanas, aquí verás cuántas siguen entrenando.</p>';
@@ -1144,6 +1147,73 @@ td.fin{text-align:right;white-space:nowrap}
     h += comuYo(d.comu, n, mil, fechaC, cif);
     $('yo-c').innerHTML = h;
   }
+  /* 18 dic 2026 · Suscripciones (indep/043; Chadín: «la lista de personas… con el nombre, el mail, fecha de alta y estado»).
+     Las personas que se registran en la app (Apple no dice quién la descarga sin registrarse). Las cuentas del equipo y de prueba van aparte y
+     no cuentan en los números. Nada de salud ni de entrenos. */
+  var SUS = { g: 'todas', q: '' };
+  var SUS_G = {
+    sin: ['Sin empezar la prueba', 'sin'], prueba: ['En prueba gratis', 'prueba'], paga: ['Pagando', 'activo'], cancela: ['Ha cancelado', 'invitado'],
+    impago: ['Problema con el pago', 'impago'], fin: ['Terminada', 'baja'], reemb: ['Devuelta', 'impago'], libre: ['Acceso gratis', 'web']
+  };
+  var SUS_CH = [['todas', 'Todas'], ['sin', 'Sin empezar la prueba'], ['prueba', 'En prueba'], ['paga', 'Pagando'], ['cancela', 'Han cancelado'], ['impago', 'Problema con el pago'], ['fin', 'Terminadas']];
+  function susF(iso, an) { if (!iso) return ''; var t = new Date(iso); if (isNaN(t)) return ''; var o = { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }; if (an || t.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return t.toLocaleDateString('es-ES', o).replace('.', ''); }
+  function susGr(x) { return x.g === 'reemb' ? 'fin' : x.g; }
+  function susDet(x) {
+    var pl = x.plan === 'anual' ? 'Anual' : x.plan === 'mensual' ? 'Mensual' : '', f = susF(x.expira);
+    if (x.g === 'prueba') return f ? 'Empieza a pagar el ' + f + (pl ? ' · ' + pl.toLowerCase() : '') : '7 días gratis';
+    if (x.g === 'paga') return (pl ? pl + ' · ' : '') + (f ? 'renueva el ' + f : '');
+    if (x.g === 'cancela') return (f ? 'Entra hasta el ' + f : 'Entra hasta que acabe') + (x.prueba ? ' · canceló en la prueba' : '');
+    if (x.g === 'impago') return 'Apple está reintentando el cobro';
+    if (x.g === 'fin') return x.prueba ? 'No pagó tras la prueba' + (f ? ' · ' + f : '') : f ? 'Terminó el ' + f : '';
+    if (x.g === 'reemb') return 'Apple le devolvió el dinero';
+    if (x.g === 'libre') return 'Equipo';
+    return '';
+  }
+  function susFila(x) {
+    var G = SUS_G[x.g] || SUS_G.sin, dt = susDet(x);
+    return '<tr><td class="nom">' + (x.nombre ? esc(x.nombre) : '<span class="gris">Sin nombre</span>') + '</td><td>' + esc(x.email || '') + '</td><td class="n">' + esc(susF(x.alta, true)) + '</td>' +
+      '<td><span class="est ' + G[1] + '">' + G[0] + '</span>' + (dt ? '<small class="sus-d">' + esc(dt) + '</small>' : '') + '</td></tr>';
+  }
+  function susTabla(L, vacio) {
+    if (!L.length) return '<div class="vacio">' + vacio + '</div>';
+    return '<table><thead><tr><th>Nombre</th><th>Email</th><th>Alta</th><th>Estado</th></tr></thead><tbody>' + L.map(susFila).join('') + '</tbody></table>';
+  }
+  function susLista(D) {
+    var L = (D.lista || []).filter(function (x) { return !x.equipo; }), q = SUS.q.trim().toLowerCase();
+    var F = L.filter(function (x) { return (SUS.g === 'todas' || susGr(x) === SUS.g) && (!q || (String(x.nombre || '') + ' ' + String(x.email || '')).toLowerCase().indexOf(q) >= 0); });
+    return susTabla(F, q ? 'No hay nadie con «' + esc(SUS.q.trim()) + '»' + (SUS.g === 'todas' ? '' : ' en este grupo') + '.' : L.length ? 'Nadie en este grupo ahora mismo.' : 'Todavía no se ha registrado nadie en la app.');
+  }
+  function susChips(D) {
+    var L = (D.lista || []).filter(function (x) { return !x.equipo; });
+    return SUS_CH.filter(function (c) { return c[0] === 'todas' || c[0] === SUS.g || L.some(function (x) { return susGr(x) === c[0]; }); }).map(function (c) {
+      var k = c[0] === 'todas' ? L.length : L.filter(function (x) { return susGr(x) === c[0]; }).length;
+      return '<button type="button" data-sus-g="' + c[0] + '" aria-pressed="' + (SUS.g === c[0]) + '">' + c[1] + ' · ' + k + '</button>';
+    }).join('');
+  }
+  function susYo(D, n, mil, cif) {
+    if (!D || !Array.isArray(D.lista)) return '';
+    var L = D.lista.filter(function (x) { return !x.equipo; }), EQ = D.lista.filter(function (x) { return x.equipo; });
+    var cu = function (g) { return L.filter(function (x) { return x.g === g; }).length; }, sem = Date.now() - 7 * 864e5;
+    var nuevas = L.filter(function (x) { return new Date(x.alta).getTime() > sem; }).length;
+    var pm = L.filter(function (x) { return x.g === 'paga' && x.plan === 'mensual'; }).length, pa = L.filter(function (x) { return x.g === 'paga' && x.plan === 'anual'; }).length;
+    var cP = L.filter(function (x) { return x.g === 'cancela' && x.prueba; }).length, noP = L.filter(function (x) { return x.g === 'fin' && x.prueba; }).length;
+    var h = '<section id="yo-sus"><h2>Suscripciones</h2><p class="sub">Las personas que se han registrado en la app, de la más nueva a la más antigua. Apple no nos dice quién la descarga sin registrarse. Las cuentas del equipo y de prueba van aparte y no cuentan en los números.</p>' +
+      '<div class="cifras">' + cif('Registradas', mil(L.length), '+' + mil(nuevas) + ' esta semana · ' + mil(cu('sin')) + ' sin empezar la prueba') +
+      cif('En prueba gratis', mil(cu('prueba')), cP ? mil(cP) + (cP === 1 ? ' más la ha cancelado' : ' más la han cancelado') : 'los 7 días gratis') +
+      cif('Pagando', mil(cu('paga')), mil(pm) + ' mensual · ' + mil(pa) + ' anual') +
+      cif('Han cancelado', mil(cu('cancela')), cu('cancela') === 1 ? 'entra hasta que acabe lo que tiene' : 'entran hasta que acabe lo que tienen') +
+      cif('Terminadas', mil(cu('fin') + cu('reemb')), noP ? mil(noP) + (noP === 1 ? ' no pagó tras la prueba' : ' no pagaron tras la prueba') : 'ya no tienen suscripción') + '</div>' +
+      '<div class="filtros sus-f"><input id="sus-q" type="search" placeholder="Buscar por nombre o email" aria-label="Buscar en suscripciones" value="' + esc(SUS.q) + '">' +
+      '<div class="chips" id="sus-ch" role="group" aria-label="Filtrar por estado">' + susChips(D) + '</div></div>' +
+      '<div id="sus-l" class="tabla">' + susLista(D) + '</div>';
+    if (EQ.length) h += '<details class="sus-eq"><summary>Equipo y cuentas de prueba · ' + mil(EQ.length) + '</summary><div class="tabla">' + susTabla(EQ, '') + '</div></details>';
+    return h + '</section>';
+  }
+  $('yo-c').addEventListener('input', function (ev) { if (ev.target.id !== 'sus-q' || !YO || !YO.sus) return; SUS.q = ev.target.value; $('sus-l').innerHTML = susLista(YO.sus); });
+  $('yo-c').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-sus-g]'); if (!b || !YO || !YO.sus) return;
+    SUS.g = b.getAttribute('data-sus-g'); $('sus-ch').innerHTML = susChips(YO.sus); $('sus-l').innerHTML = susLista(YO.sus);
+  });
   /* Comunidad (indep/006): números y denuncias. Lo denunciado se ve para poder decidir; nada más de nadie. */
   function comuYo(M, n, mil, fechaC, cif) {
     if (!M) return '';
