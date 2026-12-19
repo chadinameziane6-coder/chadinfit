@@ -6785,7 +6785,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.176';
+var YO_V = 'yo-1.177';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -11638,7 +11638,7 @@ function tarjetaRecYo(U, modo, foto) {
     x.textAlign = 'center'; x.textBaseline = 'alphabetic'; if (modo === 'sin') { x.shadowColor = 'rgba(0,0,0,.32)'; x.shadowBlur = 14; }
     x.strokeStyle = bl ? 'rgba(184,134,11,.55)' : 'rgba(243,210,122,.6)'; x.lineWidth = 4; x.beginPath(); x.arc(cx, y + 80, 80, 0, Math.PI * 2); x.stroke(); if (tro) x.drawImage(tro, cx - 48, y + 32, 96, 96); y += 190;
     x.fillStyle = ORO; x.font = '800 34px' + F; grEsp(x, '11px'); x.fillText(n === 1 ? 'NUEVO RÉCORD' : n + ' NUEVOS RÉCORDS', cx, y + 20); grEsp(x, '0px'); y += 60;
-    logoEn(x, cx - 140, y + 6, 280, FG); y += 86;      // 21 nov, 22:41 (Chadín): el logo debajo de «Nuevo récord» (abajo del todo lo recortan al subirlo)
+    logoEn(x, cx - LOGO_R / 2, y + 6, LOGO_R, FG); y += 86 + Math.round((LOGO_R - 280) * 224 / 1600);      // 19 dic: el ancho, en LOGO_R      // 21 nov, 22:41 (Chadín): el logo debajo de «Nuevo récord» (abajo del todo lo recortan al subirlo)
     if (n === 1) { x.fillStyle = FG; x.font = '800 84px' + F; var nm = grLin(x, L[0].e, W - 160, 2); nm.forEach(function (l, i) { x.fillText(l, cx, y + 70 + i * 92); }); y += 110 + (nm.length - 1) * 92; recKgReps(x, L[0], cx, y + 170, 200, FG, SUB); y += 220; }
     else L.forEach(function (R, i) { x.fillStyle = FG; x.font = '800 48px' + F; var Ln = grLin(x, R.e, W - 160, 2); Ln.forEach(function (t, j) { x.fillText(t, cx, y + 58 + j * 56); }); y += (Ln.length - 1) * 56; recKgReps(x, R, cx, y + 170, 104, FG, SUB); y += 210;      // yo-1.60: el nombre en dos líneas si hace falta (antes se cortaba)
       if (i < n - 1) { x.fillStyle = bl ? 'rgba(184,134,11,.3)' : 'rgba(243,210,122,.3)'; x.fillRect(cx - 300, y + 10, 600, 2); } y += 40; });
@@ -11666,7 +11666,8 @@ A.finCompartir = function () {
   if (f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'Mi entreno', text: '#MOODON' }).catch(function () { });
   A.finGuardar();
 };
-A.finGuardar = function () { var t = tarjActual(); if (!t) return toast('Un segundo, se está preparando'); var a = document.createElement('a'); a.href = t.url; a.download = 'MOOD_ON_' + ({ res: 'ejercicios', vol: 'carga', sum: 'resumen', rec: 'record', run: 'carrera' }[(finT(S.fin)[S.fin.slide || 0] || [])[0]] || 'entreno') + (S.fin.modo === 'sin' ? '_sin_fondo' : '') + '_' + S.fin.fecha + extDe(t); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
+A.finGuardar = function () { var t = tarjActual(); if (!t) return toast('Un segundo, se está preparando'); if (sh93() && sh93Guardar(shCtx('fin'))) return;      // sh93 (19 dic)
+  var a = document.createElement('a'); a.href = t.url; a.download = 'MOOD_ON_' + ({ res: 'ejercicios', vol: 'carga', sum: 'resumen', rec: 'record', run: 'carrera' }[(finT(S.fin)[S.fin.slide || 0] || [])[0]] || 'entreno') + (S.fin.modo === 'sin' ? '_sin_fondo' : '') + '_' + S.fin.fecha + extDe(t); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
 
 /* ---------- las tarjetas para historias (1080 × 1920) ---------- */
 function linSvg(k, s, c, w) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" style="color:' + c + '" stroke-width="' + (w || 1.5) + '" aria-hidden="true">' + (LIN[k] || '') + '</svg>'; }
@@ -11713,7 +11714,7 @@ function tarjetaGrande(U, tipo, modo, foto) {
     var cabC = function (sub) {
       add(68, function (y) { x.fillStyle = FG; var T = tit.toUpperCase(), px = ajusta(x, T, AN, 58, '800'); x.font = '800 ' + px + 'px' + F; x.textAlign = 'center'; x.fillText(recorta(x, T, AN), W / 2, y + 56); x.textAlign = 'left'; });
       add(20, function () { });
-      add(50, function (y) { logoEn(x, W / 2 - 105, y + 8, 210, FG); });
+      add(Math.max(50, Math.round(LOGO_C * 224 / 1600) + 22), function (y) { logoEn(x, W / 2 - LOGO_C / 2, y + 8, LOGO_C, FG); });      // 19 dic: el ancho, en LOGO_C
       add(52, function (y) { x.fillStyle = SUB; x.font = '700 26px' + F; grEsp(x, '4px'); x.textAlign = 'center'; x.fillText(recorta(x, sub, AN), W / 2, y + 34); x.textAlign = 'left'; grEsp(x, '0px'); });
       add(22, function () { }); };
     if (tipo === 'sum') {
@@ -20662,7 +20663,11 @@ function runSh() { return RUN_SH || rpBorr(); }
 /* ---------- la tarjeta (1080 × 1920), estilo «Grande» como las del fin del entreno ----------
    D = { tit, sub, big, uni, kp: [[valor, ETIQUETA]], txt (comentario), oro (línea dorada), img (foto arriba en Negro y Blanco), pie } */
 /* el logo a la derecha de una línea (la de la fecha): su base en «base», sin pisar el texto que acaba en «fin» */
-var LOGO_W = 250, LOGO_B = 200;      // LOGO_B: el logo debajo del título (22 nov, 10:07 (Chadín): «un pelín más pequeño que el título»: 200 px en vez de 250)
+var LOGO_W = 250, LOGO_B = 200, LOGO_C = 300, LOGO_R = 400;      // 19 dic, 15:13 (Chadín): «la opción A»: el MOOD ON más grande (antes 210 y 280)      // LOGO_R: el del récord, debajo de «Nuevo récord»
+/* sh93 · 19 dic (Chadín: «cuando le das a guardar no guarda… hay dos de Instagram, pondría solo uno»): en la app de iPhone el «Guardar» de
+   antes (un enlace de descarga) no hace nada, porque la app no descarga archivos. Con sh93, si el móvil deja compartir la imagen, «Guardar» abre el
+   menú del iPhone para tocar «Guardar imagen» (se guarda en Fotos); y en vez de «Historias» e «Instagram», un solo «Instagram» */
+function sh93() { return !!v35('sh93'); }      // LOGO_C: el MOOD ON del encabezado centrado (Resumen, Ejercicios y Tu carga). 19 dic (Chadín): «un poco más grande… que se vea bien»      // LOGO_B: el logo debajo del título (22 nov, 10:07 (Chadín): «un pelín más pequeño que el título»: 200 px en vez de 250)
 function logoFila(x, W, M, base, fin, FG) { var w = LOGO_W, lx = W - M - w; if (fin + 34 > lx) { w = Math.max(150, W - M - fin - 34); lx = W - M - w; } logoEn(x, lx, base - w * 0.14, w, FG); }
 function tarjetaDatos(D, modo, foto) {
   var sn = /^sin/.test(modo), bl = modo === 'blanco' || modo === 'sinn', ft = (modo === 'foto' && foto) || sn, F = ' "Plus Jakarta Sans", sans-serif';
@@ -20862,12 +20867,13 @@ IC.historia = '<circle cx="12" cy="12" r="9" stroke-dasharray="3.4 2.3"/><path d
 IC.chat = '<path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.2v-3.2h-1A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5z"/>';
 IC.imagen = '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="M20.5 16.5l-5-5-9.5 8"/>';
 var SH_APPS = [['historia', 'Historias', 'historia', 'Instagram y luego «Historia»'], ['wa', 'WhatsApp', 'chat', 'WhatsApp'], ['ig', 'Instagram', 'imagen', 'Instagram']];
+function shApps() { return sh93() ? [['ig', 'Instagram', 'imagen', 'Instagram'], ['wa', 'WhatsApp', 'chat', 'WhatsApp']] : SH_APPS; }
 /* yo-1.92 (propuesta; Javier, 13:06: «lo de logos, como la clienta ahora»): los mismos que en la app de clientas: Historias e Instagram en el degradado de
    Instagram y WhatsApp en su verde, con el icono en blanco */
 IC.insta = IC.insta || '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/>';
 IC.wa = IC.wa || '<path d="M4.5 19.5l1.2-3.9A8 8 0 1 1 8.6 18.4z"/><path d="M9.3 8.6c.3-.6.9-.6 1.2 0l.6 1.3c.1.3 0 .6-.2.8l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.8-.2l1.3.6c.6.3.6.9 0 1.2-.6.4-1.3.6-2 .4-2.3-.7-4.1-2.5-4.8-4.8-.2-.7 0-1.4.4-2z"/>';
 function shFila(c, extra) {      // c: 'fin' (al terminar) o 'shi' (la hoja); extra: lo de en medio (Comunidad, al terminar)
-  return shBotones(SH_APPS.map(function (a) { return ['shApp', a[1], a[2], 1, '', c, a[0]]; }).concat(extra || [])
+  return shBotones(shApps().map(function (a) { return ['shApp', a[1], a[2], 1, '', c, a[0]]; }).concat(extra || [])
     .concat([[c === 'fin' ? 'finGuardar' : 'shiGuardar', 'Guardar', 'descargar']]).concat(puedeCopiar() ? [['shCopiar', 'Copiar', 'copiar', 0, '', c]] : []).concat([['shApp', 'Más', 'dots', 0, '', c, 'mas']]));
 }
 function shCtx(c) {
@@ -20884,6 +20890,7 @@ function shMenu(x, app) {
 A.shApp = function (el) {
   var x = shCtx(el.dataset.c); if (!x.t) return toast('Un segundo, se está preparando');
   var v = el.dataset.v, ap = SH_APPS.filter(function (a) { return a[0] === v; })[0], N = window.MoodonNativo;
+  if (sh93() && v === 'ig') ap = ['ig', 'Instagram', '', 'Instagram (y elige Historia o Publicación)'];
   if (N && typeof N.compartir === 'function') return aB64(x.t.blob).then(function (b) { return N.compartir({ app: v, imagen: b, tipo: x.t.blob.type || 'image/png', nombre: x.nom + extDe(x.t), texto: x.texto, sinFondo: !!x.sin }); }).catch(function () { shMenu(x); });
   shMenu(x, ap ? ap[3] : '');
 };
@@ -20915,7 +20922,14 @@ A.shiCompartir = function () {
   if (f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'MOOD ON', text: SHI.texto || '#MOODON' }).catch(function () { });
   A.shiGuardar();
 };
-A.shiGuardar = function () { var t = SHI && imgLista(shiSpec()); if (!t) return toast('Un segundo, se está preparando'); var a = document.createElement('a'); a.href = t.url; a.download = SHI.nom + (SHI.modo === 'sin' ? '_sin_fondo' : '') + extDe(t); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
+/* sh93: guardar con el menú del móvil (en el iPhone, «Guardar imagen» lo deja en Fotos); si no se puede, la descarga de siempre */
+function sh93Guardar(x) {
+  var f = null; try { f = new File([x.t.blob], x.nom + extDe(x.t), { type: x.t.blob.type || 'image/png' }); } catch (e) { }
+  if (!f || !navigator.canShare || !navigator.canShare({ files: [f] })) return false;
+  toast('Se abre el menú del móvil: toca «Guardar imagen»'); navigator.share({ files: [f], title: x.tit }).catch(function () { }); return true;
+}
+A.shiGuardar = function () {
+  if (sh93()) { var c = shCtx('shi'); if (c.t && sh93Guardar(c)) return; } var t = SHI && imgLista(shiSpec()); if (!t) return toast('Un segundo, se está preparando'); var a = document.createElement('a'); a.href = t.url; a.download = SHI.nom + (SHI.modo === 'sin' ? '_sin_fondo' : '') + extDe(t); document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
 
 /* ---------- 21 nov, 10:37 (Chadín: «el de recetas le daría una vuelta: que puedan salir los pasos u otro formato que no sea solo calorías y macros»):
    la receta entera en una historia: la foto (si la tiene), el nombre, una línea con kcal y macros por ración, los ingredientes y cómo se hace
