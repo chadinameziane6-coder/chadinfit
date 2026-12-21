@@ -6878,7 +6878,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.187';
+var YO_V = 'yo-1.188';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -21666,16 +21666,16 @@ function pp00Res() { var q = (S.perfil && S.perfil.q) || {}, k = pp00Kcal(), P =
    al tocar, la pantalla en grande y tres frases. «Tu ciclo», ancha y arriba, salvo a quien ha dicho que es hombre. Pantallas de la demo (datos inventados) */
 var PV00_IMG = '/usuario/img/pago/';
 var PV00 = [['w', 'gota', 'ciclo', 'Tu ciclo', 'Tus fases, tu energía y lo que comes en cada una', '#E0553A', ['Tus fases y tu próximo periodo, de un vistazo', 'Cómo cambia tu energía y tu ánimo en cada fase', 'Lo que comes en cada fase, con tus propios datos', 'Solo lo ves tú']],
-  ['e', 'entreno', 'entreno', 'Programas', 'Rutinas que se adaptan a ti', '#7A55E6', ['Tu plan según tu objetivo, tus días y tu material', 'Te decimos cuánto peso poner en cada serie', 'Cambia cualquier ejercicio por otro parecido']],
+  ['e', 'entreno', 'programas', 'Programas', 'Rutinas que se adaptan a ti', '#7A55E6', ['Tu plan según tu objetivo, tus días y tu material', 'Te decimos cuánto peso poner en cada serie', 'Cambia cualquier ejercicio por otro parecido'], 'programas_t'],      // en la tarjeta, los programas con su foto
   ['n', 'nutri', 'nutri', 'Nutrición', 'Calorías, macros y tus comidas', '#1F9D55', ['Tus calorías y macros, calculados para ti', 'Escanea el código o busca entre miles de alimentos', 'Lo que te falta hoy, de un vistazo']],
-  ['p', 'prog', 'prog', 'Tu progreso', 'Récords, medallas y gráficas', '#1F86C4', ['Tus récords en cada ejercicio', 'Gráficas de fuerza, volumen y medidas', 'Tus fotos de progreso, solo para ti']],
+  ['p', 'prog', 'progreso', 'Tu progreso', 'Récords, medallas y gráficas', '#1F86C4', ['Tus récords en cada ejercicio', 'Gráficas de fuerza, volumen y medidas', 'Tus fotos de progreso, solo para ti'], 'progreso_t'],      // 20:08 (Chadín): «en progreso no se aprecia» → Métricas, la pantalla entera (sin recortar los lados)
   ['k', 'comu', 'comu', 'Comunidad', 'Comparte entrenos y recetas', '#D9467A', ['Comparte tus entrenos y tus recetas', 'Sigue a otras personas y mira lo que hacen', 'Ranking: tú contra ti y con la gente que sigues']]];
 function pv00Ciclo() { return !(typeof esHombreYo === 'function' && esHombreYo()) && !(typeof SALUD_ON !== 'undefined' && !SALUD_ON); }
 function pv00Tarjetas() {
   return '<div class="pv00">' + PV00.filter(function (x) { return x[0] !== 'w' || pv00Ciclo(); }).map(function (x) {
     return '<button type="button" class="pv00-c pv00-' + x[0] + '" data-a="pv00Ver" data-v="' + x[0] + '" aria-label="' + esc(x[3] + ': ' + x[4] + '. Ver') + '">' +
       '<span class="ci">' + ic(x[1], 17, null, 2.2) + '</span>' + (x[0] === 'w' ? '<span class="tag">PARA TI</span>' : '') + '<b>' + esc(x[3]) + '</b><small>' + esc(x[4]) + '</small>' +
-      '<span class="ver">Ver ' + ic('sig', 11, null, 2.6) + '</span><span class="pv00-ph" aria-hidden="true"><img src="' + PV00_IMG + x[2] + '.webp" alt="" decoding="async"></span></button>'; }).join('') + '</div>';
+      '<span class="ver">Ver ' + ic('sig', 11, null, 2.6) + '</span><span class="pv00-ph" aria-hidden="true"><img src="' + PV00_IMG + (x[7] || x[2]) + '.webp" alt="" decoding="async"></span></button>'; }).join('') + '</div>';
 }
 A.pv00Ver = function (el) { var x = PV00.filter(function (c) { return c[0] === el.dataset.v; })[0]; if (!x) return;
   hoja('<div class="pv00-h"><span class="pv00-big"><img src="' + PV00_IMG + x[2] + '.webp" alt="' + esc('La pantalla de ' + x[3]) + '"></span><h2>' + esc(x[3]) + '</h2><ul>' +
