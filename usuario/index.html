@@ -6838,7 +6838,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.184';
+var YO_V = 'yo-1.185';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -20936,7 +20936,7 @@ function cajaImg(id, o) {
   box.dataset.k = k;
   if (IMGC[k]) return pon(IMGC[k]);
   box.innerHTML = '<span class="mut sm">Preparando…</span>';
-  o.gen(modoGen(o), f || null).then(function (cv) { if (o.modo === 'sin') cv = recorteSin(cv); aBlob(cv, k, pon); }, function () { var b = $('#' + id); if (b && b.dataset.k === k) b.innerHTML = '<span class="mut sm">No se ha podido preparar</span>'; });
+  o.gen(modoGen(o), f || null).then(function (cv) { if (o.modo === 'sin' && !cv._exacto) cv = recorteSin(cv); aBlob(cv, k, pon); }, function () { var b = $('#' + id); if (b && b.dataset.k === k) b.innerHTML = '<span class="mut sm">No se ha podido preparar</span>'; });
 }
 function cajaFoto(id, o) {
   var box = $('#' + id), f = o.foto, ko = o.k + '|ov'; f.aj = f.aj || { z: 1, ox: 0, oy: 0 };
@@ -20984,7 +20984,7 @@ IN.shZoom = function (t) { var A0 = SH_ACT; if (!A0) return; var f = A0.o.foto; 
 /* debajo de la imagen: con «Sin fondo», el color de las letras; con foto, el zoom */
 function shExtras(o, c) {
   if (!shAj()) return '';
-  if (o.modo === 'sin' && o.sinLet === false) return '<div class="shi-x"><small class="mut">Sale sin fondo: guárdala y ponla encima de tu foto en tus historias, donde quieras.</small></div>';      // cm98: la tabla ya elige blanca u oscura
+  if (o.modo === 'sin' && o.sinLet === false) return '<div class="shi-x"><small class="mut">' + (o.est === 'bl' ? 'Sale sin fondo. Toca «Copiar» y, en tu historia, mantén pulsado y «Pegar»: la mueves y la haces grande o pequeña donde quieras.' : 'Cópiala o guárdala y ponla encima de tu foto en tus historias: la mueves y la haces grande o pequeña donde quieras.') + '</small></div>';      // cm98: la tabla ya elige blanca u oscura
   if (o.modo === 'sin') return '<div class="shi-x"><div class="seg-p mini shi-let" role="radiogroup" aria-label="Color de las letras">' + [['b', 'Letras blancas'], ['n', 'Letras negras']].map(function (l) { var on = (o.let || 'b') === l[0]; return '<button role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" data-a="shLet" data-c="' + c + '" data-v="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' +
     '<small class="mut">' + (f21() ? 'Sale sin fondo: cópiala o guárdala y pégala encima de tu foto o tu vídeo en tus historias.' : 'Sale sin fondo (PNG transparente): pégala encima de tu foto o tu vídeo en Instagram.') + '</small></div>';
   if (o.modo === 'foto' && o.foto && !f21()) return '<div class="shi-x"><label class="f crop-z">Zoom<input type="range" min="1" max="4" step="0.01" value="' + ((o.foto.aj && o.foto.aj.z) || 1) + '" data-in="shZoom" aria-label="Zoom de la foto"></label><small class="mut">Arrastra la foto para colocarla. Con dos dedos, también haces zoom.</small></div>';
@@ -21292,11 +21292,14 @@ A.cPerCompartir = function (el) {
    aparezca MOOD ON… limpio, estético… dos opciones: solo macros, o macros y los ingredientes con los gramos»). En cada comida del día, «Compartir»:
    con tu foto (o negro, blanco, sin fondo) y la tarjeta «Solo macros» o «Con ingredientes». ---------- */
 function cm98() { return !!v35('cm98'); }
-var CM98_COL = { o: { p: '#6CC4F5', h: '#A98BFF', g: '#F0AE4F' }, b: { p: '#1F86C4', h: '#7A55E6', g: '#C97F1F' } };      // los colores de los macros de la app (--m-p, --m-h, --m-g)
+var CM98_COL = { l: { p: '#A3DDFF', h: '#D0BFFF', g: '#FFCB85' }, o: { p: '#6CC4F5', h: '#A98BFF', g: '#F0AE4F' }, b: { p: '#1F86C4', h: '#7A55E6', g: '#C97F1F' } };      // los colores de los macros de la app (--m-p, --m-h, --m-g)
 /* 20 dic, 14:55 (Chadín: «más pequeño, para ponerlo en un lateral, tipo tabla»): la comida en una tabla pequeña, como una etiqueta, abajo a la
    izquierda de la foto; 'cl' blanca y 'os' oscura. Con «Sin fondo» sale solo la tabla, para pegarla donde quieras en la historia */
 function cm98Tabla(c, D, X, Y, est, ing, F) {      // 14:57 (Chadín): «los macros seguidos, en forma lineal: calorías, proteínas, hidratos y grasas… y abajo todo lo que lleva la comida»
-  var cl = est === 'cl', FG = cl ? '#111111' : '#FFFFFF', SUB = cl ? 'rgba(17,17,17,.58)' : 'rgba(255,255,255,.7)', LN = cl ? 'rgba(17,17,17,.14)' : 'rgba(255,255,255,.2)', COL = CM98_COL[cl ? 'b' : 'o'];
+  /* 21 dic, 08:50 (Chadín, con captura de su historia: «sale con un borde blanco, eso no… hazlo como para insertarlo en una imagen… no tiene que tener fondo»):
+     sin recuadro, solo las letras: blancas (con la misma sombra suave que el entreno sin fondo) o negras. 'cl'/'os' (con recuadro) se quedan por si acaso */
+  var caja = est === 'cl' || est === 'os', cl = est === 'cl' || est === 'ne', FG = cl ? '#111111' : '#FFFFFF', SUB = cl ? (caja ? 'rgba(17,17,17,.58)' : 'rgba(17,17,17,.72)') : (caja ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.9)'),
+    LN = cl ? (caja ? 'rgba(17,17,17,.14)' : 'rgba(17,17,17,.3)') : (caja ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.55)'), COL = CM98_COL[cl ? 'b' : caja ? 'o' : 'l'];
   var T = D.t, L = (D.it || []).filter(function (x) { return x && x.n; }), nv = ing ? Math.min(L.length, 7) : 0, mas = ing ? L.length - nv : 0;
   var J = true, P = J ? 32 : 40, GH = J ? 22 : 30, MH = J ? 90 : 126, IH = J ? 40 : 54, h = P + 32 + GH + MH + (nv ? 20 + 26 + nv * IH + (mas ? 36 : 0) + 4 : 0) + P - 8;      // 15:04 (Chadín): con ingredientes, todo más juntito
   var Cs = [[null, 'CALORÍAS', fmil(Math.round(T.k || 0)), 'kcal'], ['p', 'PROTEÍNA', Math.round(T.p || 0), 'g'], ['h', 'HIDRATOS', Math.round(T.h || 0), 'g'], ['g', 'GRASA', Math.round(T.g || 0), 'g']];
@@ -21313,7 +21316,8 @@ function cm98Tabla(c, D, X, Y, est, ing, F) {      // 14:57 (Chadín): «los mac
     var inW = iv === 'a' ? gW + 24 + nW : iv === 'b' ? mx(LV.map(function (x, i) { return nws[i] + 16 + c.measureText(qd(x)).width; })) : nW + 36 + gW;
     var CW = Math.min(940 - 2 * P, Math.max(macW, hdW, inW)); Wc = CW + 2 * P; G += Math.max(0, (CW - macW) / 3); nW = Math.min(nW, CW - gW - 36);
   }
-  c.save(); c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 40; c.shadowOffsetY = 12; c.fillStyle = cl ? 'rgba(255,255,255,.95)' : 'rgba(14,14,16,.8)'; rr(c, X, Y, Wc, h, J ? 28 : 32); c.fill(); c.restore();
+  if (caja) { c.fillStyle = cl ? '#FFFFFF' : '#141416'; rr(c, X, Y, Wc, h, 28); c.fill(); }      // 09:10 (Chadín): «antes los picos eran un poquito circulares»: esquinas redondeadas como antes, sin sombra ni margen      // 21 dic, 09:07 (Chadín: «quita el borde, pero deja el recuadro»): la imagen es solo el recuadro, entero y sin transparencias ni sombra, así Instagram no le pone un marco blanco
+  c.save(); if (!caja && !cl) { c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 10; }      // letras blancas: con sombra para que se lean encima de cualquier foto
   var x0 = X + P, x1 = X + Wc - P, y = Y + P; c.textBaseline = 'alphabetic';
   logoEn(c, x0, y, 190, FG);
   c.textAlign = 'right'; c.fillStyle = SUB; c.font = '800 22px' + F; grEsp(c, '3px'); c.fillText(fe, x1, y + 25); grEsp(c, '0px'); y += 32 + GH;
@@ -21335,14 +21339,15 @@ function cm98Tabla(c, D, X, Y, est, ing, F) {      // 14:57 (Chadín): «los mac
       else { c.textAlign = 'left'; c.font = '600 26px' + F; c.fillStyle = FG; c.fillText(recorta(c, String(x.n), x1 - x0 - gW - 36), x0, yy); c.textAlign = 'right'; c.font = '800 26px' + F; c.fillText(q, x1, yy); }      // 15:07: los gramos en columna, a la derecha de la tabla (que ya es estrecha)
       if (i < nv - 1) { c.fillStyle = LN; c.fillRect(x0, y + (i + 1) * IH + 1, x1 - x0, 1); } });
     y += nv * IH + 4; if (mas) { c.textAlign = 'left'; c.fillStyle = SUB; c.font = '600 23px' + F; c.fillText('y ' + mas + (mas === 1 ? ' alimento más' : ' alimentos más'), x0, y + 28); } }
-  return { h: h, w: Wc };
+  c.restore(); return { h: h, w: Wc };
 }
 function tarjetaComida(D, modo, foto, tj) {
   if (tj === 'tab' || tj === 'tabi') return fontsListas().then(function () {
     var W = 1080, H = 1920, F = ' "Plus Jakarta Sans", sans-serif', fo = modo === 'foto' && foto, sn = /^sin/.test(modo), est = D.est || (SHI && SHI.est) || 'cl', cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
     if (fo) fotoCover(c, W, H, foto); else if (!sn) { c.fillStyle = modo === 'blanco' ? '#F2F2F4' : '#0C0C0E'; c.fillRect(0, 0, W, H); }
     var c0 = document.createElement('canvas').getContext('2d'), m = cm98Tabla(c0, D, 0, 0, est, tj === 'tabi', F), h = m.h;
-    cm98Tabla(c, D, Math.round((W - m.w) / 2), fo ? H - 300 - h : sn ? 70 : Math.round((H - h) / 2), est, tj === 'tabi', F);      // centrada (la de solo macros, 940 de ancho)
+    if (sn) { var mg = est === 'cl' || est === 'os' ? 0 : 16; cv.width = m.w + 2 * mg; cv.height = h + 2 * mg; c = cv.getContext('2d'); cm98Tabla(c, D, mg, mg, est, tj === 'tabi', F); cv._exacto = true; return cv; }      // 21 dic: la imagen mide lo que la tabla, sin margen transparente (con recuadro, ni un píxel transparente)
+    cm98Tabla(c, D, Math.round((W - m.w) / 2), fo ? H - 300 - h : Math.round((H - h) / 2), est, tj === 'tabi', F);
     return cv; });
   var fo = modo === 'foto' && foto, sn = /^sin/.test(modo), bl = modo === 'blanco' || modo === 'sinn', F = ' "Plus Jakarta Sans", sans-serif', ing = tj === 'ing';
   var FG = bl ? '#111111' : '#FFFFFF', SUB = bl ? 'rgba(17,17,17,.6)' : 'rgba(255,255,255,.78)', LN = bl ? 'rgba(17,17,17,.12)' : 'rgba(255,255,255,.2)', COL = CM98_COL[bl ? 'b' : 'o'];
@@ -21390,7 +21395,7 @@ function cm98Datos(f, ci) { var L = diaDe(f).it.filter(function (x) { return (x.
 A.nCompartirCom = function (el) {
   var f = nd(), ci = +el.dataset.c, D = cm98Datos(f, ci); if (!D.it.length) return toast('Apunta algo en esta comida para compartirla');
   hojaImg({ k: 'cm98|' + f + '|' + ci + '|' + D.it.map(function (x) { return x.id + x.g + x.k; }).join(','), tit: 'Compartir ' + D.nom.toLowerCase(), nom: 'MOOD_ON_' + D.nom.replace(/\s+/g, '_').toLowerCase(), texto: '#MOODON · moodonapp.com',
-    modosFijos: [['sin', 'Sin fondo']], modo: 'sin', sinLet: false, segs: true, ajusta: true, tarjetas: [['tab', 'Solo macros'], ['tabi', 'Con ingredientes']], tj: 'tab', ests: [['cl', 'Tabla blanca'], ['os', 'Tabla oscura']], est: 'cl',
+    modosFijos: [['sin', 'Sin fondo']], modo: 'sin', sinLet: false, segs: true, ajusta: true, tarjetas: [['tab', 'Solo macros'], ['tabi', 'Con ingredientes']], tj: 'tab', ests: [['cl', 'Fondo blanco'], ['os', 'Fondo negro'], ['bl', 'Sin fondo']], est: 'cl',
     gen: function (m, fo) { return tarjetaComida(D, m, fo, SHI && SHI.tj); } });
 };
 
