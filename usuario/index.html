@@ -6818,6 +6818,10 @@ html.bt43 .btn.sec.bt43w:is([data-a="arQuitar"],[data-a="borrarCuenta"],[data-a=
 .cw44-ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#E5F7EE;color:#12965A;margin:10px auto 6px}
 .cw44-c{margin:22px 0 4px}
 .acc-foto .acc-top .cw44-ok svg,.acc-foto.ac58 .acc-top .cw44-ok svg{color:#12965A!important;filter:none!important;margin:0!important}
+/* vh55 (28 dic, Chadín: «la parte de arriba sale raro»): el nombre y los números en una sola tarjeta negra, sin la raya entre las dos mitades */
+.vh54-cab{display:contents}
+.vh54-a .vh54-cab{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;color:#fff;background:radial-gradient(120% 80% at 100% 0%,rgba(127,214,255,.2),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(154,140,255,.18),transparent 60%),#0D0D10}
+.vh54-a .vh54-cab .vh35-c,.vh54-a .vh54-cab .vh35-st{background:none;margin:0;padding:0;border-radius:0}
 
 </style>
 </head>
@@ -7533,7 +7537,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.215';
+var YO_V = 'yo-1.216';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -19734,9 +19738,9 @@ A.cVer = function (el) { var id = +el.dataset.id, x = unaPub(id), C = CMU(); if 
   if (x.tipo !== 'rec' && x.nej && !((C.entVer || {})[id] || {}).ej) rpc('yo_comu_ver', { pub: id }).then(function (r) { var rt = (r && r.rut) || {}; C.entVer = C.entVer || {}; C.entVer[id] = { ej: (rt.ej || []).filter(function (e) { return e && e.n; }), recs: (rt.recs || []).filter(Boolean) }; if ($('#hoja .vh35[data-id="' + id + '"]')) verHoja(x); }, function (e) { if ($('#hoja .vh35[data-id="' + id + '"]')) toast(cErr(e)); }); };
 function verHoja(x) {
   var C = CMU(), rec = x.tipo === 'rec', r = x.rc || {}, ab = !!(C.verTodo || {})[x.id], fs = x.foto ? (C.fotos || {})[x.id] : '';
-  var h = '<div class="vh35' + (!rec && v35('vh54') ? ' vh54 vh54-' + v35('vh54') : '') + '" data-id="' + x.id + '"><div class="vh35-c">' + (rec && x.foto ? '<span class="vh35-f cm-foto' + (fs ? ' ok' : '') + '" data-pf="' + x.id + '">' + (fs ? '<img src="' + fs + '" alt="">' : '') + '</span>' : '<span class="vh35-i">' + ic(rec ? 'olla' : 'pesa', 20, null, 2.2) + '</span>') +
+  var h = '<div class="vh35' + (!rec && v35('vh54') ? ' vh54 vh54-' + v35('vh54') : '') + '" data-id="' + x.id + '"><div class="vh54-cab"><div class="vh35-c">' + (rec && x.foto ? '<span class="vh35-f cm-foto' + (fs ? ' ok' : '') + '" data-pf="' + x.id + '">' + (fs ? '<img src="' + fs + '" alt="">' : '') + '</span>' : '<span class="vh35-i">' + ic(rec ? 'olla' : 'pesa', 20, null, 2.2) + '</span>') +
     '<span class="vh35-t"><small>' + (rec ? 'Receta' : 'Rutina') + ' de ' + esc(nom1(x.nombre)) + '</small><b>' + esc(x.t) + '</b></span></div>';
-  h += '<div class="vh35-st">' + statsPub(x).map(function (k) { return '<span><b>' + esc(k[1]) + '</b><small>' + k[0] + '</small></span>'; }).join('') + '</div>';
+  h += '<div class="vh35-st">' + statsPub(x).map(function (k) { return '<span><b>' + esc(k[1]) + '</b><small>' + k[0] + '</small></span>'; }).join('') + '</div></div>';      // vh55 (28 dic, Chadín: «la parte de arriba sale raro»): con su tarjeta (vh54-cab)
   if (rec) { var I = r.ing || [], P = pasosDe(r.pasos);
     h += '<b class="vh35-h">Ingredientes<small>' + ((r.rac || 1) > 1 ? r.rac + ' raciones' : '1 ración') + '</small></b><div class="vh35-l">' + I.map(function (i) { return '<div class="vh35-r"><span>' + esc(i.n) + '</span><em>' + (i.g ? fmil(i.g) + ' g' : '') + '</em></div>'; }).join('') + '</div>';
     if (P.length) h += '<b class="vh35-h">Cómo se hace<small>' + P.length + (P.length === 1 ? ' paso' : ' pasos') + '</small></b><div class="vh35-p">' + P.slice(0, ab ? 40 : 4).map(function (t, k) { return '<div><i>' + (k + 1) + '</i><p>' + esc(t) + '</p></div>'; }).join('') + '</div>' +
@@ -20673,8 +20677,8 @@ function pr54Carga(pid) { var C = CMU(); C.rut54 = C.rut54 || {}; if (C.rut54p =
   rpc('yo_comu_rutinas', { p: pid }).then(function (R) { C.rut54p = ''; C.rut54[pid] = (R && R.L) || []; repintaComu(); }, function () { C.rut54p = ''; C.rut54[pid] = []; }); }
 A.pr54Ver = function (el) { var C = CMU(), pid = el.dataset.p, yo = pid === ((C.est || {}).pid || ''), L = yo ? pr54Mias() : ((C.rut54 || {})[pid] || []), x = L[+el.dataset.i]; if (!x) return;
   var pn = ((C.pers || {})[pid] || {}).nombre || '', nm = yo ? 'Tu rutina' : 'Rutina de ' + esc(nom1(pn)), ya = !yo && pr54Ya(x);
-  var h = '<div class="vh35' + (v35('vh54') ? ' vh54 vh54-' + v35('vh54') : '') + '"><div class="vh35-c"><span class="vh35-i">' + ic('pesa', 20, null, 2.2) + '</span><span class="vh35-t"><small>' + nm + (x.dias.length ? ' · ' + x.dias.map(function (d) { return PR54_DN[d] || d; }).join(' · ') : '') + '</small><b>' + esc(x.t) + '</b></span></div>' +
-    '<div class="vh35-st"><span><b>' + x.nej + '</b><small>Ejercicios</small></span><span><b>' + x.nser + '</b><small>Series</small></span></div>' +
+  var h = '<div class="vh35' + (v35('vh54') ? ' vh54 vh54-' + v35('vh54') : '') + '"><div class="vh54-cab"><div class="vh35-c"><span class="vh35-i">' + ic('pesa', 20, null, 2.2) + '</span><span class="vh35-t"><small>' + nm + (x.dias.length ? ' · ' + x.dias.map(function (d) { return PR54_DN[d] || d; }).join(' · ') : '') + '</small><b>' + esc(x.t) + '</b></span></div>' +
+    '<div class="vh35-st"><span><b>' + x.nej + '</b><small>Ejercicios</small></span><span><b>' + x.nser + '</b><small>Series</small></span></div></div>' +
     '<b class="vh35-h">Ejercicios<small>' + x.nej + '</small></b><div class="vh35-l">' + x.ej.map(function (e, k) { return '<div class="vh35-r"><span><i>' + (k + 1) + '</i>' + esc(e.n) + '</span><em>' + e.s + ' × ' + esc(e.r || '10') + '</em></div>'; }).join('') + '</div><small class="mut vh35-n">Series × repeticiones. Los pesos los pones tú.</small>' +
     (yo ? '' : '<button class="btn vh35-g" data-a="pr54Guardar" data-p="' + esc(pid) + '" data-i="' + el.dataset.i + '"' + (ya ? ' disabled' : '') + '>' + (ya ? ic('check', 16, null, 3) + 'En mis rutinas' : ic('marca', 17) + 'Guardar en mis rutinas') + '</button>') + '<button class="btn sec" data-a="cerrarHoja">Cerrar</button></div>';
   hoja(h); };
