@@ -9838,7 +9838,7 @@ function shEstado(U,t,recs,ri){ if(sh21()){ SHM=['negro','blanco','trans']; SHM_
   if(U&&U!==CL.ultEntreno){ CL.ultEntreno=U; CL.finCv={}; CL.finMotI=null; }
   recs=recs||(U?recsPorEj(U.prs).map(function(b){ return {e:b.e,p:b.p,r:b.r,f:U.fecha||hoyStr()}; }):[]);
   CL.sh={U:U||null,t:t||(U?'sum':'rec'),recs:recs,ri:ri!=null?ri:(recs.length>1&&!pl29()?'all':0),m:m,cv:{}}; }      // 28 nov: primero uno solo; «Los N», al final
-function sh2Abrir(U,t,recs,ri){ shEstado(U,t,recs,ri); modal('<div class="sh2 sh2-m"><div class="mh-sh"><div><h2>'+(U?(U.primero?'Sube tu primer entreno':'Comparte tu entreno'):'Comparte tu récord')+'</h2></div><button class="mh-x" data-a="cerrarModal" aria-label="Cerrar">'+ic('x')+'</button></div><div id="sh2">'+shBloque()+'</div></div>'); shMontar(); }
+function sh2Abrir(U,t,recs,ri){ shEstado(U,t,recs,ri); modal('<div class="sh2 sh2-m"><div class="mh-sh"><div><h2>'+(U?(U.primero&&!PM46?'Sube tu primer entreno':'Comparte tu entreno'):'Comparte tu récord')+'</h2></div><button class="mh-x" data-a="cerrarModal" aria-label="Cerrar">'+ic('x')+'</button></div><div id="sh2">'+shBloque()+'</div></div>'); shMontar(); }
 A.recSh=function(){ var R=z2UltRec(); if(!R) return; sh2Abrir(null,'rec',R.lista.map(function(x){ return {e:x.e,p:x.p,r:x.r,f:x.f}; })); };
 A.recShDr=function(el){ var i=+el.dataset.i, j=el.dataset.j, e=CL.dr&&CL.dr.ej[i], m=e&&marcasDraft(i)[j]; if(!m) return; sh2Abrir(null,'rec',[{e:e.n,p:num(m.p)||0,r:num(m.r)||0,f:hoyStr()}]); };
 function recCorto(n){ n=String(n||''); return n.length>16?n.split(' ')[0]:n; }
@@ -24588,14 +24588,14 @@ function finHtml(U){
   CL.finSlide=0; shEstado(U,CL.sh&&CL.sh.U===U?CL.sh.t:'sum');
   var r=U.r||{}, C=compVol(r.vol), R=recsPorEj(U.prs), f0=U.fecha||hoyStr(), dt=aDate(f0);
   return '<div class="celebra fin31 z2-fin"><button class="fin-x" data-a="cerrarModal" aria-label="Cerrar">'+ic('x')+'</button>'+
-    '<div class="big-ok z2-ftr">'+ic('trofeo')+'</div><h2>'+(U.primero?'¡Tu primer entreno en MOOD ON!':'¡Entreno completado!')+'</h2><p class="z2-fsb">'+esc([U.rutina,cap(DLARGO[diaSem(f0)])+' '+dt.getDate()+' '+mesC(dt)].filter(String).join(' · '))+'</p>'+
-    (U.primero?'<button class="fin-1" data-a="finIrSh">'+ic('compartir')+'<span><b>Sube tu primer entreno</b><small>'+(sh21()?'A tus historias de Instagram: en negro, en blanco o sin fondo':'A tus historias de Instagram, con fondo negro o con tu foto debajo')+'</small></span>'+ic('flecha')+'</button>':'')+
+    '<div class="big-ok z2-ftr">'+ic('trofeo')+'</div><h2>'+(U.primero&&!PM46?'¡Tu primer entreno en MOOD ON!':'¡Entreno completado!')+'</h2><p class="z2-fsb">'+esc([U.rutina,cap(DLARGO[diaSem(f0)])+' '+dt.getDate()+' '+mesC(dt)].filter(String).join(' · '))+'</p>'+
+    (U.primero&&!PM46?'<button class="fin-1" data-a="finIrSh">'+ic('compartir')+'<span><b>Sube tu primer entreno</b><small>'+(sh21()?'A tus historias de Instagram: en negro, en blanco o sin fondo':'A tus historias de Instagram, con fondo negro o con tu foto debajo')+'</small></span>'+ic('flecha')+'</button>':'')+
     '<div class="res3 z2-fst">'+cajasDe(U,true).map(function(c){ return '<div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>'; }).join('')+(R.length?'<div class="au"><b>'+R.length+'</b><span>'+(R.length===1?'récord':'récords')+'</span></div>':'')+'</div>'+
     (r.runKm&&(r.efectivas||r.vol)?'<p class="muted sm">+ '+fN(r.runKm,2)+' km de carrera'+(r.runRit?' a '+runRitT(r.runRit):'')+'</p>':'')+
     (r.cardio?'<p class="muted sm">+ '+fN(r.cardio)+' min de cardio</p>':'')+
     (C?'<div class="cmp-vol">'+linSvg(C.img,'cmp-img',1.1)+'<span><b>'+esc(C.txt)+'</b><small>'+fN(r.vol,0)+' kg entre todas tus series</small></span></div>':'')+
     (R.length?'<div class="fin-recs z2-frec"><div class="fin-rt">'+ic('trofeo')+(R.length===1?'¡Nuevo récord!':'¡'+R.length+' récords hoy!')+'</div>'+R.slice(0,4).map(function(b,i){ return '<div class="fin-r"><b>'+esc(b.e)+'</b><span>'+(b.p?fN(b.p)+' kg × ':'')+rU(fN(b.r,0),uNom(b.e))+'</span><button class="z2-rsh" data-a="finRec" data-i="'+i+'" aria-label="Compartir este récord">'+ic('compartir')+'</button></div>'; }).join('')+(R.length>4?'<small class="muted">y '+(R.length-4)+' más</small>':'')+'</div>':'')+logrosFinHtml(U)+
-    '<div class="fin-sh z2-fsh" id="fin-sh"><div class="fin-sh-t"><b>'+(U.primero?'Sube tu primer entreno':'Compártelo')+'</b></div><div id="sh2">'+shBloque()+'</div></div>'+
+    '<div class="fin-sh z2-fsh" id="fin-sh"><div class="fin-sh-t"><b>'+(U.primero&&!PM46?'Sube tu primer entreno':'Compártelo')+'</b></div><div id="sh2">'+shBloque()+'</div></div>'+
     '<button class="link fin-ver" data-a="finVerTodo">Ver tu entreno completo en Progreso'+ic('flecha')+'</button>'+
     '<button class="btn mt" data-a="cerrarModal">¡Listo!</button></div>';
 }
@@ -24665,7 +24665,8 @@ function fondoCard(x,W,H,modo){
 }
 function sombraCard(x,modo){ if(modo==='trans'){ x.shadowColor='rgba(0,0,0,.5)'; x.shadowBlur=22; x.shadowOffsetY=3; } else { x.shadowColor='transparent'; x.shadowBlur=0; x.shadowOffsetY=0; } }
 function rrect(x,X,Y,w,h,r){ x.beginPath(); if(x.roundRect) x.roundRect(X,Y,w,h,r); else { x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); } }
-function cabCard(U){ return U.primero?'MI PRIMER ENTRENO · '+fCorta(U.fecha||hoyStr()).toUpperCase():(fCorta(U.fecha||hoyStr())+(U.rutina?' · '+U.rutina:'')).toUpperCase(); }      // v53.4.28
+var PM46=1;      /* 28 dic 2026 · pm46 (Chadín): nada de «Mi primer entreno» al terminar ni al compartir: se ve igual que el de todo el mundo (no parece de novato) */
+function cabCard(U){ return U.primero&&!PM46?'MI PRIMER ENTRENO · '+fCorta(U.fecha||hoyStr()).toUpperCase():(fCorta(U.fecha||hoyStr())+(U.rutina?' · '+U.rutina:'')).toUpperCase(); }      // v53.4.28
 function recortar(x,t,maxW){ if(x.measureText(t).width<=maxW) return t; while(t.length>3&&x.measureText(t+'…').width>maxW) t=t.slice(0,-1); return t+'…'; }
 function cajasCard(x,W,y,cajas,modo){
   var bw=Math.min(435,(W-180-30*(cajas.length-1))/cajas.length), x0=(W-cajas.length*bw-30*(cajas.length-1))/2;      // v53.4.19: una o dos casillas, centradas y del mismo ancho
@@ -24772,7 +24773,7 @@ function tarjetaRunCl(modo){
 }
 function pegatinaRun(x,W,H,U,modo,enFoto){
   var r=U.r||{}, R=(U.ej||[]).filter(function(e){ return e.run; }), km=num(r.runKm)||R.reduce(function(a,e){ return a+(num(e.km)||0); },0), sg=R.reduce(function(a,e){ return a+(num(e.sg)||0); },0);
-  var rit=r.runRit||(km&&sg?sg/km:null), nom=R.length===1?R[0].n:'Carrera', cab=(U.primero?'Mi primer entreno':nom)+' · '+fCorta(U.fecha||hoyStr());
+  var rit=r.runRit||(km&&sg?sg/km:null), nom=R.length===1?R[0].n:'Carrera', cab=(U.primero&&!PM46?'Mi primer entreno':nom)+' · '+fCorta(U.fecha||hoyStr());
   var y0=enFoto?1140:760, cx=W/2, lbl=function(t,X,Y){ x.fillStyle='#FFFFFF'; x.font='700 32px'+FCV; x.textAlign='center'; try{ x.letterSpacing='3px'; }catch(e){} x.fillText(t,X,Y); try{ x.letterSpacing='0px'; }catch(e){} };
   sombraCard(x,modo);
   x.fillStyle='#FFFFFF'; x.textAlign='center'; try{ x.letterSpacing='4px'; }catch(e){} x.font='700 '+textoAjustado(x,cab.toUpperCase(),W-160,35,'700')+'px'+FCV; x.fillText(cab.toUpperCase(),cx,y0); try{ x.letterSpacing='0px'; }catch(e){}
@@ -24790,7 +24791,7 @@ function pegatinaRun(x,W,H,U,modo,enFoto){
    «4×» = series (Chadín: «para saber que son 4 series»); en Tu carga el dibujo grande y los kilos en una pastilla blanca. Solo carrera: la pegatina de siempre. */
 var GR_ORO='#F2C14E';
 function grEsp(x,v){ try{ x.letterSpacing=v; }catch(e){} }
-function grFecha(U){ var f=U.fecha||hoyStr(), d=aDate(f).toLocaleDateString('es-ES',{weekday:'long'}), t=(d+' '+fCorta(f)).toUpperCase(); return U.primero?'MI PRIMER ENTRENO · '+t:t; }
+function grFecha(U){ var f=U.fecha||hoyStr(), d=aDate(f).toLocaleDateString('es-ES',{weekday:'long'}), t=(d+' '+fCorta(f)).toUpperCase(); return U.primero&&!PM46?'MI PRIMER ENTRENO · '+t:t; }
 function grSeries(e){ var m=/^(\d+) series?$/.exec(String(e.txt||'')); return m?+m[1]:0; }
 function grLineas(x,t,max,n){ var P=String(t).split(' '), L=[], a=''; P.forEach(function(w){ var b=a?a+' '+w:w; if(x.measureText(b).width>max&&a){ L.push(a); a=w; } else a=b; }); if(a) L.push(a);
   if(L.length>n){ L=L.slice(0,n); L[n-1]=recortar(x,L[n-1]+' …',max); } return L; }
@@ -24881,7 +24882,7 @@ function tarjetaEntreno(tipo,modo,enFoto){
     if(tipo!=='res'&&soloCarrera(U)){ pegatinaRun(x,W,H,U,modo,enFoto); return cv; }      // v53.4.33
     if(tipo==='res'){
       var L=U.ej||[], R=recsPorEj(U.prs), recs={}, nr=R.length; R.forEach(function(b){ recs[clave(b.e)]=1; });
-      x.textAlign='center'; x.fillStyle='rgba(255,255,255,.62)'; x.font='600 34px'+FCV; x.fillText(U.primero?'MI PRIMER ENTRENO':fLarga(U.fecha||hoyStr()).toUpperCase(),W/2,176);      // v53.4.28
+      x.textAlign='center'; x.fillStyle='rgba(255,255,255,.62)'; x.font='600 34px'+FCV; x.fillText(U.primero&&!PM46?'MI PRIMER ENTRENO':fLarga(U.fecha||hoyStr()).toUpperCase(),W/2,176);      // v53.4.28
       x.fillStyle='#FFFFFF'; var tt=U.rutina||'Mi entreno', px=textoAjustado(x,tt,W-180,92,'800'); x.font='800 '+px+'px'+FCV; x.fillText(tt,W/2,286);
       var fz=r.efectivas||r.vol, T=[[(r.min||0)+' min','Duración',I[2]]];      // v53.4.19: el volumen y los récords, solo si hoy hubo fuerza
       if(r.vol) T.push([fN(r.vol,0)+' kg','Volumen',I[3]]); if(fz||nr) T.push([nr?String(nr):'–',nr===1?'Récord':'Récords',I[1]]);
