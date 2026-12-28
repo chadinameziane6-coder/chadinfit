@@ -6875,6 +6875,9 @@ html.bt43 .btn.sec.bt43w:is([data-a="arQuitar"],[data-a="borrarCuenta"],[data-a=
 @media(max-width:360px){.gk47-b{display:none}.gk47.a{padding:12px 12px 4px}}
 
 html[data-tema="oscuro"] .gc47-ch span.ok{background:rgba(46,158,98,.22);color:#8FE0B4}
+/* sg48 (29 dic, 00:21, Chadín: «el A»): «Revienta tus glúteos», sugerido: la etiqueta arriba a la izquierda de su foto y el primero de su nivel */
+.sg48-t{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;color:#0D0D10;background:linear-gradient(90deg,#7FD6FF,#9A8CFF);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sg48-t svg{fill:#0D0D10;stroke:#0D0D10}
 
 </style>
 </head>
@@ -7590,7 +7593,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.217';
+var YO_V = 'yo-1.218';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -10895,12 +10898,12 @@ function favs() { var f = S.perfil && S.perfil.favs; return f && typeof f === 'o
 function favOn(id) { return !!favs()[id]; }
 A.favT = function (el) { var id = el.dataset.v; if (!S.perfil || !id) return; var F = Object.assign({}, favs()); if (F[id]) delete F[id]; else F[id] = 1; S.perfil.favs = F; guardaPerfil(); pintar(); toast(F[id] ? 'En tus favoritas' : 'Quitada de favoritas', F[id] ? 'ok' : ''); };
 var FAV_A = { verFijo: 1, rpVer: 1, verProg: 1, verSuelta: 1 };
-function progPh(a, v, img, dd, tit, sub) {
+function progPh(a, v, img, dd, tit, sub, sg) {
   var fv = FAV_A[a] ? '<button class="pp-fav' + (favOn(v) ? ' on' : '') + '" data-a="favT" data-v="' + esc(v) + '" aria-pressed="' + favOn(v) + '" aria-label="' + (favOn(v) ? 'Quitar de favoritas: ' : 'Añadir a favoritas: ') + esc(tit) + '">' + ic('corazon', 19, null, 2) + '</button>' : '';
-  return (fv ? '<div class="pp-w">' : '') + progPh0(a, v, img, dd, tit, sub) + (fv ? fv + '</div>' : '');
+  return (fv ? '<div class="pp-w">' : '') + progPh0(a, v, img, dd, tit, sub, sg) + (fv ? fv + '</div>' : '');
 }
-function progPh0(a, v, img, dd, tit, sub) {
-  return '<button class="prog-f prog-ph" data-a="' + a + '" data-v="' + esc(v) + '"><img class="pp-img" src="' + img + '" alt="" loading="lazy" decoding="async">' +
+function progPh0(a, v, img, dd, tit, sub, sg) {
+  return '<button class="prog-f prog-ph' + (sg ? ' sg48' : '') + '" data-a="' + a + '" data-v="' + esc(v) + '"><img class="pp-img" src="' + img + '" alt="" loading="lazy" decoding="async">' + (sg ? '<span class="sg48-t">' + ic('estrella', 12, null, 2.4) + 'Sugerido</span>' : '') +
     '<span class="pp-ds">' + [].concat(dd).filter(Boolean).map(function (d) { return '<span class="pp-d">' + d + '</span>'; }).join('') + '</span><b>' + esc(tit) + '</b><small>' + sub + '</small></button>';
 }
 /* la cabecera con foto de las fichas (programa, rutina suelta, programa de carrera) */
@@ -10924,11 +10927,12 @@ function vProgramasL() {      // 17 nov (Javier: «quita principiante y avanzado
   var F = fjVisibles(f);      // los programas hechos con el Word; con ellos, fuera los de antes que repiten (FJ_SUST)
   var L = PROGRAMAS.filter(function (p) { return (!f || p.c.split(' ').indexOf(f) >= 0) && !(F.length && FJ_SUST[p.id]); }), N = !f ? rpVisibles() : [];
   var sd = function (sem, d) { return [sem + ' semanas', d + ' días/sem']; };      // 18 nov (Javier): además de los días, cuántas semanas
-  var it = F.map(function (p) { return { niv: p.niv, a: 'verFijo', v: p.id, t: p.n, dd: sd(p.sem || 8, p.dias), tit: p.n, sub: esc(p.sub) }; })
+  var it = F.map(function (p) { return { niv: p.niv, a: 'verFijo', v: p.id, t: p.n, dd: sd(p.sem || 8, p.dias), tit: p.n, sub: esc(p.sub), sg: p.sug }; })
     .concat(N.map(function (P) { var rg = rpRango(P); return { niv: P.niv, a: 'rpVer', v: P.id, t: P.n, dd: sd(P.sem, P.dias), tit: P.n, sub: NIV_N[P.niv] + ' · ' + rg[0] + '-' + rg[1] + ' min · Carrera' }; }))
     .concat(L.map(function (p) { var P = p.P; return { niv: P.niv, a: 'verProg', v: p.id, t: p.n, dd: sd(P.sem || 8, P.dias), tit: p.n, sub: esc(p.sub) }; }));
   if (fav) it = it.filter(function (x) { return favOn(x.v); });
-  it.forEach(function (x) { x.h = function () { return progPh(x.a, x.v, imgDe(x.v, x.t), x.dd, x.tit, x.sub); }; });
+  it.forEach(function (x) { x.h = function () { return progPh(x.a, x.v, imgDe(x.v, x.t), x.dd, x.tit, x.sub, x.sg); }; });
+  it.sort(function (a, b) { return (b.sg ? 1 : 0) - (a.sg ? 1 : 0); });      // sg48: el sugerido, el primero de su nivel (el resto, en su orden)
   /* yo-1.72 · 25 nov 2026, 20:11 (Javier: «no se aprecia muy bien principiante, intermedio y avanzado… tres pestañas»; eligió las pestañas): ves un
      nivel cada vez y se abre en el tuyo (el de tus preguntas). En Favoritas, todas juntas por nivel, como antes */
   var NV = [['ini', 'Principiante', 1], ['int', 'Intermedio', 2], ['ava', 'Avanzado', 3]];
@@ -12228,7 +12232,8 @@ var PROG_FIJOS = [
   /* gl47 (28 dic 2026, PDF de Chadín «Revienta tus glúteos» v3.0): 12 semanas con su frase y su RIR cada semana (fase.rir: el RIR de cada serie al
      empezar), la semana 9 de descarga solo si procede (desc: 'elige': la persona elige «Hago descarga» o «Sigo normal»), y los ejercicios repetidos
      con otro rango (hip thrust y abducción del día 3) con su historial aparte (hk). Publicado el 28 dic, 23:53 (Chadín: «ese programa lo puedes meter ya»). */
-  { id: 'glrt', estado: 'publicado', n: 'Revienta tus glúteos', c: 'gluteo hipertrofia', niv: 'int', dias: 3, min: 45, sem: 12, rir: '3', d: 120, lug: 'gym', obj: 'musculo', tag: 'Gimnasio', dq: ['lun', 'mie', 'vie'], foto: 'gl_m', sv2: 1,      // gl47 (28 dic, Chadín): foto de mujer; ficha más visual y semanas que se eligen
+  { id: 'glrt', estado: 'publicado', n: 'Revienta tus glúteos', c: 'gluteo hipertrofia', niv: 'int', dias: 3, min: 45, sem: 12, rir: '3', d: 120, lug: 'gym', obj: 'musculo', tag: 'Gimnasio', dq: ['lun', 'mie', 'vie'], foto: 'gl_m', sv2: 1, sug: 1,      // sg48 (29 dic, 00:19, Chadín: «ponlo como sugerencia, el primero»)
+         // gl47 (28 dic, Chadín): foto de mujer; ficha más visual y semanas que se eligen
     bloques: [{ d: 1, h: 4, t: 'Base', x: 'Encuentra tus pesos y ve subiendo', rir: '3 → 1-2' }, { d: 5, h: 8, t: 'Progresión', x: 'Más carga o alguna serie más si te recuperas bien', rir: '2-3 → 1-2' },
       { d: 9, h: 9, t: 'Revisa tu recuperación', c: 'Revisión', x: 'Descarga solo si la necesitas', rir: '2 o 3-4', desc: 1 }, { d: 10, h: 12, t: 'Supera tus marcas', c: 'Supera', x: 'Mejora tus registros y compárate con la semana 1', rir: '2 → 1-2' }],
     rirTxt: 'El RIR cambia cada semana: empiezas dejando 3 repeticiones en reserva y acabas en 1-2.',
