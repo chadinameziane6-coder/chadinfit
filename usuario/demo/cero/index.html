@@ -8297,7 +8297,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.227';
+var YO_V = 'yo-1.228';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -11948,12 +11948,12 @@ function lu01Res() {
   var q = LU01.q || '';
   if (!lu01N(q)) return '<b class="lu01-t">Prueba con</b><div class="lu01-s">' + ['EMOM', 'Glúteo', 'Dominada', 'En casa', 'Tábata', 'Kettlebell', 'Core', 'Principiante'].map(function (t) { return '<button data-a="lu01S" data-v="' + t + '">' + t + '</button>'; }).join('') + '</div>';
   var r = lu01Busca(q), h = '', lim = LU01.mas ? 999 : 12, k2 = r.P2.length + r.R2.length;
-  var sec = function (t, L, k) { if (!L.length) return ''; return '<div class="lu01-c"><b>' + t + '</b><small>' + L.length + '</small></div>' + L.slice(0, k).map(function (x) { return x.h(); }).join(''); };
+  var sec = function (t, L, k) { if (!L.length) return ''; return '<div class="lu01-c"><b>' + t + '</b><small>' + L.length + '</small></div><div class="prog-lst">' + L.slice(0, k).map(function (x) { return x.h(); }).join('') + '</div>'; };      // 22:27 (Chadín: «salen los programas pegados»): con la misma separación que en las listas
   h += sec('Programas', r.P1, 999) + sec('Rutinas sueltas', r.R1, lim);
   if (r.R1.length > lim) h += '<button class="btn sec lu01-m" data-a="lu01Mas">Ver las ' + r.R1.length + ' rutinas</button>';
   if (k2) { h += '<div class="lu01-c"><b>Lo llevan entre sus ejercicios</b><small>' + k2 + '</small></div>';
     if (!LU01.ej) h += '<button class="lu01-x" data-a="lu01Ej"><span>' + [r.P2.length ? r.P2.length + (r.P2.length === 1 ? ' programa' : ' programas') : '', r.R2.length ? r.R2.length + (r.R2.length === 1 ? ' rutina' : ' rutinas') : ''].filter(Boolean).join(' y ') + '<small>con «' + esc(q.trim()) + '» en algún ejercicio</small></span><em>Ver</em></button>';
-    else h += r.P2.concat(r.R2).map(function (x) { return x.h(); }).join(''); }
+    else h += '<div class="prog-lst">' + r.P2.concat(r.R2).map(function (x) { return x.h(); }).join('') + '</div>'; }
   if (!h) h = '<p class="mut sm lu01-v">No hay programas ni rutinas con «' + esc(q.trim()) + '». Prueba con otra palabra, como «EMOM», «glúteo» o «en casa».</p>';
   return h;
 }
