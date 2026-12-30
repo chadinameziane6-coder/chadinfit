@@ -7761,7 +7761,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 ;
 
 
-var YO_V = 'yo-1.237';
+var YO_V = 'yo-1.238';
 
 
 var YO_VER_PUB = '1.1';
@@ -14407,7 +14407,11 @@ function esIos() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navig
 
 
 function so07() { return !!v35('so07'); }
+
+
+function so9Suelta() { try { so07Duerme(); if (AU && AU.state === 'running') AU.suspend(); } catch (e) { } }
 function audioOk() {
+  if (!sonidoOn()) return so9Suelta();
   var tipo = sonModo() === 'siempre' ? 'playback' : 'ambient';
   try { if (navigator.audioSession && (!so07() || navigator.audioSession.type !== tipo)) navigator.audioSession.type = tipo; } catch (e) { }
   try { if (so07() && AU && (AU.state === 'interrupted' || AU.state === 'closed')) { try { AU.close(); } catch (x) { } AU = null; }      
@@ -14454,7 +14458,7 @@ function campana(alto, vol) {
 function pitaFin() { var tp = sonTipo(), t; if (tp === 'campana') { campana(); setTimeout(function () { campana(1.26, 0.7); }, 700); return; }
   t = auT(); if (!t) return; if (tp === 'suave') [1046.5, 1318.5, 1568, 2093].forEach(function (f, k) { marimba(f, t + k * 0.12, k === 3 ? 1.5 : 0.8, 0.45); });
   else for (var k = 0; k < 3; k++) { bip(2093, t + k * 0.34, 0.09, 0.22); bip(2093, t + k * 0.34 + 0.14, 0.09, 0.22); } }
-A.sonidoT = function () { var on = !sonidoOn(); try { localStorage.setItem('yo_sonido', on ? '1' : '0'); } catch (e) { } if (on) { audioOk(); pitaCorto(); } toast(on ? 'Sonido activado' : 'Sonido quitado: solo vibra'); pintar(); pintaDescanso(); };
+A.sonidoT = function () { var on = !sonidoOn(); try { localStorage.setItem('yo_sonido', on ? '1' : '0'); } catch (e) { } if (on) { audioOk(); pitaCorto(); } else so9Suelta(); toast(on ? 'Sonido activado' : 'Sonido quitado: solo vibra'); pintar(); pintaDescanso(); };
 A.herrSon = function () {
   var on = sonidoOn(), m = sonModo(), sg = function (a, v, t, sel) { return '<button role="tab" aria-selected="' + sel + '" class="' + (sel ? 'on' : '') + '" data-a="' + a + '" data-v="' + v + '">' + t + '</button>'; };
   hoja('<h2>Sonido</h2><p class="mut">En los 3 últimos segundos suena una cuenta atrás: aguda si viene trabajo y grave si viene descanso. Al cambiar, dos notas que suben (a trabajar) o que bajan (a descansar).</p>' +
@@ -14466,7 +14470,7 @@ A.herrSon = function () {
     '<button class="btn sec" data-a="sonidoProbar">' + ic('sonido', 18) + 'Probar el sonido</button>');
 };
 A.sonTipoPon = function (el) { try { localStorage.setItem('yo_sontipo', el.dataset.v); } catch (e) { } audioOk(); A.herrSon(); pitaCorto(); setTimeout(pitaFin, 450); };
-A.sonidoPon = function (el) { try { localStorage.setItem('yo_sonido', el.dataset.v); } catch (e) { } A.herrSon(); pintar(); };
+A.sonidoPon = function (el) { try { localStorage.setItem('yo_sonido', el.dataset.v); } catch (e) { } if (el.dataset.v === '0') so9Suelta(); else audioOk(); A.herrSon(); pintar(); };
 A.sonModoPon = function (el) { try { localStorage.setItem('yo_sonmodo', el.dataset.v); localStorage.setItem('yo_sonav', '1'); } catch (e) { } audioOk(); A.herrSon(); toast(el.dataset.v === 'siempre' ? 'Sonará aunque el móvil esté en silencio' : 'Sonará encima de tu música'); };
 A.sonidoProbar = function () { audioOk(); if (!sonidoOn()) return toast('El sonido está quitado'); toast('Así suena antes de trabajar… y antes de descansar');      
   [0, 1000, 2000].forEach(function (d) { setTimeout(function () { pitaCuenta('trab'); }, d); }); setTimeout(function () { sonFase('trab'); }, 3000);
