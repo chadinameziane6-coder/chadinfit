@@ -7067,6 +7067,20 @@ html[data-tema="oscuro"] .rg01-c{background:#1A2140;color:#E6F2FF}html[data-tema
 .cu03a-l[class*="ed03-"] .cu03a-v.n5 input{font-size:19px}
 @media (max-width:360px){.ed03-a .cu03a-v,.ed03-c .cu03a-v{width:74px;flex-basis:74px;padding:6px 6px 6px 3px}.ed03-c .ed03-lp{width:15px;height:15px;top:-4px;right:-4px}.cu03a-l[class*="ed03-"] .cu03a-v.n5 input{font-size:16px}}
 .rv01-b{display:inline-flex;align-items:center;justify-content:center;gap:7px}.rv01-b .ic{fill:#FFC83D;stroke:#FFC83D}      /* rv01 (30 dic): valorar en la App Store */
+/* es61 (30 dic): tus mensajes de «Escríbenos» y lo que te contesta MOOD ON */
+.es61-m{background:#fff;border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:var(--sombra-s)}
+.es61-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.es61-t{font-size:12px;font-weight:800;background:var(--suave);border-radius:999px;padding:4px 10px}.es61-hd small{font-size:12px;color:var(--tx3)}
+.es61-yo{margin:0;font-size:14.5px;line-height:1.45;color:var(--tx2);white-space:pre-wrap;overflow-wrap:anywhere}
+.es61-r{margin-top:12px;background:#0D0D10;color:#fff;border-radius:14px;padding:12px}.es61-r b{display:flex;align-items:center;gap:6px;font-size:12.5px}.es61-r b small{margin-left:auto;font-weight:600;opacity:.6}
+.es61-r p{margin:6px 0 0;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.es61-esp{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--tx3)}
+.es61-otro{width:100%;margin-top:6px}.es61-v{margin:30px 0}
+.es61-b{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 12px;padding:11px 12px;border:1px solid var(--borde);border-radius:14px;background:#fff;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.es61-b span{flex:1;display:flex;flex-direction:column}.es61-b b{font-size:14.5px}.es61-b small{font-size:12.5px;color:var(--tx2)}.es61-p{width:9px;height:9px;border-radius:50%;background:#2F80ED}
+.es61-nv{color:#2F80ED;font-weight:700}
+.rv01-p{list-style:none;margin:4px 0 6px;padding:12px 14px;width:100%;box-sizing:border-box;background:var(--suave);border-radius:16px;display:flex;flex-direction:column;gap:9px;text-align:left}
+.rv01-p li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35;color:var(--tx2)}.rv01-p b{color:var(--tx)}
+.rv01-p i{flex:none;width:24px;height:24px;border-radius:50%;background:#0D0D10;color:#fff;font-style:normal;font-size:12.5px;font-weight:800;display:grid;place-items:center}
 
 </style>
 <style>#demo-b{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:6px;background:#111;color:#fff;border-radius:14px;padding:4px 5px 4px 12px;font:700 11.5px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}#demo-b button,#demo-b a{border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 11px "Plus Jakarta Sans",system-ui,sans-serif;padding:4px 9px;cursor:pointer;text-decoration:none}#demo-b span{margin-right:2px}#demo-b .demo-rev{background:#E0A100;color:#111}.pad,.pad-tab{padding-top:calc(50px + env(safe-area-inset-top))!important}.ses-cab{padding-top:calc(42px + env(safe-area-inset-top))!important}.toast{top:calc(44px + env(safe-area-inset-top))!important}.acc{padding-top:44px}.acc-top::after{content:"Demo: inventa un email y una contraseña. No se envía nada ni se crea ninguna cuenta de verdad.";display:block;margin:12px auto 0;max-width:340px;background:var(--ambar-bg);color:var(--ambar-tx);border:1px solid var(--ambar-b);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:600;line-height:1.4;text-align:left}</style></head>
@@ -8341,7 +8355,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 /* MOOD ON · «Entreno por mi cuenta» (acceso 3, usuario independiente).
    App aparte: no comparte código de ejecución ni datos con el panel de entrenador ni con la app de clientes.
    Datos en Supabase, esquema indep, por las funciones yo_* (cada persona solo ve lo suyo). */
-var YO_V = 'yo-1.232';
+var YO_V = 'yo-1.233';
 /* 3 dic 2026, 22:09–22:12 (Javier: «no entiendo por qué se llama moodon yo /1.152»; «¿por qué no lo dejamos en versión 1.1?»): al final de Perfil se enseña
    la versión pública, «Versión 1.1», que solo cambia cuando lo decida Javier. YO_V sigue por dentro (avisos de versión nueva y, en los mensajes de
    «Escríbenos», la versión exacta). */
@@ -24382,7 +24396,7 @@ VISTAS.im64 = function () {
    en el iPhone, «Sí, me gusta» lleva directo a valorar MOOD ON en la App Store (antes solo daba las gracias). Propuesta, apagada.
    'a' en un toque: la pregunta ya dice que es en la App Store; 'b' con un paso más: primero «¡Gracias!» y luego «Valorar en la App Store».
    En Android o en el navegador del ordenador, como ahora (las gracias e «Invitar"). Cuándo sale: lo mismo que ya había (resAuto). ---------- */
-var RV01_ID = '6843825027', RV01_SOLO = 'aem282';      // 30 dic, 01:05 (Chadín: «ok, b»): primero solo en su cuenta (la huella de su id, no el id), para probarlo en su iPhone; '' = para todas
+var RV01_ID = '6843825027', RV01_SOLO = '';      // 30 dic, 01:05 (Chadín: «ok, b»): primero solo en su cuenta, para probarlo en su iPhone; 01:16 («eso es, aplica»): para todas ('')
 function rv01Mia() { var u = (S.user && S.user.id) || '', x = 5381; for (var i = 0; i < u.length; i++) x = ((x << 5) + x + u.charCodeAt(i)) >>> 0; return x.toString(36) === RV01_SOLO; }
 function rv01Ios() { var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
 function rv01Abre() { var u = 'https://apps.apple.com/app/id' + RV01_ID + '?action=write-review'; try { if (window.MOODON_NATIVO || window.Capacitor) location.href = 'itms-apps://apps.apple.com/app/id' + RV01_ID + '?action=write-review'; else window.open(u, '_blank'); } catch (e) { window.open(u, '_blank'); } }
@@ -24392,13 +24406,50 @@ if (typeof A.resAbrir === 'function') {
     var v = v35('rv01'), paso = el && el.dataset && el.dataset.v; if (!v || !rv01Ios() || (RV01_SOLO && !rv01Mia()) || (window.MOODON_NATIVO && typeof window.MOODON_NATIVO.valorar === 'function')) return rv01R.apply(this, arguments);
     if (paso === 'tienda') { res32Marca('si'); cerrarHoja(); return rv01Abre(); }
     if (paso === 'si' && v === 'b') { res32Marca('si');
-      return hoja('<div class="c32-hoja c32-res"><span class="c32-res-i">' + ic('estrella', 28, null, 2) + '</span><b class="c32-res-t">¡Gracias!</b><small class="c32-res-s">¿Nos dejas tus estrellas en la App Store? Son 10 segundos y ayuda a que otras personas encuentren MOOD ON.</small>' +
+      /* 30 dic, 01:14 (Chadín: «la 1, pero di "nos ayudarías mucho a seguir creciendo y mejorando. Gracias"»): en la App Store la reseña solo se guarda
+         con un título y la flecha azul de arriba; si solo tocan las estrellas y cierran, no se guarda. Por eso, los tres pasos */
+      var paso3 = function (n, t) { return '<li><i>' + n + '</i><span>' + t + '</span></li>'; };
+      return hoja('<div class="c32-hoja c32-res"><span class="c32-res-i">' + ic('estrella', 28, null, 2) + '</span><b class="c32-res-t">¿Nos dejas tu reseña?</b><small class="c32-res-s">Nos ayudarías mucho a seguir creciendo y mejorando. ¡Gracias!</small>' +
+        '<ol class="rv01-p">' + paso3(1, 'Toca las <b>estrellas</b>') + paso3(2, 'Escribe un <b>título</b> corto, por ejemplo «Me encanta»') + paso3(3, 'Pulsa la <b>flecha azul</b> de arriba a la derecha') + '</ol>' +
         '<button class="btn c32-big rv01-b" data-a="resAbrir" data-v="tienda">' + ic('estrella', 17, null, 2.4) + 'Valorar en la App Store</button><button class="pp33-no gris" data-a="cerrarHoja">Ahora no</button></div>'); }
     if (paso === 'si') return rv01R.apply(this, arguments);
     if (v === 'a') return hoja('<div class="c32-hoja c32-res"><span class="c32-res-i">' + ic('estrella', 28, null, 2) + '</span><b class="c32-res-t">¿Te está gustando MOOD ON?</b><small class="c32-res-s">Si te gusta, déjanos tus estrellas en la App Store: son 10 segundos y nos ayuda mucho.</small>' +
       '<div class="c32-res-b"><button class="btn rv01-b" data-a="resAbrir" data-v="tienda">' + ic('estrella', 16, null, 2.4) + 'Sí, valorar</button><button class="btn sec" data-a="resMejor">Podría mejorar</button></div><button class="pp33-no gris" data-a="cerrarHoja">Ahora no</button></div>');
     return rv01R.apply(this, arguments);
   };
+}
+
+/* ---------- es61 (30 dic, 01:12, Chadín: «lo de escríbenos, sí»): ver dentro de la app lo que has escrito en «Escríbenos» y lo que te ha contestado
+   MOOD ON desde el Panel del dueño (hoy solo llega por email). Propuesta, apagada. Necesita en Supabase una función que solo lea tus mensajes
+   (yo_mis_mensajes); la respuesta sigue llegando también por email. En la demo, con mensajes inventados (S.x.es61D) ---------- */
+var ES61_T = { idea: 'Una idea', error: 'Algo no va', duda: 'Una duda', mejora: '¿Qué mejorarías?' };
+function es61L() { return (S.x.es61D || []).slice().sort(function (a, b) { return a.f < b.f ? 1 : -1; }); }
+function es61Nuevas() { return es61L().filter(function (m) { return m.r && !m.leida; }).length; }
+function es61F(f) { var d = new Date(f + 'T12:00:00'), M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']; return d.getDate() + ' ' + M[d.getMonth()]; }
+VISTAS.es61 = function () {
+  var L = es61L();
+  var h = '<div class="pant pad c32 es61">' + cab('Ayuda') + hd32('sobre', 'Tus mensajes', L.length || '');
+  if (!L.length) h += '<p class="mut center es61-v">Aquí verás lo que nos escribas y lo que te contestemos.</p>';
+  h += L.map(function (m) {
+    return '<section class="es61-m"><div class="es61-hd"><span class="es61-t">' + esc(ES61_T[m.t] || 'Mensaje') + '</span><small>' + es61F(m.f) + '</small></div>' +
+      '<p class="es61-yo">' + esc(m.txt) + '</p>' +
+      (m.r ? '<div class="es61-r"><b>' + ic('sobre', 13, null, 2.4) + 'MOOD ON te ha contestado<small>' + es61F(m.rf) + '</small></b><p>' + esc(m.r) + '</p></div>'
+        : '<p class="es61-esp">' + ic('reloj', 13, null, 2.2) + 'Te contestaremos aquí y por email.</p>') + '</section>';
+  }).join('');
+  return h + '<button class="btn sec es61-otro" data-a="sugAbrir">Escribir otro mensaje</button></div>';
+};
+A.es61Ver = function () { cerrarHoja(); (S.x.es61D || []).forEach(function (m) { if (m.r) m.leida = 1; }); ir({ t: 'es61' }); };
+if (typeof pf32Ayuda === 'function') {      // en «Ayuda», «Escríbenos» avisa si te han contestado
+  var es61P = pf32Ayuda;
+  pf32Ayuda = function () { var h = es61P.apply(this, arguments); if (!v35('es61')) return h; var n = es61Nuevas(), L = es61L().length;
+    if (!L) return h;
+    return h.replace(/(<button[^>]*data-a="sugAbrir"[^>]*>[\s\S]*?<small>)Una idea, algo que no va o una duda(<\/small>)/, n ? '$1<span class="es61-nv">MOOD ON te ha contestado</span>$2' : '$1Una idea, algo que no va o una duda · tus mensajes$2'); };
+}
+if (typeof A.sugAbrir === 'function') {      // en la hoja de «Escríbenos», arriba, «Tus mensajes»
+  var es61S = A.sugAbrir;
+  A.sugAbrir = function () { var r = es61S.apply(this, arguments); if (!v35('es61') || !es61L().length) return r; var hc = document.querySelector('#hoja .c32-hoja .c32-h'), n = es61Nuevas();
+    if (hc && !document.querySelector('#hoja .es61-b')) hc.insertAdjacentHTML('afterend', '<button class="es61-b" data-a="es61Ver">' + ic('sobre', 16, null, 2.2) + '<span><b>Tus mensajes</b><small>' + (n ? (n === 1 ? '1 respuesta nueva' : n + ' respuestas nuevas') : es61L().length + (es61L().length === 1 ? ' mensaje' : ' mensajes')) + '</small></span>' + (n ? '<i class="es61-p"></i>' : '') + ic('sig', 15) + '</button>');
+    return r; };
 }
 
 ;
