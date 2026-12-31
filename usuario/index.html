@@ -8222,7 +8222,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 ;
 
 
-var YO_V = 'yo-1.260';
+var YO_V = 'yo-1.261';
 
 
 var YO_VER_PUB = '1.1';
@@ -24611,7 +24611,8 @@ if (typeof av85Ir === 'function') {
 
 
 
-var RC98 = null, RC98_MS = 6500;
+var RC98 = null, RC98_MS = 6500;       
+function rc98Ms(s) { var n = String(s && s.h || '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length; return Math.min(13000, Math.max(9000, 6000 + n * 28)); }
 function rc98May(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 function rc98Datos(m) {
   var I = inf32(m), X = inf32Mas(I), cr = String((S.perfil || {}).creado || '').slice(0, 10), ini = cr && cr.slice(0, 7) === m ? cr : null;
@@ -24968,8 +24969,8 @@ function rc98Reloj() {
   R.tm = setInterval(function () { var R2 = RC98; if (!R2) return; var el = document.getElementById('rc98'); if (!el) return; var s = R2.L[R2.i];
     if (s.fin) { var u0 = el.querySelector('.rc98-pb i:last-child u'); if (u0) u0.style.width = '100%'; return; }
     var now = Date.now(); if (!R2.pau && !R2.hj && !document.hidden) R2.t += now - R2.ult; R2.ult = now;
-    var u = el.querySelectorAll('.rc98-pb u')[R2.i]; if (u) u.style.width = Math.min(100, R2.t / RC98_MS * 100) + '%';
-    if (R2.t >= RC98_MS) A.rc98Sig(); }, 80);
+    var ms = s.ms || (s.ms = rc98Ms(s)), u = el.querySelectorAll('.rc98-pb u')[R2.i]; if (u) u.style.width = Math.min(100, R2.t / ms * 100) + '%';
+    if (R2.t >= ms) A.rc98Sig(); }, 80);
 }
 function rc98Gestos(el) {
   var t0 = 0;
