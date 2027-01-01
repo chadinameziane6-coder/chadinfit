@@ -7515,6 +7515,10 @@ html[data-tema="oscuro"] .ab88-i{color:#B9B1FF}
 .nt-cj.p i:nth-child(1){left:0;background:#FFCB85;transform:rotate(-10deg)}.nt-cj.p i:nth-child(2){left:8px;background:#7FE3C9;transform:rotate(0)}.nt-cj.p i:nth-child(3){left:16px;background:#0D0D10;transform:rotate(10deg)}
 .nt3 .nt-b{isolation:isolate}
 
+ 
+#rc98 .rc98-prep{opacity:.5;transition:opacity .25s}
+body:has(> .rc98.on) .toast{z-index:420}
+
 </style>
 </head>
 <body>
@@ -8222,7 +8226,7 @@ plnRunSes = function (i, t, P, cand, ctx) {
 ;
 
 
-var YO_V = 'yo-1.261';
+var YO_V = 'yo-1.262';
 
 
 var YO_VER_PUB = '1.1';
@@ -24924,7 +24928,7 @@ function rc98Slides(D) {
       '<p class="rc98-p b">' + (emp ? 'Paso a paso, que ' + sig2 + ' sea tu año.' : 'Empieza ' + sig + ' rompiendo récords y haz de ' + sig2 + ' tu mejor año.') + '</p></div>'); }
   P('k-negro g3', 'estr', '<div class="rc98-m"><small class="rc98-k">' + 'Tu ' + mn + ', en dos palabras' + '</small><div class="rc98-tt"><span class="rc98-ti">' + ic(D.corto ? 'rayo' : 'trofeo', 30, null, 2) + '</span><h2 class="rc98-h2">' + esc(T[0]) + '</h2></div><p class="rc98-p">' + esc(T[1]) + '</p></div>');
   P('k-fin', 'mini', '<div class="rc98-m fin"><small class="rc98-k">' + 'Tu ' + mn + ', en resumen' + '</small>' + rc98Card(D, T) +
-    '<div class="rc98-acc"><button class="btn rc98-sh" data-a="rc98Comp">' + ic('compartir', 17, null, 2.2) + 'Compartir</button><button class="btn sec rc98-gu" data-a="rc98Comp" data-g="1">' + ic('descargar', 17, null, 2.2) + 'Guardar</button></div>' +
+    '<div class="rc98-acc"><button class="btn rc98-sh rc98-prep" data-a="rc98Comp" data-pk="fin">' + ic('compartir', 17, null, 2.2) + 'Compartir</button><button class="btn sec rc98-gu rc98-prep" data-a="rc98Comp" data-g="1" data-pk="fin">' + ic('descargar', 17, null, 2.2) + 'Guardar</button></div>' +
     '<div class="rc98-lk"><button class="link" data-a="rc98Otra">Verlo otra vez</button>' + (D.corto ? '' : '<button class="link" data-a="rc98Inf">El informe completo</button>') + '</div></div>', { fin: 1 });
   return L;
 }
@@ -24948,6 +24952,7 @@ function rc98Abrir(m) {
   if (S.perfil && S.perfil.rc98v !== m) { S.perfil.rc98v = m; guardaPerfil(); }
   var el = document.getElementById('rc98'); if (!el) { el = document.createElement('div'); el.id = 'rc98'; document.body.appendChild(el); rc98Gestos(el); }
   el.className = 'rc98 on th-a'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Así fue tu ' + mesNom(m)); fondoFijo(true); rc98Pinta(); rc98Reloj();
+  setTimeout(function () { rc98H2c().then(null, function () { }); }, 1500);      
 }
 function rc98Pinta() {
   var R = RC98, el = document.getElementById('rc98'); if (!R || !el) return; var s = R.L[R.i];
@@ -24955,7 +24960,8 @@ function rc98Pinta() {
     '<button class="rc98-x" data-a="rc98Cerrar" aria-label="Cerrar el resumen">' + ic('x', 20, null, 2.4) + '</button>' +
     (s.fin || R.tz ? '' : '<button class="rc98-co" data-a="rc98Foto" aria-label="Compartir esta pantalla">' + ic('compartir', 18, null, 2.4) + '</button>') +
     (s.fin ? '' : '<button class="rc98-z iz" data-a="rc98Ant" aria-label="Anterior"></button><button class="rc98-z de" data-a="rc98Sig" aria-label="Siguiente"></button>') + '<div class="rc98-in">' + s.h + '</div></div>';
-  R.t = 0; R.ult = Date.now(); rc98Cuenta(el);
+  R.t = 0; R.ult = Date.now(); rc98Cuenta(el); rc98Listo();
+  if (s.fin && !R.tz) setTimeout(function () { if (RC98 === R && R.L[R.i] === s) rc98PrepFin(); }, 900);      
 }
 function rc98Cuenta(el) {
   var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25004,33 +25010,47 @@ function rc98Png(cls, html) {
     d = rc98Lienzo(cls, html); return window.html2canvas(d, { scale: 3, backgroundColor: null, logging: false, width: 360, height: 640, scrollX: 0, scrollY: 0 });
   }).then(function (c) { return new Promise(function (ok) { c.toBlob(ok, 'image/png'); }); }).then(function (b) { if (d) d.remove(); return b; }, function (e) { if (d) d.remove(); throw e; });
 }
+
+
 function rc98Dar(b, guarda, nom) {
   var f = null; try { f = new File([b], nom, { type: 'image/png' }); } catch (e) { }
-  if (!guarda && f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: 'MOOD ON', text: '#MOODON' }).catch(function () { });
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) { if (guarda) toast('Se abre el menú del móvil: toca «Guardar imagen»'); return navigator.share(guarda ? { files: [f], title: 'MOOD ON' } : { files: [f], title: 'MOOD ON', text: '#MOODON' }).catch(function () { }); }
   var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('Imagen guardada', 'ok');
 }
+var RC98Q = Promise.resolve();      
+function rc98Prep(k, cls, html) {
+  var R = RC98; if (!R) return null; R.png = R.png || {}; if (R.png[k]) return R.png[k];
+  var o = R.png[k] = { b: null }, p = RC98Q.then(function () { return rc98Png(cls, html); }); RC98Q = p.catch(function () { });
+  o.p = p.then(function (b) { o.b = b; rc98Listo(); return b; }, function (e) { if (R.png && R.png[k] === o) delete R.png[k]; rc98Listo(); throw e; }); o.p.catch(function () { });
+  return o;
+}
+function rc98Listo() { var R = RC98; Array.prototype.forEach.call(document.querySelectorAll('#rc98 [data-pk]'), function (b) { var o = R && R.png && R.png[b.dataset.pk]; b.classList.toggle('rc98-prep', !(o && o.b)); }); }
+function rc98PkC(k) { var R = RC98, o = R && R.png && R.png[k]; return o && o.b ? '' : ' rc98-prep'; }
+function rc98Usar(k, el, rehacer, nom) {      
+  var R = RC98; if (!R) return; var o = R.png && R.png[k], g = !!(el && el.dataset && el.dataset.g);
+  if (o && o.b) return rc98Dar(o.b, g, nom);
+  if (!o) { o = rehacer(); if (o) o.p.then(null, function () { toast('No se ha podido hacer la imagen. Inténtalo otra vez'); }); }
+  toast('Un segundo, se está preparando');
+}
 function rc98Poster() { var R = RC98; return rc98Deco('mini') + '<div class="rc98-pw">' + rc98Card(R.D, rc98Titulo(R.D)) + '</div>'; }
-A.rc98Comp = function (el) {
-  var R = RC98; if (!R || R.ocu) return; var g = !!(el && el.dataset && el.dataset.g); R.ocu = 1; R.hj = 1;
-  rc98Png('k-fin', rc98Poster()).then(function (b) { rc98Dar(b, g, 'moodon_' + R.m + '.png'); }, function () { toast('No se ha podido hacer la imagen. Inténtalo otra vez'); }).then(function () { R.ocu = 0; R.hj = 0; R.ult = Date.now(); });
-};
+function rc98PrepFin() { return rc98Prep('fin', 'k-fin', rc98Poster()); }
+A.rc98Comp = function (el) { var R = RC98; if (R) rc98Usar('fin', el, rc98PrepFin, 'moodon_' + R.m + '.png'); };
 
 
 A.rc98Foto = function () {
-  var R = RC98, el = document.getElementById('rc98'); if (!R || !el) return; var s = R.L[R.i]; R.hj = 1;
+  var R = RC98, el = document.getElementById('rc98'); if (!R || !el) return; var s = R.L[R.i], k = 'i' + R.i; R.hj = 1;
   var e = Math.min(innerWidth * 0.56, (innerHeight - 250) * 9 / 16, 240) / 360, M = rc98May(mesNom(R.m)) + ' ' + R.m.slice(0, 4), h = el.querySelector('.rc98-hj'); if (h) h.remove();
   h = document.createElement('div'); h.className = 'rc98-hj';
   h.innerHTML = '<div class="rc98-hjc"><b class="rc98-hjt">Compartir esta pantalla</b><div class="rc98-fw" style="width:' + Math.round(360 * e) + 'px;height:' + Math.round(640 * e) + 'px"><div class="rc98-foto rc98-s ' + s.c + '" style="transform:scale(' + e.toFixed(4) + ')">' +
-    '<div class="rc98-ft">' + logo(132, 'currentColor') + '<small>' + esc(M) + '</small></div><div class="rc98-in">' + s.h + '</div></div></div>' +
-    '<div class="rc98-acc"><button class="btn rc98-sh" data-a="rc98FotoComp">' + ic('compartir', 17, null, 2.2) + 'Compartir</button><button class="btn sec rc98-gu" data-a="rc98FotoComp" data-g="1">' + ic('descargar', 17, null, 2.2) + 'Guardar</button></div>' +
+    rc98FotoH(s, M) + '</div></div>' +
+    '<div class="rc98-acc"><button class="btn rc98-sh' + rc98PkC(k) + '" data-a="rc98FotoComp" data-pk="' + k + '">' + ic('compartir', 17, null, 2.2) + 'Compartir</button><button class="btn sec rc98-gu' + rc98PkC(k) + '" data-a="rc98FotoComp" data-g="1" data-pk="' + k + '">' + ic('descargar', 17, null, 2.2) + 'Guardar</button></div>' +
     '<button class="link rc98-hjn" data-a="rc98FotoNo">Cancelar</button></div>';
-  el.appendChild(h);
+  el.appendChild(h); rc98PrepI(R.i);
 };
 A.rc98FotoNo = function () { var el = document.getElementById('rc98'), h = el && el.querySelector('.rc98-hj'); if (h) h.remove(); if (RC98) { RC98.hj = 0; RC98.ult = Date.now(); } };
-A.rc98FotoComp = function (el) {
-  var R = RC98; if (!R || R.ocu) return; var s = R.L[R.i], g = !!(el && el.dataset && el.dataset.g), M = rc98May(mesNom(R.m)) + ' ' + R.m.slice(0, 4); R.ocu = 1;
-  rc98Png(s.c, '<div class="rc98-ft">' + logo(132, 'currentColor') + '<small>' + esc(M) + '</small></div><div class="rc98-in">' + s.h + '</div>').then(function (b) { rc98Dar(b, g, 'moodon_' + R.m + '_' + (R.i + 1) + '.png'); }, function () { toast('No se ha podido hacer la imagen. Inténtalo otra vez'); }).then(function () { R.ocu = 0; });
-};
+function rc98FotoH(s, M) { return (s.h.indexOf('class="rc98-c"') >= 0 ? '' : '<div class="rc98-ft">' + logo(132, 'currentColor') + '<small>' + esc(M) + '</small></div>') + '<div class="rc98-in">' + s.h + '</div>'; }      
+function rc98PrepI(i) { var R = RC98; if (!R || !R.L[i]) return null; var s = R.L[i]; return rc98Prep('i' + i, s.c, rc98FotoH(s, rc98May(mesNom(R.m)) + ' ' + R.m.slice(0, 4))); }
+A.rc98FotoComp = function (el) { var R = RC98; if (!R) return; var i = R.i; rc98Usar('i' + i, el, function () { return rc98PrepI(i); }, 'moodon_' + R.m + '_' + (i + 1) + '.png'); };
 A.rc98Ver = function (el) { cerrarHoja(); rc98Abrir((el && el.dataset && el.dataset.v) || sumarMes32(hoyStr().slice(0, 7), -1)); };
 
 
